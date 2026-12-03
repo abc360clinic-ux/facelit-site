@@ -1,4 +1,4 @@
-// Shared by /api/booking, /api/whatsapp-go, /api/call-go. Sends the lead through Resend's HTTP API.
+// Shared by /api/booking, /api/whatsapp-go, /api/call-go. Saves each lead to the clinic's Google Sheet and emails it through Resend.
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const FIELDS = ["formType", "name", "email", "phone", "location", "treatment", "timing", "message", "gender", "regarding",
   "heardAbout", "medicalHistory", "existingConditions", "pastSurgeries", "priorTreatment", "adverseReaction", "source", "pageUrl"] as const;
@@ -14,10 +14,35 @@ export function validate(l: Lead): string {
   return email ? "" : "Please enter a valid email.";
 }
 
-/** Returns a lead id, or throws if the email could not be sent. Honeypot hits are dropped silently. */
+/**
+ * Saves the lead as a row in the clinic's Google Sheet and emails it, in parallel.
+ * Returns a lead id; throws only if it was neither saved nor emailed. Honeypot hits are dropped silently.
+ */
 export async function sendLead(l: Lead, via = "form"): Promise<string> {
   const id = crypto.randomUUID();
   if (l.website) return id; // honeypot filled -> pretend success, send nothing
+  const results = await Promise.allSettled([saveToSheet(l, id, via), emailLead(l, via)]);
+  const failed = results.filter((r): r is PromiseRejectedResult => r.status === "rejected");
+  failed.forEach((r) => console.error(r.reason));
+  if (failed.length === results.length) throw new Error("Lead was neither saved to the sheet nor emailed");
+  return id;
+}
+
+/** POSTs the lead to the Apps Script web app in scripts/leads-sheet/Code.gs, which appends a row. */
+async function saveToSheet(l: Lead, id: string, via: string): Promise<void> {
+  const url = process.env.LEADS_SHEET_URL, secret = process.env.LEADS_SHEET_SECRET;
+  if (!url || !secret) throw new Error("LEADS_SHEET_URL / LEADS_SHEET_SECRET not set");
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ secret, id, via, lead: Object.fromEntries(FIELDS.map((k) => [k, l[k] ?? ""])) }),
+    signal: AbortSignal.timeout(15000),
+  });
+  const out = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+  if (!res.ok || !out?.ok) throw new Error(`Leads sheet ${res.status}: ${out?.error ?? "no JSON reply"}`);
+}
+
+async function emailLead(l: Lead, via: string): Promise<void> {
   const key = process.env.RESEND_API_KEY;
   if (!key) throw new Error("RESEND_API_KEY not set");
   const rows = FIELDS.filter((k) => l[k]).map((k) => `<tr><td><b>${k}</b></td><td>${esc(l[k]!)}</td></tr>`).join("");
@@ -33,5 +58,4 @@ export async function sendLead(l: Lead, via = "form"): Promise<string> {
     }),
   });
   if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
-  return id;
 }
