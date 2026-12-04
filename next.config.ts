@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   async redirects() {
     return [
+      // facelit.in is the main address (canonicals, sitemap, GSC, old WP site): send www to it, keeping the path
+      { source: "/:path(.*)", has: [{ type: "host", value: "www.facelit.in" }], destination: "https://facelit.in/:path", permanent: true },
       { source: "/feed", destination: "/blog/", permanent: true },
       { source: "/feed/:path*", destination: "/blog/", permanent: true },
       { source: "/tag/:path*", destination: "/blog/", permanent: true },
