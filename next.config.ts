@@ -10,10 +10,10 @@ const nextConfig: NextConfig = {
       { source: "/feed/:path*", destination: "/blog/", permanent: true },
       { source: "/tag/:path*", destination: "/blog/", permanent: true },
       { source: "/blog/feed/:path*", destination: "/blog/", permanent: true },
-      // old WP sitemaps (live 301s /sitemap.xml and /sitemap_index.xml to /wp-sitemap.xml; GSC may still have them)
-      { source: "/wp-sitemap.xml", destination: "/sitemap.xml", permanent: true },
-      { source: "/wp-sitemap-:rest.xml", destination: "/sitemap.xml", permanent: true },
-      { source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true },
+      // sitemaps as on WordPress: robots.txt names /sitemap.xml, which (like /sitemap_index.xml) 301s to the
+      // /wp-sitemap.xml index; the index and its 8 files are served from app/wp-sitemap*.xml/ (lib/sitemaps.ts)
+      { source: "/sitemap.xml", destination: "/wp-sitemap.xml", statusCode: 301 },
+      { source: "/sitemap_index.xml", destination: "/wp-sitemap.xml", statusCode: 301 },
     ];
   },
   async rewrites() {

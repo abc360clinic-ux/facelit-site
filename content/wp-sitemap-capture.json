@@ -1,0 +1,934 @@
+{
+ "capturedAt": "2026-12-04T17:00:33.536Z",
+ "source": "https://facelit.in/wp-sitemap.xml (WordPress, before the move to Vercel)",
+ "sitemaps": [
+  {
+   "file": "wp-sitemap-posts-post-1.xml",
+   "urls": [
+    {
+     "loc": "https://facelit.in/15-signs-its-time-to-visit-a-skin-hair-specialist/",
+     "lastmod": "2026-07-15T08:52:55+00:00"
+    },
+    {
+     "loc": "https://facelit.in/pigmentation-removal-treatments-which-one-works-best/",
+     "lastmod": "2026-07-15T06:49:37+00:00"
+    },
+    {
+     "loc": "https://facelit.in/gfc-vs-prp-hair-treatment-which-one-should-you-choose/",
+     "lastmod": "2026-07-15T06:36:46+00:00"
+    },
+    {
+     "loc": "https://facelit.in/what-are-medi-peels/",
+     "lastmod": "2026-08-06T14:03:20+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-get-rid-of-pimples/",
+     "lastmod": "2025-01-02T16:03:45+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-remove-black-marks-on-face-quickly/",
+     "lastmod": "2025-01-11T15:53:58+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-treat-dark-spots-on-the-face/",
+     "lastmod": "2025-01-13T11:31:25+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-reduce-pigmentation-on-the-face/",
+     "lastmod": "2025-01-15T12:20:47+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-reduce-dark-pimple-spots-on-face/",
+     "lastmod": "2026-10-29T05:55:23+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-get-rid-of-large-pores-and-how-to-treat-them/",
+     "lastmod": "2025-02-10T15:11:34+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-achieve-korean-glass-skin/",
+     "lastmod": "2025-02-19T11:13:20+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-lighten-dark-lips-permanently/",
+     "lastmod": "2025-03-24T19:45:52+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-get-rid-of-clogged-pores/",
+     "lastmod": "2025-04-16T18:31:56+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-reduce-forehead-wrinkles/",
+     "lastmod": "2025-04-17T17:28:24+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-remove-scars-from-face-permanently/",
+     "lastmod": "2025-04-18T20:59:58+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-get-glowing-skin/",
+     "lastmod": "2025-04-19T19:09:49+00:00"
+    },
+    {
+     "loc": "https://facelit.in/what-is-nad-iv-therapy-used-for/",
+     "lastmod": "2025-04-30T20:38:56+00:00"
+    },
+    {
+     "loc": "https://facelit.in/what-is-nctf-treatment/",
+     "lastmod": "2025-05-03T16:27:11+00:00"
+    },
+    {
+     "loc": "https://facelit.in/ultimate-guide-to-getting-rid-of-dry-skin/",
+     "lastmod": "2025-05-23T19:15:52+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-iv-drips-improve-sleep-quality/",
+     "lastmod": "2025-05-23T22:59:36+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-does-prp-treatment-rejuvenate-your-face/",
+     "lastmod": "2025-06-04T20:54:04+00:00"
+    },
+    {
+     "loc": "https://facelit.in/everything-you-need-to-know-about-permanent-tattoo-removal/",
+     "lastmod": "2025-06-25T19:49:22+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-fade-acne-scars-on-dark-skin/",
+     "lastmod": "2025-06-25T22:13:52+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-does-microneedling-help-rejuvenate-and-brighten-the-skin/",
+     "lastmod": "2025-07-04T17:52:01+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-keep-the-skin-healthy-in-monsoon/",
+     "lastmod": "2025-07-09T18:09:16+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-choose-the-right-facial-for-your-skin-type/",
+     "lastmod": "2025-07-17T19:49:35+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-can-you-reduce-stretch-marks-with-advanced-treatments/",
+     "lastmod": "2025-08-06T16:15:24+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-remove-tan-and-dark-patches-on-face/",
+     "lastmod": "2025-10-23T16:05:25+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-treat-dry-and-flaky-skin-in-winter/",
+     "lastmod": "2025-10-23T18:58:09+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-get-rid-of-dandruff-permanently/",
+     "lastmod": "2026-08-06T14:20:00+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-get-rid-of-tan-on-face-and-body/",
+     "lastmod": "2026-08-06T14:20:00+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-get-rid-of-chickenpox-scars-on-face/",
+     "lastmod": "2026-10-29T05:55:23+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-get-rid-of-under-eye-bags-7-proven-ways/",
+     "lastmod": "2026-08-06T14:20:00+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-remove-blackheads-and-whiteheads-permanently/",
+     "lastmod": "2026-11-06T08:05:42+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-remove-accident-scars-on-face/",
+     "lastmod": "2026-08-06T14:19:59+00:00"
+    },
+    {
+     "loc": "https://facelit.in/what-laser-care-can-and-cannot-do/",
+     "lastmod": "2026-06-24T14:45:00+00:00"
+    },
+    {
+     "loc": "https://facelit.in/building-an-evening-routine-that-lasts/",
+     "lastmod": "2026-07-02T17:00:00+00:00"
+    },
+    {
+     "loc": "https://facelit.in/the-quiet-art-of-glowing-skin/",
+     "lastmod": "2026-07-08T15:30:00+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-lose-weight-quickly-in-2-weeks/",
+     "lastmod": "2024-10-07T10:55:53+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-smartphones-damage-your-skin-how-to-prevent-it/",
+     "lastmod": "2026-08-06T14:20:00+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-get-rid-of-pimple-marks-from-face/",
+     "lastmod": "2026-02-23T16:44:29+00:00"
+    }
+   ]
+  },
+  {
+   "file": "wp-sitemap-posts-page-1.xml",
+   "urls": [
+    {
+     "loc": "https://facelit.in/sample-page/",
+     "lastmod": "2026-07-14T11:05:51+00:00"
+    },
+    {
+     "loc": "https://facelit.in/",
+     "lastmod": "2026-11-06T09:50:17+00:00"
+    },
+    {
+     "loc": "https://facelit.in/blog/",
+     "lastmod": "2026-10-19T05:01:26+00:00"
+    },
+    {
+     "loc": "https://facelit.in/thank-you/",
+     "lastmod": "2026-08-06T13:30:48+00:00"
+    },
+    {
+     "loc": "https://facelit.in/appointment/",
+     "lastmod": "2026-10-19T05:23:33+00:00"
+    },
+    {
+     "loc": "https://facelit.in/contact-us/",
+     "lastmod": "2026-10-19T06:01:11+00:00"
+    },
+    {
+     "loc": "https://facelit.in/consultation/",
+     "lastmod": "2026-08-06T13:30:54+00:00"
+    },
+    {
+     "loc": "https://facelit.in/about-us/",
+     "lastmod": "2026-11-06T09:43:51+00:00"
+    },
+    {
+     "loc": "https://facelit.in/privacy-policy/",
+     "lastmod": "2026-08-06T13:34:58+00:00"
+    },
+    {
+     "loc": "https://facelit.in/ecosystem/",
+     "lastmod": "2026-11-02T05:41:01+00:00"
+    },
+    {
+     "loc": "https://facelit.in/locations/",
+     "lastmod": "2026-10-19T05:53:21+00:00"
+    }
+   ]
+  },
+  {
+   "file": "wp-sitemap-posts-service-1.xml",
+   "urls": [
+    {
+     "loc": "https://facelit.in/botox-treatments/",
+     "lastmod": "2026-10-24T05:20:23+00:00"
+    },
+    {
+     "loc": "https://facelit.in/chemical-peel-treatment/",
+     "lastmod": "2026-10-24T05:55:43+00:00"
+    },
+    {
+     "loc": "https://facelit.in/cm-slim/",
+     "lastmod": "2026-10-24T06:50:42+00:00"
+    },
+    {
+     "loc": "https://facelit.in/co2-fractional-laser/",
+     "lastmod": "2026-10-27T05:19:08+00:00"
+    },
+    {
+     "loc": "https://facelit.in/exosomes-hair-treatments/",
+     "lastmod": "2026-10-27T05:31:20+00:00"
+    },
+    {
+     "loc": "https://facelit.in/exosomes-skin-treatment/",
+     "lastmod": "2026-10-27T05:45:09+00:00"
+    },
+    {
+     "loc": "https://facelit.in/gfc-hair-treatment/",
+     "lastmod": "2026-10-24T07:11:04+00:00"
+    },
+    {
+     "loc": "https://facelit.in/glutathione-iv-drip/",
+     "lastmod": "2026-10-27T06:00:18+00:00"
+    },
+    {
+     "loc": "https://facelit.in/hair-prp/",
+     "lastmod": "2026-10-24T07:37:26+00:00"
+    },
+    {
+     "loc": "https://facelit.in/hifu/",
+     "lastmod": "2026-10-27T07:19:17+00:00"
+    },
+    {
+     "loc": "https://facelit.in/hydrafacial-treatments/",
+     "lastmod": "2026-10-24T06:56:41+00:00"
+    },
+    {
+     "loc": "https://facelit.in/hydrating-fillers-treatment/",
+     "lastmod": "2026-10-27T08:59:48+00:00"
+    },
+    {
+     "loc": "https://facelit.in/laser-hair-reduction/",
+     "lastmod": "2026-10-24T06:06:35+00:00"
+    },
+    {
+     "loc": "https://facelit.in/microneedling/",
+     "lastmod": "2026-10-27T09:04:00+00:00"
+    },
+    {
+     "loc": "https://facelit.in/mnrf-treatment/",
+     "lastmod": "2026-10-24T07:51:30+00:00"
+    },
+    {
+     "loc": "https://facelit.in/pico-450-laser/",
+     "lastmod": "2026-10-27T09:31:48+00:00"
+    },
+    {
+     "loc": "https://facelit.in/profhilo-treatment/",
+     "lastmod": "2026-10-27T09:40:10+00:00"
+    },
+    {
+     "loc": "https://facelit.in/prp-face-treatment/",
+     "lastmod": "2026-10-24T08:07:46+00:00"
+    },
+    {
+     "loc": "https://facelit.in/qr678-hair-growth/",
+     "lastmod": "2026-10-27T09:59:15+00:00"
+    },
+    {
+     "loc": "https://facelit.in/medical-weight-management/",
+     "lastmod": "2026-10-31T10:03:04+00:00"
+    },
+    {
+     "loc": "https://facelit.in/nutrition-counselling/",
+     "lastmod": "2026-10-31T10:10:44+00:00"
+    },
+    {
+     "loc": "https://facelit.in/weight-loss-injections/",
+     "lastmod": "2026-10-31T10:16:11+00:00"
+    },
+    {
+     "loc": "https://facelit.in/lifestyle-coaching/",
+     "lastmod": "2026-10-31T10:46:17+00:00"
+    },
+    {
+     "loc": "https://facelit.in/body-composition-analysis/",
+     "lastmod": "2026-10-31T10:59:47+00:00"
+    },
+    {
+     "loc": "https://facelit.in/body-contouring/",
+     "lastmod": "2026-11-02T04:33:54+00:00"
+    }
+   ]
+  },
+  {
+   "file": "wp-sitemap-posts-equipment-1.xml",
+   "urls": [
+    {
+     "loc": "https://facelit.in/ultraformer-iii/",
+     "lastmod": "2026-08-06T14:43:21+00:00"
+    },
+    {
+     "loc": "https://facelit.in/original-hydrafacial/",
+     "lastmod": "2026-08-06T14:41:41+00:00"
+    },
+    {
+     "loc": "https://facelit.in/candela-nd-yag-gentlemax-pro/",
+     "lastmod": "2026-08-06T14:42:10+00:00"
+    },
+    {
+     "loc": "https://facelit.in/picocare450-nd-yag/",
+     "lastmod": "2026-08-06T14:42:19+00:00"
+    },
+    {
+     "loc": "https://facelit.in/inmode-optimas/",
+     "lastmod": "2026-08-06T14:42:24+00:00"
+    },
+    {
+     "loc": "https://facelit.in/vivace-mnrf/",
+     "lastmod": "2026-08-06T14:42:48+00:00"
+    },
+    {
+     "loc": "https://facelit.in/co2-erbium-glass-1550nm/",
+     "lastmod": "2026-08-06T14:43:11+00:00"
+    },
+    {
+     "loc": "https://facelit.in/cm-slim-hipex-chair/",
+     "lastmod": "2026-08-06T14:43:20+00:00"
+    }
+   ]
+  },
+  {
+   "file": "wp-sitemap-posts-location-1.xml",
+   "urls": [
+    {
+     "loc": "https://facelit.in/locations/trivandrum/",
+     "lastmod": "2026-11-02T04:41:05+00:00"
+    },
+    {
+     "loc": "https://facelit.in/locations/karunagappalli/",
+     "lastmod": "2026-10-19T05:45:25+00:00"
+    },
+    {
+     "loc": "https://facelit.in/locations/guruvayur/",
+     "lastmod": "2026-11-02T04:58:36+00:00"
+    }
+   ]
+  },
+  {
+   "file": "wp-sitemap-posts-marketing_page-1.xml",
+   "urls": [
+    {
+     "loc": "https://facelit.in/6-best-anti-aging-secrets-that-actually-work/",
+     "lastmod": "2026-07-21T08:52:11+00:00"
+    },
+    {
+     "loc": "https://facelit.in/5-best-ways-to-treat-your-under-eye-aging/",
+     "lastmod": "2026-07-21T08:52:13+00:00"
+    },
+    {
+     "loc": "https://facelit.in/5-celebrity-approved-skin-treatments-you-can-try-today/",
+     "lastmod": "2026-10-22T06:56:42+00:00"
+    },
+    {
+     "loc": "https://facelit.in/5-expert-skin-care-tips-for-people-in-their-30s/",
+     "lastmod": "2026-07-21T08:52:15+00:00"
+    },
+    {
+     "loc": "https://facelit.in/acne-scar-treatment-in-trivandrum/",
+     "lastmod": "2026-07-21T08:52:17+00:00"
+    },
+    {
+     "loc": "https://facelit.in/advanced-anti-aging-treatment-for-wrinkles/",
+     "lastmod": "2026-07-21T08:52:18+00:00"
+    },
+    {
+     "loc": "https://facelit.in/skin-tag-removal-trivandrum-cautery-treatment/",
+     "lastmod": "2026-07-21T08:52:19+00:00"
+    },
+    {
+     "loc": "https://facelit.in/anti-aging-skin-treatment-guruvayur-kerala/",
+     "lastmod": "2026-07-21T08:52:20+00:00"
+    },
+    {
+     "loc": "https://facelit.in/anti-aging-solutions-for-men-skincare/",
+     "lastmod": "2026-07-21T08:52:21+00:00"
+    },
+    {
+     "loc": "https://facelit.in/anti-aging-treatments-in-trivandrum/",
+     "lastmod": "2026-07-21T08:52:24+00:00"
+    },
+    {
+     "loc": "https://facelit.in/beauty-iv-therapy-for-glowing-skin-in-trivandrum/",
+     "lastmod": "2026-07-21T08:52:25+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-acne-scar-treatment-for-sensitive-skin/",
+     "lastmod": "2026-10-22T07:02:23+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-aesthetic-clinic-in-trivandrum/",
+     "lastmod": "2026-07-21T08:52:29+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-botox-treatment-for-wrinkles-in-trivandrum/",
+     "lastmod": "2026-10-22T07:09:32+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-chemical-peel-in-guruvayur/",
+     "lastmod": "2026-07-21T08:52:32+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-chemical-peel-in-karunagappally/",
+     "lastmod": "2026-07-21T08:52:33+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-chemical-peel-in-trivandrum/",
+     "lastmod": "2026-07-21T08:52:34+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-clinic-for-facials-in-trivandrum/",
+     "lastmod": "2026-07-21T08:52:35+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-clinic-for-gfc-in-trivandrum/",
+     "lastmod": "2026-07-21T08:52:38+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-clinic-for-mnrf-in-trivandrum/",
+     "lastmod": "2026-07-21T08:52:39+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-cm-slim-body-sculpting-treatment-in-trivandrum/",
+     "lastmod": "2026-07-21T08:52:41+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-cosmetic-clinic-in-trivandrum/",
+     "lastmod": "2026-07-21T08:52:44+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-dermatologist-in-trivandrum/",
+     "lastmod": "2026-07-21T08:52:45+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-exosome-skin-treatment/",
+     "lastmod": "2026-07-21T08:52:46+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-gfc-hair-treatment-in-karunagappally/",
+     "lastmod": "2026-07-21T08:52:47+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-hair-clinic-in-guruvayur/",
+     "lastmod": "2026-07-21T08:52:50+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-hair-clinic-in-karunagappally/",
+     "lastmod": "2026-11-06T09:47:37+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-hair-clinic-in-trivandrum/",
+     "lastmod": "2026-07-21T08:52:52+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-hair-growth-treatment-in-trivandrum-qr-678/",
+     "lastmod": "2026-07-21T08:52:53+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-hair-loss-treatment-in-coimbatore/",
+     "lastmod": "2026-07-21T08:52:56+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-hifu-treatment-for-face-lifting-and-skin-tightening/",
+     "lastmod": "2026-07-21T08:52:58+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-hifu-treatment-for-face-lifting-and-skin-tightening-2/",
+     "lastmod": "2026-07-21T08:52:59+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-hydrafacial-treatment-in-trivandrum/",
+     "lastmod": "2026-10-22T07:23:09+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-iv-drip-in-coimbatore/",
+     "lastmod": "2026-07-21T08:53:03+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-iv-therapy-clinic-in-karunagappally/",
+     "lastmod": "2026-07-21T08:53:05+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-iv-therapy-clinic-in-trivandrum/",
+     "lastmod": "2026-07-21T08:53:06+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-iv-vitamin-drip-for-health/",
+     "lastmod": "2026-07-21T08:53:07+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-laser-hair-reduction-in-karunagappally/",
+     "lastmod": "2026-07-21T08:53:10+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-laser-hair-reduction-in-trivandrum/",
+     "lastmod": "2026-07-21T08:53:11+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-laser-treatment-for-deep-acne-scars/",
+     "lastmod": "2026-07-21T08:53:12+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-laser-treatments-to-remove-sun-tan-effectively/",
+     "lastmod": "2026-07-21T08:53:13+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-lip-fillers-in-trivandrum/",
+     "lastmod": "2026-07-21T08:53:18+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-medifacial-in-coimbatore/",
+     "lastmod": "2026-07-21T08:53:19+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-micro-needling-clinic-in-trivandrum/",
+     "lastmod": "2026-07-21T08:53:20+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-peels-in-trivandrum/",
+     "lastmod": "2026-07-21T08:53:23+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-profhilo-treatment-in-karunagappally/",
+     "lastmod": "2026-07-21T08:53:26+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-profhilo-treatment-in-trivandrum/",
+     "lastmod": "2026-10-22T08:44:24+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-prp-clinic-in-trivandrum/",
+     "lastmod": "2026-07-21T08:53:28+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-prp-clinic-in-trivandrum-for-hair-and-skin/",
+     "lastmod": "2026-07-21T08:53:29+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-scalp-peel-treatment-in-trivandrum/",
+     "lastmod": "2026-07-21T08:53:30+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-skin-care-clinic-in-trivandrum/",
+     "lastmod": "2026-10-22T07:53:06+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-skin-clinic-in-karunagappally/",
+     "lastmod": "2026-07-21T08:53:32+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-skin-lightening-laser-treatment-in-trivandrum/",
+     "lastmod": "2026-10-22T07:59:44+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-treatment-for-melasma-on-face/",
+     "lastmod": "2026-07-21T08:53:34+00:00"
+    },
+    {
+     "loc": "https://facelit.in/weight-loss-treatment-in-trivandrum/",
+     "lastmod": "2026-07-21T08:53:35+00:00"
+    },
+    {
+     "loc": "https://facelit.in/botox-skin-treatment-in-kerala/",
+     "lastmod": "2026-07-21T08:53:36+00:00"
+    },
+    {
+     "loc": "https://facelit.in/botox-vs-fillers-for-anti-aging-in-trivandrum/",
+     "lastmod": "2026-07-21T08:53:38+00:00"
+    },
+    {
+     "loc": "https://facelit.in/bridal-skincare-in-trivandrum/",
+     "lastmod": "2026-07-21T08:53:39+00:00"
+    },
+    {
+     "loc": "https://facelit.in/can-prp-reverse-hair-thinning-in-men/",
+     "lastmod": "2026-07-21T08:53:41+00:00"
+    },
+    {
+     "loc": "https://facelit.in/chemical-peel-before-and-after/",
+     "lastmod": "2026-07-21T08:53:43+00:00"
+    },
+    {
+     "loc": "https://facelit.in/chemical-peel-for-pigmentation-removal/",
+     "lastmod": "2026-07-21T08:53:44+00:00"
+    },
+    {
+     "loc": "https://facelit.in/co2-laser-how-does-it-improve-your-skin/",
+     "lastmod": "2026-07-21T08:53:46+00:00"
+    },
+    {
+     "loc": "https://facelit.in/cost-of-facials-in-trivandrum/",
+     "lastmod": "2026-07-21T08:53:48+00:00"
+    },
+    {
+     "loc": "https://facelit.in/cost-of-gfc-hair-treatment-in-karunagappally/",
+     "lastmod": "2026-07-21T08:53:52+00:00"
+    },
+    {
+     "loc": "https://facelit.in/cost-of-gfc-hair-treatment-in-trivandrum/",
+     "lastmod": "2026-07-21T08:53:53+00:00"
+    },
+    {
+     "loc": "https://facelit.in/cost-of-hydrafacial-in-trivandrum/",
+     "lastmod": "2026-07-21T08:53:58+00:00"
+    },
+    {
+     "loc": "https://facelit.in/cost-of-iv-therapy-in-trivandrum/",
+     "lastmod": "2026-07-21T08:53:59+00:00"
+    },
+    {
+     "loc": "https://facelit.in/laser-hair-removal-lhr-cost-in-trivandrum/",
+     "lastmod": "2026-07-21T08:54:00+00:00"
+    },
+    {
+     "loc": "https://facelit.in/cost-of-micro-needling-in-trivandrum/",
+     "lastmod": "2026-07-21T08:54:03+00:00"
+    },
+    {
+     "loc": "https://facelit.in/cost-of-mnrf-in-trivandrum/",
+     "lastmod": "2026-07-21T08:54:05+00:00"
+    },
+    {
+     "loc": "https://facelit.in/cost-of-peels-in-trivandrum/",
+     "lastmod": "2026-07-21T08:54:08+00:00"
+    },
+    {
+     "loc": "https://facelit.in/cost-of-prp-in-trivandrum/",
+     "lastmod": "2026-07-21T08:54:09+00:00"
+    },
+    {
+     "loc": "https://facelit.in/dark-circles-causes-best-treatments-in-trivandrum/",
+     "lastmod": "2026-07-21T08:54:11+00:00"
+    },
+    {
+     "loc": "https://facelit.in/dermal-fillers-types-benefits-cost-in-trivandrum/",
+     "lastmod": "2026-07-21T08:54:12+00:00"
+    },
+    {
+     "loc": "https://facelit.in/discover-the-leading-skin-specialist-in-trivandrum-transform-your-skin-at-facelit-clinic/",
+     "lastmod": "2026-07-21T08:54:13+00:00"
+    },
+    {
+     "loc": "https://facelit.in/exosome-hair-treatment-in-karunagappally/",
+     "lastmod": "2026-07-21T08:54:14+00:00"
+    },
+    {
+     "loc": "https://facelit.in/exosomes-hair-treatment-in-trivandrum/",
+     "lastmod": "2026-07-21T08:54:16+00:00"
+    },
+    {
+     "loc": "https://facelit.in/glutathione-iv-drip-in-karunagappally/",
+     "lastmod": "2026-07-21T08:54:17+00:00"
+    },
+    {
+     "loc": "https://facelit.in/glutathione-iv-drip-in-trivandrum-kerala/",
+     "lastmod": "2026-07-21T08:54:18+00:00"
+    },
+    {
+     "loc": "https://facelit.in/scalp-treatment-in-trivandrum/",
+     "lastmod": "2026-07-21T08:54:20+00:00"
+    },
+    {
+     "loc": "https://facelit.in/hair-loss-symptoms-causes-treatments/",
+     "lastmod": "2026-07-21T08:54:21+00:00"
+    },
+    {
+     "loc": "https://facelit.in/hair-loss-treatments-for-men/",
+     "lastmod": "2026-07-21T08:54:22+00:00"
+    },
+    {
+     "loc": "https://facelit.in/hair-treatment-in-trivandrum/",
+     "lastmod": "2026-07-21T08:54:23+00:00"
+    },
+    {
+     "loc": "https://facelit.in/hifu-skin-tightening-in-trivandrum/",
+     "lastmod": "2026-07-21T08:54:24+00:00"
+    },
+    {
+     "loc": "https://facelit.in/hollywood-laser-peel-can-every-skin-type-benefit/",
+     "lastmod": "2026-07-21T08:54:25+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-get-glowing-smooth-skin-in-karunagappally/",
+     "lastmod": "2026-07-21T08:54:27+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-get-glowing-smooth-skin-in-trivandrum-kerala/",
+     "lastmod": "2026-07-21T08:54:28+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-identify-the-best-skin-specialist-in-trivandrum/",
+     "lastmod": "2026-07-21T08:54:29+00:00"
+    },
+    {
+     "loc": "https://facelit.in/hydrafacial-for-glowing-skin-in-karunagappally/",
+     "lastmod": "2026-07-21T08:54:30+00:00"
+    },
+    {
+     "loc": "https://facelit.in/hydrafacial-for-glowing-skin-in-trivandrum/",
+     "lastmod": "2026-07-21T08:54:31+00:00"
+    },
+    {
+     "loc": "https://facelit.in/jawline-lift-treatment-in-trivandrum/",
+     "lastmod": "2026-07-21T08:54:37+00:00"
+    },
+    {
+     "loc": "https://facelit.in/laser-hair-removal-in-trivandrum/",
+     "lastmod": "2026-07-21T08:54:38+00:00"
+    },
+    {
+     "loc": "https://facelit.in/how-to-maintain-healthy-skin-in-the-humid-climate-of-kerala/",
+     "lastmod": "2026-07-21T08:54:39+00:00"
+    },
+    {
+     "loc": "https://facelit.in/mens-hair-loss-treatments-and-solutions/",
+     "lastmod": "2026-07-21T08:54:40+00:00"
+    },
+    {
+     "loc": "https://facelit.in/microneedling-before-and-after/",
+     "lastmod": "2026-07-21T08:54:41+00:00"
+    },
+    {
+     "loc": "https://facelit.in/mnrf-why-it-is-a-popular-treatment-for-skin-rejuvenation/",
+     "lastmod": "2026-07-21T08:54:43+00:00"
+    },
+    {
+     "loc": "https://facelit.in/open-pores-treatment-in-trivandrum/",
+     "lastmod": "2026-07-21T08:54:44+00:00"
+    },
+    {
+     "loc": "https://facelit.in/pdrn-skin-treatment-in-kerala/",
+     "lastmod": "2026-07-21T08:54:46+00:00"
+    },
+    {
+     "loc": "https://facelit.in/pigmentation-removal-treatment-in-karunagappally/",
+     "lastmod": "2026-07-21T08:54:47+00:00"
+    },
+    {
+     "loc": "https://facelit.in/pre-wedding-skincare-guide-every-bride-needs-to-know/",
+     "lastmod": "2026-07-21T08:54:48+00:00"
+    },
+    {
+     "loc": "https://facelit.in/profhilo-body-treatments/",
+     "lastmod": "2026-07-21T08:54:49+00:00"
+    },
+    {
+     "loc": "https://facelit.in/prp-face-treatment-trivandrum/",
+     "lastmod": "2026-07-21T08:54:50+00:00"
+    },
+    {
+     "loc": "https://facelit.in/skin-booster-restylane-treatment-trivandrum/",
+     "lastmod": "2026-07-21T08:54:51+00:00"
+    },
+    {
+     "loc": "https://facelit.in/salmon-dna-skin-treatment-benefits/",
+     "lastmod": "2026-07-21T08:54:52+00:00"
+    },
+    {
+     "loc": "https://facelit.in/skin-boosters-help-reduce-fine-lines-and-wrinkles/",
+     "lastmod": "2026-07-21T08:54:54+00:00"
+    },
+    {
+     "loc": "https://facelit.in/skin-brightening-treatments/",
+     "lastmod": "2026-07-21T08:54:56+00:00"
+    },
+    {
+     "loc": "https://facelit.in/skin-glow-facial-center/",
+     "lastmod": "2026-07-21T08:54:57+00:00"
+    },
+    {
+     "loc": "https://facelit.in/skin-tag-and-tan-removal-in-trivandrum/",
+     "lastmod": "2026-07-21T08:54:59+00:00"
+    },
+    {
+     "loc": "https://facelit.in/skin-treatments-for-sun-damage-in-karunagappally/",
+     "lastmod": "2026-07-21T08:55:01+00:00"
+    },
+    {
+     "loc": "https://facelit.in/skin-treatments-for-sun-damage-in-trivandrum/",
+     "lastmod": "2026-07-21T08:55:02+00:00"
+    },
+    {
+     "loc": "https://facelit.in/skincare-and-hair-care-during-seasonal-changes/",
+     "lastmod": "2026-07-21T08:55:03+00:00"
+    },
+    {
+     "loc": "https://facelit.in/the-truth-about-laser-hair-removal-is-it-permanent/",
+     "lastmod": "2026-07-21T08:55:04+00:00"
+    },
+    {
+     "loc": "https://facelit.in/the-ultimate-guide-to-skin-and-aesthetic-treatments-in-trivandrum-kerala/",
+     "lastmod": "2026-07-21T08:55:06+00:00"
+    },
+    {
+     "loc": "https://facelit.in/top-10-anti-aging-treatments-for-glowing-skin-%e2%9c%a8/",
+     "lastmod": "2026-07-21T08:55:07+00:00"
+    },
+    {
+     "loc": "https://facelit.in/top-10-skin-problems-and-how-to-treat-them-effectively/",
+     "lastmod": "2026-07-21T08:55:08+00:00"
+    },
+    {
+     "loc": "https://facelit.in/top-5-trending-anti-aging-treatments-in-trivandrum/",
+     "lastmod": "2026-07-21T08:55:10+00:00"
+    },
+    {
+     "loc": "https://facelit.in/under-eye-dark-circles-treatment-in-karunagappally/",
+     "lastmod": "2026-07-21T08:55:12+00:00"
+    },
+    {
+     "loc": "https://facelit.in/under-eye-dark-circles-treatment-in-trivandrum-kerala/",
+     "lastmod": "2026-07-21T08:55:13+00:00"
+    },
+    {
+     "loc": "https://facelit.in/understanding-the-7-types-of-acne-causes-symptoms-solutions/",
+     "lastmod": "2026-07-21T08:55:14+00:00"
+    },
+    {
+     "loc": "https://facelit.in/yellow-peel-treatment-benefits-procedure-side-effects/",
+     "lastmod": "2026-11-06T08:07:03+00:00"
+    },
+    {
+     "loc": "https://facelit.in/skin-treatments/",
+     "lastmod": "2026-10-19T05:15:05+00:00"
+    },
+    {
+     "loc": "https://facelit.in/anti-aging-treatments/",
+     "lastmod": "2026-11-02T06:43:03+00:00"
+    },
+    {
+     "loc": "https://facelit.in/best-hair-treatments/",
+     "lastmod": "2026-11-03T05:03:16+00:00"
+    },
+    {
+     "loc": "https://facelit.in/body-treatments/",
+     "lastmod": "2026-11-03T05:23:41+00:00"
+    },
+    {
+     "loc": "https://facelit.in/obesity-and-weight-management/",
+     "lastmod": "2026-11-03T05:38:57+00:00"
+    }
+   ]
+  },
+  {
+   "file": "wp-sitemap-taxonomies-category-1.xml",
+   "urls": [
+    {
+     "loc": "https://facelit.in/category/health-wellness/"
+    },
+    {
+     "loc": "https://facelit.in/category/skincare-treatments/"
+    },
+    {
+     "loc": "https://facelit.in/category/hair-restoration/"
+    },
+    {
+     "loc": "https://facelit.in/category/skin/"
+    },
+    {
+     "loc": "https://facelit.in/category/body/"
+    },
+    {
+     "loc": "https://facelit.in/category/anti-aging/"
+    },
+    {
+     "loc": "https://facelit.in/category/hair/"
+    }
+   ]
+  },
+  {
+   "file": "wp-sitemap-taxonomies-treatment_category-1.xml",
+   "urls": [
+    {
+     "loc": "https://facelit.in/treatment-category/anti-aging/"
+    },
+    {
+     "loc": "https://facelit.in/treatment-category/body/"
+    },
+    {
+     "loc": "https://facelit.in/treatment-category/hair/"
+    },
+    {
+     "loc": "https://facelit.in/treatment-category/skin/"
+    },
+    {
+     "loc": "https://facelit.in/treatment-category/weight-management/"
+    }
+   ]
+  }
+ ]
+}
