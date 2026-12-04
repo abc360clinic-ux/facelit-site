@@ -24,7 +24,11 @@ function doPost(e) {
   lock.waitLock(10000);
   try {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+    let sheet = ss.getSheetByName(SHEET_NAME);
+    if (!sheet) { // a new spreadsheet: use its empty first tab, renamed "Leads"
+      const first = ss.getSheets()[0];
+      sheet = first.getLastRow() === 0 ? first.setName(SHEET_NAME) : ss.insertSheet(SHEET_NAME);
+    }
     if (sheet.getLastRow() === 0) {
       sheet.appendRow(["Received (IST)", "Lead ID", "Via"].concat(COLUMNS.map(function (c) { return c[1]; })));
       sheet.setFrozenRows(1);
