@@ -1578,8 +1578,20 @@
       status.textContent = message || "";
     }
 
+    /** Number for the clinic picked in the form's location field (facelitMailer.clinicNumbers), if any. */
+    function clinicNumberForForm(form) {
+      var map = (window.facelitMailer && window.facelitMailer.clinicNumbers) || {};
+      var location = String(
+        (form.querySelector('[name="location"]') || {}).value || ""
+      ).trim();
+      return location && map[location] ? String(map[location]).replace(/\D+/g, "") : "";
+    }
+
     function waNumberFromLink(link) {
-      var number = String(link.getAttribute("data-wa-number") || "").replace(
+      if (!link.hasAttribute("data-wa-default")) {
+        link.setAttribute("data-wa-default", link.getAttribute("data-wa-number") || "");
+      }
+      var number = String(link.getAttribute("data-wa-default") || "").replace(
         /\D+/g,
         ""
       );
@@ -1641,6 +1653,8 @@
     }
 
     function callNumberForForm(form, link) {
+      var picked = clinicNumberForForm(form);
+      if (picked) return picked;
       var mapRaw = link.getAttribute("data-call-numbers") || "";
       var map = null;
       try {
@@ -1667,7 +1681,7 @@
       var error = validateWhatsAppPayload(payload);
       var ready = !error;
       links.forEach(function (link) {
-        var number = waNumberFromLink(link);
+        var number = clinicNumberForForm(form) || waNumberFromLink(link);
         if (!number) return;
         link.setAttribute("data-wa-number", number);
         if (ready) {

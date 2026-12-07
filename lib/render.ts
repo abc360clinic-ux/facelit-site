@@ -1,11 +1,12 @@
 import { CLINICS, clinicSchema } from "./clinics";
+import { clinicNumbers, contactDock } from "./contact-dock";
 import type { Page } from "./pages";
 
 const GTM = "GTM-M8L82NNR", GA4 = "G-B8EYSGPS41", PIXEL = "1931994780803861";
 // Google Ads conversion + Meta Lead, fired on /thank-you/ after a form is sent (carried over from the live WP thank-you page)
 const ADS_CONVERSION = "AW-16547983973/ryVECOvHod8cEOXk2NI9";
 const THEME = "/wp-content/themes/facelit/assets";
-const mailer = { bookingUrl: "/api/booking/", whatsappGoUrl: "/api/whatsapp-go/", callGoUrl: "/api/call-go/", thankYouUrl: "/thank-you/" };
+const mailer = { bookingUrl: "/api/booking/", whatsappGoUrl: "/api/whatsapp-go/", callGoUrl: "/api/call-go/", thankYouUrl: "/thank-you/", clinicNumbers };
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const meta = (attr: string, k: string, v?: string | null) => (v ? `<meta ${attr}="${k}" content="${esc(v)}">` : "");
 
@@ -48,6 +49,7 @@ ${lcp ? `<link rel="preload" as="image" href="${esc(lcp)}" fetchpriority="high">
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=${PIXEL}&ev=PageView&noscript=1" alt=""></noscript>
 ${p.bodyHtml.replace(/(<form[^>]*data-booking-form[^>]*>)/g, `$1${honeypot}`)}
 <script>var facelitMailer=${JSON.stringify(mailer)};</script>
+${contactDock(p.path)}
 <script src="${THEME}/js/site.js"></script>
 ${p.path === "/thank-you/" ? `<script>gtag('event','conversion',{'send_to':'${ADS_CONVERSION}'});fbq('track','Lead');</script>` : ""}
 </body>
