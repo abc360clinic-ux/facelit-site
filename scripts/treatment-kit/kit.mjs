@@ -121,6 +121,10 @@ export const compareTable = (cols, rows) => `
 
 export const whyList = (rows) => `<ol class="cp-why">${rows.map(([t, d], i) => `<li><span class="n">0${i + 1}</span><div><h3 class="font-serif">${t}</h3><p>${d}</p></div></li>`).join("\n ")}</ol>`;
 
+/** "Medically reviewed by" byline. Reuse DOCTOR unless another doctor reviews the page. */
+export const DOCTOR = { name: "Dr. Devi KR", qual: "MBBS, MD", role: "General Physician, Aesthetic &amp; Cosmetic Medicine", org: "Facelit Aesthetics and Longevity Clinic", img: "/wp-content/uploads/2026/07/devi.webp", url: "/about-us/" };
+export const reviewer = (updated, d = DOCTOR) => `<div class="cp-rev"><img src="${d.img}" alt="${d.name}, ${d.qual}" width="1143" height="1376" loading="lazy" decoding="async"><div><small>Medically reviewed by</small><b><a href="${d.url}">${d.name}</a>, ${d.qual}</b><span>${d.role}. Founder, ${d.org}.</span>${updated ? `<span>Updated ${updated}</span>` : ""}</div></div>`;
+
 export const links = (rows) => `<div class="cp-links">${rows.map(([h, s, t]) => `<a href="${h}"><span><small>${s}</small>${t}</span>${arrow}</a>`).join("\n ")}</div>`;
 
 export const cta = (title, text) => `
@@ -138,7 +142,7 @@ export const cta = (title, text) => `
  </section>`;
 
 /** Replace the page's <main>, update SEO head and JSON-LD (FAQ, MedicalProcedure, breadcrumbs). */
-export function writePage(jsonPath, sections, { title, desc, image, faqs, procedure, crumbs }) {
+export function writePage(jsonPath, sections, { title, desc, image, faqs, procedure, crumbs, reviewed }) {
   const css = fs.readFileSync(new URL("./cp.css", import.meta.url), "utf8");
   const js = fs.readFileSync(new URL("./cp.js", import.meta.url), "utf8");
   const main = `<main class="cp relative overflow-x-clip text-ink">\n<style>${css}</style>${sections.join("")}\n<script>${js}</script>\n </main>`;
@@ -151,7 +155,13 @@ export function writePage(jsonPath, sections, { title, desc, image, faqs, proced
   h.description = h.og.description = h.tw.description = desc;
   if (image) h.og.image = h.tw.image = image;
   const strip = (x) => x.replace(/<[^>]+>/g, "");
-  h.jsonld = h.jsonld.filter((j) => !/"(FAQPage|MedicalProcedure|BreadcrumbList)"/.test(j));
+  h.jsonld = h.jsonld.filter((j) => !/"(FAQPage|MedicalProcedure|BreadcrumbList|MedicalWebPage)"/.test(j));
+  // reviewed: { date: "YYYY-MM-DD", doctor?: DOCTOR }. Adds a MedicalWebPage with reviewedBy.
+  if (reviewed) {
+    const d = reviewed.doctor || DOCTOR, plain = (x) => x.replace(/&amp;/g, "&");
+    h.jsonld.push(JSON.stringify({ "@context": "https://schema.org", "@type": "MedicalWebPage", url: h.canonical, name: title, lastReviewed: reviewed.date,
+      reviewedBy: { "@type": "Person", name: d.name, honorificSuffix: d.qual, jobTitle: plain(d.role), url: "https://facelit.in" + d.url, worksFor: { "@type": "MedicalClinic", name: d.org, url: "https://facelit.in/" } } }));
+  }
   h.jsonld.push(JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: strip(q), acceptedAnswer: { "@type": "Answer", text: strip(a) } })) }));
   if (procedure) h.jsonld.push(JSON.stringify({ "@context": "https://schema.org", "@type": "MedicalProcedure", url: h.canonical, description: desc, image, ...procedure }));
   if (crumbs) h.jsonld.push(JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) }));

@@ -278,3 +278,10 @@
 .cp-mcard>b{font-weight:400;font-size:2.4rem;line-height:1.05}
 .cp-mcard div{display:flex;align-items:baseline;gap:.75rem;padding-top:.8rem;border-top:1px solid rgba(253,247,239,.15);font-size:.85rem;color:rgba(253,247,239,.78)}
 .cp-mcard div span{flex:none;min-width:5.5rem;font-size:1.35rem;color:var(--cp-cream)}
+.cp-rev{display:flex;align-items:center;gap:.9rem;margin-top:1.5rem;padding:.85rem 1rem;border:1px solid var(--cp-line);border-radius:1.1rem;background:rgba(255,255,255,.55);max-width:34rem}
+.cp-rev img{width:3.25rem;height:3.25rem;flex:none;border-radius:999px;object-fit:cover;object-position:50% 10%}
+.cp-rev small{display:block;font-size:10px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--cp-accent)}
+.cp-rev b{display:block;margin-top:.15rem;font-size:.95rem;font-weight:500;color:var(--cp-forest)}
+.cp-rev b a{text-decoration:underline;text-underline-offset:3px}
+.cp-rev span{display:block;margin-top:.1rem;font-size:.8rem;line-height:1.45;color:var(--cp-ink-soft)}
+.cp-scar svg{display:block;width:100%;height:auto;max-height:4.5rem;margin-bottom:1rem;border-radius:.75rem;background:#fbf4ea}
