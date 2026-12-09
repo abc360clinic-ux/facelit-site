@@ -3,7 +3,7 @@ const site = "https://facelit.in";
 export const CLINICS = [
   { slug: "trivandrum", name: "Facelit Skin, Hair & Wellness Clinic – Kowdiar, Thiruvananthapuram", phone: "+917356657222",
     street: "C 10, Jawahar Nagar, Kowdiar", city: "Thiruvananthapuram", zip: "695003" },
-  { slug: "karunagappalli", name: "Facelit Skin, Hair & Wellness Clinic – Karunagappally, Kollam", phone: "+917736699391",
+  { slug: "karunagappalli", name: "Facelit Skin, Hair & Wellness Clinic – Karunagappally, Kollam", phone: "+917994773222",
     street: "Building No: 1205 I, First Floor, Pada South, GG Plaza, Lalaji Junction", city: "Karunagappalli", zip: "690518" },
   { slug: "guruvayur", name: "Facelit Skin, Hair & Wellness Clinic – Guruvayur, Thrissur", phone: "+919895111059",
     street: "1st Floor, MVK Jahas Arcade, Near Pancharamukku", city: "Guruvayur", zip: "680101" },

@@ -1,5 +1,5 @@
 import { CLINICS, clinicSchema } from "./clinics";
-import { clinicNumbers, contactDock } from "./contact-dock";
+import { addClinicWhatsApp, clinicNumbers, contactDock } from "./contact-dock";
 import type { Page } from "./pages";
 
 const GTM = "GTM-M8L82NNR", GA4 = "G-B8EYSGPS41", PIXEL = "1931994780803861";
@@ -47,7 +47,7 @@ ${lcp ? `<link rel="preload" as="image" href="${esc(lcp)}" fetchpriority="high">
 <body class="relative min-h-full bg-cream-deep text-ink antialiased">
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=${PIXEL}&ev=PageView&noscript=1" alt=""></noscript>
-${p.bodyHtml.replace(/(<form[^>]*data-booking-form[^>]*>)/g, `$1${honeypot}`)}
+${addClinicWhatsApp(p.bodyHtml).replace(/(<form[^>]*data-booking-form[^>]*>)/g, `$1${honeypot}`)}
 <script>var facelitMailer=${JSON.stringify(mailer)};</script>
 ${contactDock(p.path)}
 <script src="${THEME}/js/site.js"></script>

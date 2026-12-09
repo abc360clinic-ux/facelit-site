@@ -17,7 +17,7 @@ const clinics = [
   ["kgp", "Karunagappally", "Kollam", U + "Asset-5-2.webp", 603, 402,
     "Facelit skin, hair and wellness care for Kollam's coastal belt, so you get a doctor-led consultation close to home.",
     "Building No. 1205, First Floor, GG Plaza, Lalaji Junction, Karunagappally, Kerala 690518",
-    "tel:+917736699391", "77366 99391",
+    "tel:+917994773222", "79947 73222",
     "https://www.google.com/maps/place/Facelit+Skin+Hair+%26+Wellness+Karunagappally/@9.0498558,76.5337749,17z/data=!3m1!4b1!4m6!3m5!1s0x3b06031c803b58ed:0x97588ea84d87fe57!8m2!3d9.0498558!4d76.5363498",
     "/locations/karunagappalli/", ["Kollam", "Kayamkulam", "Oachira", "Alappuzha", "Pathanamthitta"]],
   ["gvr", "Guruvayur", "Thrissur", U + "Asset-6-2.webp", 604, 403,

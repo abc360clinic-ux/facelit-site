@@ -1,6 +1,7 @@
 // Floating Call + WhatsApp buttons on every page. Either one opens a popup where the visitor picks a clinic and
 // leaves a name and number; the lead goes to /api/call-go or /api/whatsapp-go (sheet + email), then the phone dialer
 // or WhatsApp opens for that clinic. Numbers come from CLINICS, so they always match the rest of the site.
+// addClinicWhatsApp() also puts a WhatsApp link beside every clinic phone number in the page content.
 import { CLINICS } from "./clinics";
 
 // `value` is what the booking forms send as `location`, so leads read the same in the sheet and emails.
@@ -13,6 +14,22 @@ const clinics = CLINICS.map((c) => ({ ...META[c.slug], num: c.phone.replace(/\D+
 
 /** Location value -> number (digits only); site.js uses it so form Call/WhatsApp buttons follow the chosen clinic. */
 export const clinicNumbers: Record<string, string> = Object.fromEntries(clinics.map((c) => [c.value, c.num]));
+
+// One WhatsApp message per clinic. {who} and {for} are filled with the visitor's name and treatment when known.
+const TREAT: Record<string, string> = { Skin: "skin treatment", Hair: "hair treatment", Laser: "laser treatment", Wellness: "body and weight care" };
+const template = (c: (typeof clinics)[number]) =>
+  `Hi Facelit ${c.label}! {who}I'd like to book a consultation{for} at your ${c.label} clinic (${c.area}). Could you please share the available slots?`;
+const fill = (t: string, name = "", treatment = "") =>
+  t.replace("{who}", () => (name ? `I'm ${name} and I found you on facelit.in. ` : "I found you on facelit.in. "))
+    .replace("{for}", () => (treatment && treatment !== "General enquiry" ? ` for ${TREAT[treatment] ?? treatment}` : ""));
+
+/** Pre-filled WhatsApp text for a clinic (by location value, e.g. "Karunagappalli"), or null for an unknown location. */
+export function whatsappText(location: string, name = "", treatment = ""): string | null {
+  const c = clinics.find((x) => x.value === location);
+  return c ? fill(template(c), name, treatment) : null;
+}
+const waUrl = (c: (typeof clinics)[number]) => `https://wa.me/${c.num}?text=${encodeURIComponent(fill(template(c)))}`;
+const attr = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 const PHONE = '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/>';
 const icon = (d: string) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -81,10 +98,23 @@ const CSS = `
 .fx-status:empty{display:none}
 .fx-status.is-error{color:#b4442c}
 .fx-status a{color:inherit;font-weight:600}
+.fx-acts{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:1rem}
+.fx-acts>.footer-clinics__phone{margin-top:0}
+.footer-clinics__phone.fx-wa{color:#167a43;border-color:rgba(22,122,67,.3)}
+.footer-clinics__phone.fx-wa:hover{background:#eef7f1;border-color:rgba(22,122,67,.55);color:#11603a}
+.fx-acts--card{margin:0;gap:0 1.1rem}
+.lc-btn--wa{background:#167a43;border-color:#167a43}
+.lc-acts:has(.lc-btn--wa) .lc-btn--o{grid-column:1/-1}
+.fx-acts--inline{margin:0;gap:.5rem 1.25rem}
+.fx-wa-link{display:inline-flex;align-items:center;gap:.35rem;font-weight:500;color:#167a43}
+.fx-wa-link svg{width:1.1rem;height:1.1rem}
 `;
 
 const JS = `(function(){
-var d=document,dlg=d.getElementById("fx-dlg");if(!dlg||!dlg.showModal)return;
+var d=document,TR=${JSON.stringify(TREAT)};
+d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-fx-track]");if(!a)return;var m=a.getAttribute("data-fx-track"),l=a.getAttribute("data-fx-loc");
+try{window.gtag&&gtag("event",m==="call"?"click_to_call":"whatsapp_click",{clinic_location:l})}catch(x){}try{window.fbq&&fbq("track","Contact",{content_name:l})}catch(x){}});
+var dlg=d.getElementById("fx-dlg");if(!dlg||!dlg.showModal)return;
 var f=dlg.querySelector("form"),M=window.facelitMailer||{},mode="call",st=dlg.querySelector("[data-fx-status]"),go=dlg.querySelector("[data-fx-go]");
 var T={call:["Call a Facelit clinic","Choose your nearest clinic and leave your number. If the line is busy, the clinic will call you back."],
 whatsapp:["Chat with us on WhatsApp","Choose your nearest clinic and we will open a WhatsApp chat with their team."]};
@@ -121,7 +151,7 @@ var ev=mode==="call"?"click_to_call":"whatsapp_click";
 try{window.gtag&&gtag("event",ev,{clinic_location:where})}catch(x){}
 try{window.fbq&&fbq("track","Contact",{content_name:where})}catch(x){}
 if(mode==="call"){var tel="tel:+"+n;say("Connecting you to our "+p+" clinic. Not ringing? Call <a href=\\""+tel+"\\">"+fmt(n)+"</a>");location.href=tel}
-else{var msg="Hi Facelit, I'm "+name+". I'd like to book a consultation"+(tr?" for "+treat:"")+" at your "+p+" clinic.",wa="https://wa.me/"+n+"?text="+encodeURIComponent(msg);
+else{var msg=r.getAttribute("data-msg").replace("{who}",function(){return "I'm "+name+" and I found you on facelit.in. "}).replace("{for}",function(){return tr?" for "+(TR[treat]||treat):""}),wa="https://wa.me/"+n+"?text="+encodeURIComponent(msg);
 say("Opening WhatsApp. Didn't open? <a href=\\""+wa+"\\" target=\\"_blank\\" rel=\\"noopener\\">Tap here</a>");var w=window.open(wa,"_blank");if(w)w.opener=null;else location.href=wa}});
 var dock=d.querySelector("[data-fx-dock]"),mq=window.matchMedia("(max-width:767px)");
 d.addEventListener("focusin",function(e){if(mq.matches&&!dlg.contains(e.target)&&/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))dock.classList.add("is-hidden")});
@@ -133,7 +163,7 @@ const minify = (s: string) => s.replace(/\n/g, "");
 /** Markup, styles and script for the dock and its popup; `path` preselects the clinic on location pages. */
 export function contactDock(path: string): string {
   const here = clinics.find((c) => c.match.test(path));
-  const locs = clinics.map((c) => `<label class="fx-loc"><input type="radio" name="location" value="${c.value}" data-n="${c.num}" data-label="${c.label}"${c === here ? " checked" : ""}><span class="fx-pin">${ICON_PIN}</span><span><b>${c.label}</b><small>${c.area}</small></span><span class="fx-tick" aria-hidden="true"></span></label>`).join("");
+  const locs = clinics.map((c) => `<label class="fx-loc"><input type="radio" name="location" value="${c.value}" data-n="${c.num}" data-label="${c.label}" data-msg="${attr(template(c))}"${c === here ? " checked" : ""}><span class="fx-pin">${ICON_PIN}</span><span><b>${c.label}</b><small>${c.area}</small></span><span class="fx-tick" aria-hidden="true"></span></label>`).join("");
   const chips = ["Skin", "Hair", "Laser", "Wellness"].map((t) => `<label class="fx-chip"><input type="radio" name="treatment" value="${t}"><span>${t === "Wellness" ? "Body &amp; weight" : t}</span></label>`).join("");
   return `<style>${minify(CSS)}</style>
 <div class="fx-dock" data-fx-dock><button type="button" class="fx-btn fx-btn--call" data-fx-open="call" aria-haspopup="dialog">${ICON_CALL}<span>Call a clinic</span></button><button type="button" class="fx-btn fx-btn--wa" data-fx-open="whatsapp" aria-haspopup="dialog">${ICON_WA}<span>WhatsApp us</span></button></div>
@@ -149,4 +179,26 @@ export function contactDock(path: string): string {
 <p class="fx-note">We only use your details to help with your enquiry.</p>
 </form></dialog>
 <script>${JS}</script>`;
+}
+
+const PHONE_LINK = /<a href="tel:\+(\d{12})" class="(footer-clinics__phone btn-press|loc-card__phone|lc-btn|shrink-0 font-medium text-forest)">[\s\S]*?<\/a>/g;
+
+/**
+ * Puts a WhatsApp link (with that clinic's pre-filled message) beside each clinic phone link in the page content:
+ * footer clinic cards, About page cards, the /locations/ carousel and each location page. Other tel: links are left alone.
+ */
+export function addClinicWhatsApp(html: string): string {
+  return html.replace(PHONE_LINK, (call, num: string, cls: string) => {
+    const c = clinics.find((x) => x.num === num);
+    if (!c) return call;
+    const track = `data-fx-loc="${c.value}"`;
+    const tel = call.replace("<a ", `<a data-fx-track="call" ${track} `);
+    const wa = (klass: string, inner: string) =>
+      `<a href="${attr(waUrl(c))}" target="_blank" rel="noopener" class="${klass}" data-fx-track="whatsapp" ${track} aria-label="WhatsApp our ${c.label} clinic">${inner}</a>`;
+    const ico = (klass: string) => ICON_WA.replace("<svg", `<svg class="${klass}"`);
+    if (cls === "lc-btn") return tel + wa("lc-btn lc-btn--wa", `${ICON_WA}WhatsApp`);
+    if (cls === "loc-card__phone") return `<div class="fx-acts fx-acts--card">${tel}${wa("loc-card__phone fx-wa", `${ico("loc-card__phone-icon")}<span>WhatsApp</span>`)}</div>`;
+    if (cls.startsWith("footer")) return `<div class="fx-acts">${tel}${wa("footer-clinics__phone btn-press fx-wa", `${ico("footer-clinics__icon")}<span>WhatsApp</span>`)}</div>`;
+    return `<div class="fx-acts fx-acts--inline shrink-0">${tel}${wa("fx-wa-link", `${ICON_WA}WhatsApp`)}</div>`;
+  });
 }
