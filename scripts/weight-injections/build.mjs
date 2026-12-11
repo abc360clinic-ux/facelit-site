@@ -201,7 +201,7 @@ const sections = [
 
   shell("medicines", `${head("Compare medicines", "Tirzepatide vs Semaglutide vs Liraglutide", "The three main weight loss injections, side by side. Tap a medicine to learn more.")}
  <div class="bx-wrap">${compareChart}<div>${medTabs}</div></div>
- <p class="cp-note" style="margin-top:1rem">*Ozempic is approved for type 2 diabetes. Brand availability in India changes, so your doctor will advise on the right, genuine product for you.</p>`),
+ <p class="cp-note" style="margin-top:1rem">*Ozempic is approved for type 2 diabetes. Brand availability in India changes, so your doctor will advise on the right, genuine product for you. <a href="/semaglutide/">Semaglutide doses, injecting and side effects</a>.</p>`),
 
   shell("eligible", `${head("Eligibility check", "Could Weight Loss Injections Be Right for You?", "Enter your details and tick anything that applies for a quick guide. Your doctor makes the final decision after a full assessment.")}${elig}`),
 
@@ -332,7 +332,7 @@ const sections = [
  <div class="cp-center"><button type="button" class="cp-showmore" data-faqmore aria-expanded="false">More questions</button></div>`),
 
   shell("", `${head("Next steps", "Part of Your Weight Management Plan", "")}
- ${k.links([["/medical-weight-management/", "Programme", "Medical weight management"], ["/nutrition-counselling/", "Programme", "Nutrition counselling"], ["/lifestyle-coaching/", "Programme", "Lifestyle coaching"], ["/body-composition-analysis/", "Test", "Body composition analysis"], ["/body-contouring/", "Treatment", "Body contouring"]])}`),
+ ${k.links([["/glp-1-weight-loss/", "Guide", "GLP-1 weight loss treatment"], ["/semaglutide/", "Medicine guide", "Semaglutide: Wegovy, Ozempic &amp; Rybelsus"], ["/semaglutide-weight-loss/", "Programme", "Semaglutide weight loss programme"], ["/medical-weight-management/", "Programme", "Medical weight management"], ["/nutrition-counselling/", "Programme", "Nutrition counselling"], ["/lifestyle-coaching/", "Programme", "Lifestyle coaching"], ["/body-composition-analysis/", "Test", "Body composition analysis"], ["/body-contouring/", "Treatment", "Body contouring"]])}`),
 
   k.cta("Curious whether weight loss injections are right for you?", "Book a doctor consultation. We'll check your health, explain Mounjaro, Wegovy and other options in plain language, and help you decide safely."),
 ];
