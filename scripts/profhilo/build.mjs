@@ -303,8 +303,8 @@ const sections = [
 sections[4] = sections[4].replace("</section>", `${pageCss}${pageJs}</section>`);
 
 k.writePage(process.argv[2], sections, {
-  title: "Profhilo Treatment in Kerala | Skin Booster for Glow & Firmness | Facelit",
-  desc: "Doctor-led Profhilo in Trivandrum, Kollam & Thrissur. Ultra-pure hyaluronic acid that hydrates, firms and smooths crepey, dull skin on the face, neck and hands. 2-session course.",
+  title: "Profhilo price in Kerala for thin, crepey skin | Facelit",
+  desc: "Skin feeling thin and lined around the cheeks and neck? Profhilo is two sessions a month apart. It hydrates without changing your face.",
   image: "https://facelit.in/wp-content/uploads/2026/08/skin-hero-1.webp",
   faqs,
   procedure: { name: "Profhilo Skin Bio-remodelling", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Face, neck, chest and hands",

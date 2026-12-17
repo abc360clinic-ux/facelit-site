@@ -318,8 +318,8 @@ const sections = [
 sections[3] = sections[3].replace("</section>", `${pageCss}${pageJs}</section>`);
 
 k.writePage(process.argv[2], sections, {
-  title: "Nutrition Counselling in Kerala | Diet Plans for Weight Loss & PCOS | Facelit",
-  desc: "Personal nutrition counselling at Facelit, Trivandrum, Kollam & Thrissur. Practical Kerala meal plans for weight loss, PCOS, diabetes, thyroid and healthy skin and hair. No crash diets.",
+  title: "Dietitian for weight loss and PCOS in Kerala | Facelit",
+  desc: "Confused about what to eat? Our nutritionist builds a plan around Kerala food you already like, so you can stick to it. PCOS and diabetes too.",
   image: "https://facelit.in/wp-content/uploads/2026/08/obesity-weight-management-hero.webp",
   faqs,
   procedure: { name: "Nutrition Counselling", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Whole body",

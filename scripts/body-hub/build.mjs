@@ -301,8 +301,8 @@ const sections = [
 sections[2] = sections[2].replace("</section>", `${pageCss}${pageJs}</section>`);
 
 k.writePage(process.argv[2], sections, {
-  title: "Body Treatments in Kerala | CM Slim, Laser Hair Reduction & MNRF | Facelit",
-  desc: "Non-surgical body treatments at Facelit, Trivandrum, Kollam & Thrissur: CM Slim sculpting, HIFU tightening, laser hair reduction, MNRF for stretch marks and glutathione IV for glowing skin.",
+  title: "Body treatments for fat, hair and stretch marks | Facelit",
+  desc: "Stubborn tummy fat, unwanted hair or stretch marks? See which body treatment suits you, how many sessions it takes and what it feels like.",
   image: "https://facelit.in/wp-content/uploads/2026/08/obesity-weight-management-hero.webp",
   faqs,
   procedure: { name: "Non-Surgical Body Treatments", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Body",

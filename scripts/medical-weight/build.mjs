@@ -293,8 +293,8 @@ const sections = [
 sections[3] = sections[3].replace("</section>", `${pageCss}${pageJs}</section>`);
 
 k.writePage(process.argv[2], sections, {
-  title: "Medical Weight Management in Kerala | Doctor-Led Weight Loss | Facelit",
-  desc: "Doctor-led medical weight loss at Facelit, Trivandrum, Kollam & Thrissur. We test for insulin resistance, PCOS and thyroid, then build a safe plan with diet, activity and medicines if suitable.",
+  title: "Weight loss doctor in Kerala: medical programme | Facelit",
+  desc: "Lost weight before and put it all back on? Our doctors look at thyroid, PCOS and sugar first, then plan food, activity and follow-ups.",
   image: "https://facelit.in/wp-content/uploads/2026/08/about-hero.webp",
   faqs,
   procedure: { name: "Medical Weight Management", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Whole body",

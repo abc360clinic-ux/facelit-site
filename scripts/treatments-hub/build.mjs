@@ -338,10 +338,10 @@ sections[2] = sections[2].replace("</section>", `${pageCss}</section>`);
 sections[sections.length - 2] = sections[sections.length - 2].replace("</section>", `${pageJs}</section>`); // after the directory markup
 
 const jsonPath = process.argv[2];
-const title = "Skin, Hair & Weight Loss Treatments in Trivandrum | Facelit";
+const title = "Skin, hair and weight loss treatments in Kerala | Facelit";
 k.writePage(jsonPath, sections, {
   title,
-  desc: "Find the right treatment for acne, scars, pigmentation, hair fall, wrinkles or weight. Doctor-led care at Facelit in Trivandrum, Karunagappally and Guruvayur.",
+  desc: "Find the right treatment for your concern: acne, scars, pigmentation, hair fall, ageing or weight. Doctor-led care in Trivandrum, Kollam and Guruvayur.",
   image: "https://facelit.in" + HERO[0],
   faqs,
   crumbs: [["Home", "https://facelit.in/"], ["Treatments", "https://facelit.in/treatments/"]],

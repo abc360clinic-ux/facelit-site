@@ -280,8 +280,8 @@ const sections = [
 ];
 
 k.writePage(process.argv[2], sections, {
-  title: "QR678 Hair Treatment in Kerala | Stop Hair Fall & Regrow Hair | Facelit",
-  desc: "Doctor-led QR678 Neo hair growth treatment in Trivandrum, Kollam & Thrissur. A patented growth peptide formula that slows hair fall and thickens thinning hair. No blood draw, no downtime.",
+  title: "QR678 hair treatment cost in Kerala | Facelit",
+  desc: "Hair thinning but you'd rather avoid a blood draw? QR678 is a ready-made growth formula. 8 sessions, 3 weeks apart. See cost and results.",
   image: "https://facelit.in/wp-content/uploads/2026/07/249-Untitled-design.webp",
   faqs,
   procedure: { name: "QR678 Hair Growth Treatment", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Scalp",

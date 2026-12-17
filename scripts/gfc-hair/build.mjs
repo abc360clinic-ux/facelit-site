@@ -293,8 +293,8 @@ const sections = [
 ];
 
 k.writePage(process.argv[2], sections, {
-  title: "GFC Hair Treatment in Kerala for Hair Loss & Regrowth | Facelit",
-  desc: "Doctor-led GFC hair treatment in Trivandrum, Kollam & Thrissur. Concentrated growth factors from your own blood to slow hair fall and regrow thinning hair. More concentrated than PRP, no downtime.",
+  title: "GFC hair treatment cost in Kerala and results | Facelit",
+  desc: "Tried PRP or oils and still losing hair? GFC is a stronger version of PRP, so fewer sessions are needed. See who it suits and what it costs.",
   image: "https://facelit.in/wp-content/uploads/2026/07/248-Untitled-design-18.webp",
   faqs,
   procedure: { name: "GFC (Growth Factor Concentrate) Hair Treatment", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Scalp",

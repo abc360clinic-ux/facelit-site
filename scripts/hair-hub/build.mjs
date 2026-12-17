@@ -250,8 +250,8 @@ const sections = [
 sections[2] = sections[2].replace("</section>", `${pageCss}</section>`);
 
 k.writePage(process.argv[2], sections, {
-  title: "Hair Treatment in Kerala | Hair Fall, Thinning & Regrowth | Facelit",
-  desc: "Doctor-led hair treatments at Facelit, Trivandrum, Kollam & Thrissur. Exosomes, GFC, PRP and QR678 for hair fall, thinning, pattern baldness and postpartum hair loss. Diagnosis first.",
+  title: "Hair fall treatment in Kerala: PRP, GFC, QR678 | Facelit",
+  desc: "More hair on the pillow than last year? We check your scalp and blood first, then suggest PRP, GFC, exosomes or QR678. Kowdiar, Karunagappally, Guruvayur.",
   image: "https://facelit.in/wp-content/uploads/2026/08/hair-treatments-hero.webp",
   faqs,
   procedure: { name: "Regenerative Hair Loss Treatments", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Scalp",

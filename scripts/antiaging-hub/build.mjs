@@ -279,8 +279,8 @@ const sections = [
 sections[2] = sections[2].replace("</section>", `${pageCss}${pageJs}</section>`);
 
 k.writePage(process.argv[2], sections, {
-  title: "Anti-Aging Treatments in Kerala | Botox, Fillers, HIFU & Profhilo | Facelit",
-  desc: "Doctor-led anti-ageing treatments at Facelit, Trivandrum, Kollam & Thrissur. Botox, hydrating fillers, Profhilo, HIFU and PRP for wrinkles, volume loss, sagging and dull skin. Natural results.",
+  title: "Wrinkle treatment in Kerala: Botox, fillers, HIFU | Facelit",
+  desc: "Look more tired than you feel? Botox, fillers, HIFU or Profhilo, chosen by a doctor for what has actually changed in your face. No surgery.",
   image: "https://facelit.in/wp-content/uploads/2026/08/anti-aging-hero.webp",
   faqs,
   procedure: { name: "Non-Surgical Anti-Ageing Treatments", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Face and neck",

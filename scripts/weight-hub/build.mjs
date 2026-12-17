@@ -254,8 +254,8 @@ const sections = [
 sections[2] = sections[2].replace("</section>", `${pageCss}</section>`);
 
 k.writePage(process.argv[2], sections, {
-  title: "Obesity & Weight Management in Kerala | Doctor-Led Weight Loss | Facelit",
-  desc: "Doctor-led obesity and weight management at Facelit, Trivandrum, Kollam & Thrissur: medical weight loss, weight-loss injections, nutrition, lifestyle coaching, body composition and contouring.",
+  title: "Weight loss clinic in Kerala: injections and diet | Facelit",
+  desc: "Diets keep failing? Our doctors check thyroid, sugar and hormones first, then build a plan you can live with. Trivandrum, Karunagappally and Guruvayur.",
   image: "https://facelit.in/wp-content/uploads/2026/08/obesity-weight-management-hero.webp",
   faqs,
   procedure: { name: "Obesity and Weight Management Programme", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Whole body",

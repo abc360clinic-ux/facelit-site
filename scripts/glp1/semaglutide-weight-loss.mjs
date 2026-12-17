@@ -181,8 +181,8 @@ sections[2] = sections[2].replace("</section>", `${g.css}${pageCss}</section>`);
 sections[sections.length - 3] = sections[sections.length - 3].replace("</section>", `<script>(function(){${calcJs}})();</script></section>`);
 
 k.writePage(file, sections, {
-  title: "Semaglutide Weight Loss Programme in Trivandrum | Facelit",
-  desc: "Doctor-led semaglutide weight loss in Trivandrum, Kollam and Thrissur: weekly injection, Kerala meal plans, muscle protection and regular reviews.",
+  title: "Semaglutide weight loss programme in Kerala | Facelit",
+  desc: "Lost weight, then watched it come back? Weekly semaglutide with Kerala meal plans, muscle protection and doctor reviews. Trivandrum, Kollam, Guruvayur.",
   image: "https://facelit.in" + HERO[0],
   faqs,
   procedure: { name: "Semaglutide Weight Loss Programme", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Subcutaneous injection in the abdomen, thigh or upper arm",

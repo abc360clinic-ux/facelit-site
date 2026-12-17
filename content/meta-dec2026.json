@@ -1,0 +1,670 @@
+{
+ "/": {
+  "title": "Skin, hair and weight loss clinics in Kerala | Facelit",
+  "desc": "Acne, dark patches or hair fall that won't settle? Our doctors find the cause first, then treat it. Clinics in Kowdiar, Karunagappally and Guruvayur."
+ },
+ "/about-us/": {
+  "title": "About Facelit: doctor-led skin and hair clinics in Kerala",
+  "desc": "Meet Dr Devi KR and the Facelit team. Real doctors who check your skin, hair and health first, then treat it, in Trivandrum, Kollam and Guruvayur."
+ },
+ "/appointment/": {
+  "title": "Book a skin, hair or weight loss consultation | Facelit",
+  "desc": "Tired of guessing which cream works? Book a doctor consultation at Facelit Trivandrum, Karunagappally or Guruvayur. Call, WhatsApp or pick a slot."
+ },
+ "/contact-us/": {
+  "title": "Contact Facelit: Trivandrum, Karunagappally, Guruvayur",
+  "desc": "Call, WhatsApp or visit Facelit in Kowdiar (Trivandrum), Karunagappally (Kollam) or Guruvayur (Thrissur). Opening hours, maps and parking."
+ },
+ "/blog/": {
+  "title": "Skin, hair and weight loss advice from doctors | Facelit",
+  "desc": "Straight answers on acne, pigmentation, hair fall and weight loss from Facelit doctors. What works, what does not, and when to see a doctor."
+ },
+ "/privacy-policy/": {
+  "title": "Privacy policy | Facelit",
+  "desc": "How Facelit collects, uses and protects your personal and medical details when you book, visit or contact our clinics in Kerala."
+ },
+ "/treatments/": {
+  "title": "Skin, hair and weight loss treatments in Kerala | Facelit",
+  "desc": "Find the right treatment for your concern: acne, scars, pigmentation, hair fall, ageing or weight. Doctor-led care in Trivandrum, Kollam and Guruvayur."
+ },
+ "/ecosystem/": {
+  "title": "Our lasers and devices: GentleMax Pro, Pico, HIFU | Facelit",
+  "desc": "Worried a laser might harm your skin? See the FDA-cleared machines Facelit doctors use, from PicoCare 450 to Ultraformer III, and what each treats."
+ },
+ "/locations/": {
+  "title": "Facelit clinics in Trivandrum, Kollam and Guruvayur",
+  "desc": "Find your nearest Facelit clinic in Kowdiar (Trivandrum), Karunagappally (Kollam) or Guruvayur (Thrissur). Address, hours, map and booking."
+ },
+ "/locations/trivandrum/": {
+  "title": "Skin clinic and skin doctor in Kowdiar, Trivandrum | Facelit",
+  "desc": "Pimples, tan, hair fall or a stubborn weight problem? See a doctor at our Kowdiar clinic. Parking on site, open all week. Book on WhatsApp."
+ },
+ "/locations/karunagappalli/": {
+  "title": "Skin and hair clinic in Karunagappally, Kollam | Facelit",
+  "desc": "No need to travel to Trivandrum for skin or hair care. Our Karunagappally clinic treats acne, pigmentation, hair fall and more. Book on WhatsApp."
+ },
+ "/locations/guruvayur/": {
+  "title": "Skin and hair clinic in Guruvayur, Thrissur | Facelit",
+  "desc": "Skin, hair and weight care near Guruvayur temple. A doctor checks the cause before suggesting any treatment. Call or WhatsApp to book."
+ },
+ "/skin-treatments/": {
+  "title": "Acne, pigmentation and tan treatment in Kerala | Facelit",
+  "desc": "Tried every face wash and your skin still breaks out or stays patchy? Our doctors work out why, then pick the right peel, laser or facial."
+ },
+ "/best-hair-treatments/": {
+  "title": "Hair fall treatment in Kerala: PRP, GFC, QR678 | Facelit",
+  "desc": "More hair on the pillow than last year? We check your scalp and blood first, then suggest PRP, GFC, exosomes or QR678. Kowdiar, Karunagappally, Guruvayur."
+ },
+ "/anti-aging-treatments/": {
+  "title": "Wrinkle treatment in Kerala: Botox, fillers, HIFU | Facelit",
+  "desc": "Look more tired than you feel? Botox, fillers, HIFU or Profhilo, chosen by a doctor for what has actually changed in your face. No surgery."
+ },
+ "/body-treatments/": {
+  "title": "Body treatments for fat, hair and stretch marks | Facelit",
+  "desc": "Stubborn tummy fat, unwanted hair or stretch marks? See which body treatment suits you, how many sessions it takes and what it feels like."
+ },
+ "/obesity-and-weight-management/": {
+  "title": "Weight loss clinic in Kerala: injections and diet | Facelit",
+  "desc": "Diets keep failing? Our doctors check thyroid, sugar and hormones first, then build a plan you can live with. Trivandrum, Karunagappally and Guruvayur."
+ },
+ "/hydrafacial-treatments/": {
+  "title": "HydraFacial price in Kerala, sessions and results | Facelit",
+  "desc": "Dull, tired skin before a wedding or event? A HydraFacial takes about 45 minutes and you can go straight back to work. See prices and packages."
+ },
+ "/laser-hair-reduction/": {
+  "title": "Laser hair removal cost in Kerala for Indian skin | Facelit",
+  "desc": "Sick of shaving and ingrown hairs? Most people need 6 to 8 sessions. We use GentleMax Pro, set for brown skin. See costs by body area."
+ },
+ "/mnrf-treatment/": {
+  "title": "MNRF treatment cost in Kerala for acne scars | Facelit",
+  "desc": "Pitted scars that make-up can't hide? MNRF works under the scar to rebuild collagen. Usually 3 to 4 sessions, with 2 days of redness."
+ },
+ "/chemical-peel-treatment/": {
+  "title": "Chemical peel cost in Kerala for tan and marks | Facelit",
+  "desc": "Tan that won't shift or marks left by old pimples? A light peel takes 20 minutes. Expect a little flaking for 2 or 3 days, nothing more."
+ },
+ "/botox-treatments/": {
+  "title": "Botox price in India: cost per unit in Kerala | Facelit",
+  "desc": "Frown lines making you look cross or tired? Botox softens them in 15 minutes and lasts 3 to 4 months. Given only by our doctors."
+ },
+ "/hair-prp/": {
+  "title": "PRP hair treatment cost in Kerala and sessions | Facelit",
+  "desc": "Thinning at the parting or crown? PRP uses your own blood to strengthen weak roots. Most people need 4 to 6 sessions, a month apart."
+ },
+ "/gfc-hair-treatment/": {
+  "title": "GFC hair treatment cost in Kerala and results | Facelit",
+  "desc": "Tried PRP or oils and still losing hair? GFC is a stronger version of PRP, so fewer sessions are needed. See who it suits and what it costs."
+ },
+ "/hifu/": {
+  "title": "HIFU price in Kerala for face and double chin | Facelit",
+  "desc": "Jawline getting soft or cheeks starting to drop? One HIFU session tightens the skin over 2 to 3 months. Back to work the same day."
+ },
+ "/exosomes-hair-treatments/": {
+  "title": "Exosome hair treatment cost in Kerala | Facelit",
+  "desc": "Losing hair but nervous about needles or blood draws? Exosomes go in after gentle microneedling. Most people need 4 to 6 sessions."
+ },
+ "/glutathione-iv-drip/": {
+  "title": "Glutathione IV drip price in Kerala: is it safe? | Facelit",
+  "desc": "Skin looking dull and uneven? A glutathione drip can help with tan and dullness. It won't change your natural skin colour. Doctor-checked first."
+ },
+ "/exosomes-skin-treatment/": {
+  "title": "Exosome skin treatment cost in Kerala | Facelit",
+  "desc": "Skin slow to heal after acne, or looking thin and tired? Exosomes help it repair. Often paired with microneedling. See sessions and cost."
+ },
+ "/co2-fractional-laser/": {
+  "title": "CO2 laser for acne scars: cost in Kerala | Facelit",
+  "desc": "Deep acne scars or wrinkles that nothing else has touched? CO2 laser goes furthest, with about a week of redness. A doctor checks your skin first."
+ },
+ "/pico-450-laser/": {
+  "title": "Pico laser price in Kerala for pigmentation | Facelit",
+  "desc": "Dark patches that keep coming back? Pico laser breaks up pigment with less heat, so it suits brown skin. Also removes tattoos. 3 to 6 sessions."
+ },
+ "/microneedling/": {
+  "title": "Microneedling cost in Kerala for scars and pores | Facelit",
+  "desc": "Rough skin, open pores or shallow acne scars? Microneedling helps skin heal smoother. You'll look a little sunburnt for a day or two."
+ },
+ "/profhilo-treatment/": {
+  "title": "Profhilo price in Kerala for thin, crepey skin | Facelit",
+  "desc": "Skin feeling thin and lined around the cheeks and neck? Profhilo is two sessions a month apart. It hydrates without changing your face."
+ },
+ "/qr678-hair-growth/": {
+  "title": "QR678 hair treatment cost in Kerala | Facelit",
+  "desc": "Hair thinning but you'd rather avoid a blood draw? QR678 is a ready-made growth formula. 8 sessions, 3 weeks apart. See cost and results."
+ },
+ "/hydrating-fillers-treatment/": {
+  "title": "Lip and under-eye fillers price in Kerala | Facelit",
+  "desc": "Thin lips or hollows under your eyes? Fillers add a little volume and last 6 to 12 months. We start small so you still look like you."
+ },
+ "/prp-face-treatment/": {
+  "title": "PRP face treatment in Kerala for acne marks | Facelit",
+  "desc": "Acne marks and dull skin but want something natural? PRP uses your own blood to help skin repair. Usually 3 sessions, a month apart."
+ },
+ "/weight-loss-injections/": {
+  "title": "Weight loss injections in Kerala: Mounjaro, Wegovy | Facelit",
+  "desc": "Wondering if Mounjaro or Wegovy is right for you? We check your health first, explain the side effects plainly, and stay with you through it."
+ },
+ "/body-contouring/": {
+  "title": "Body contouring and inch loss in Kerala | Facelit",
+  "desc": "Tummy or love handles that won't move with diet and gym? CM Slim and HIFU target the area with no cuts. See how many sessions it takes."
+ },
+ "/medical-weight-management/": {
+  "title": "Weight loss doctor in Kerala: medical programme | Facelit",
+  "desc": "Lost weight before and put it all back on? Our doctors look at thyroid, PCOS and sugar first, then plan food, activity and follow-ups."
+ },
+ "/nutrition-counselling/": {
+  "title": "Dietitian for weight loss and PCOS in Kerala | Facelit",
+  "desc": "Confused about what to eat? Our nutritionist builds a plan around Kerala food you already like, so you can stick to it. PCOS and diabetes too."
+ },
+ "/body-composition-analysis/": {
+  "title": "InBody test price in Kerala: body fat and muscle | Facelit",
+  "desc": "The scale doesn't tell you much. A 2-minute InBody test shows fat, muscle and water, and a doctor explains what each number means for you."
+ },
+ "/lifestyle-coaching/": {
+  "title": "Weight loss coach in Kerala, doctor-supervised | Facelit",
+  "desc": "You know what to do but can't keep it going? Weekly coaching on sleep, stress, eating and activity, built around your work and family."
+ },
+ "/cm-slim/": {
+  "title": "CM Slim price in Trivandrum for tummy fat | Facelit",
+  "desc": "Tummy still soft after pregnancy or weight loss? CM Slim tones the muscle and burns fat in 30-minute sessions. Most people book 4 to 6."
+ },
+ "/how-to-identify-the-best-skin-specialist-in-trivandrum/": {
+  "title": "How to choose a skin doctor in Trivandrum | Facelit",
+  "desc": "Not sure who to trust with your skin? Five questions to ask before you book any clinic in Trivandrum, and the warning signs to watch for."
+ },
+ "/best-hair-clinic-in-trivandrum/": {
+  "title": "Hair treatment in Trivandrum for hair fall | Facelit",
+  "desc": "Hair fall that won't stop, or a widening part? Our Kowdiar doctors check your scalp and blood tests first, then plan PRP, GFC or exosomes."
+ },
+ "/best-hydrafacial-treatment-in-trivandrum/": {
+  "title": "HydraFacial in Trivandrum: price list and results | Facelit",
+  "desc": "Event this week and your skin looks dull? A HydraFacial at our Kowdiar clinic takes about 45 minutes and leaves no redness. See prices."
+ },
+ "/laser-hair-removal-lhr-cost-in-trivandrum/": {
+  "title": "Laser hair removal in Trivandrum: full body price | Facelit",
+  "desc": "How much does laser hair removal cost in Trivandrum? See prices for underarms, face, legs and full body, and how many sessions you'll need."
+ },
+ "/cost-of-gfc-hair-treatment-in-trivandrum/": {
+  "title": "GFC hair treatment cost in Trivandrum | Facelit",
+  "desc": "What does GFC cost in Trivandrum, and is it worth it over PRP? Price per session, number of sessions, and who sees the best results."
+ },
+ "/best-prp-clinic-in-trivandrum/": {
+  "title": "PRP treatment in Trivandrum for hair and face | Facelit",
+  "desc": "Thinning hair or acne marks? PRP at our Kowdiar clinic uses your own blood, with numbing first. See cost, sessions and what to expect."
+ },
+ "/best-chemical-peel-in-trivandrum/": {
+  "title": "Chemical peel in Trivandrum for tan and acne marks | Facelit",
+  "desc": "Tan from the commute or marks left by old pimples? A 20-minute peel at our Kowdiar clinic, with 2 or 3 days of light flaking at most."
+ },
+ "/hifu-skin-tightening-in-trivandrum/": {
+  "title": "HIFU in Trivandrum for face and jawline tightening | Facelit",
+  "desc": "Loose skin along the jaw or under the chin? One HIFU session at our Kowdiar clinic, no cuts and no time off. Results build over 3 months."
+ },
+ "/jawline-lift-treatment-in-trivandrum/": {
+  "title": "Jawline lift and double chin treatment, Trivandrum | Facelit",
+  "desc": "Jowls or a double chin that dieting hasn't fixed? We use HIFU, and sometimes a little filler, to sharpen the jaw. Results settle in 2 to 3 months."
+ },
+ "/best-botox-treatment-for-wrinkles-in-trivandrum/": {
+  "title": "Best Botox Treatment for Wrinkles in Trivandrum | Facelit Clinic",
+  "desc": "Forehead lines or crow's feet bothering you? Botox at our Kowdiar clinic takes 15 minutes and lasts 3 to 4 months. Given by a doctor only."
+ },
+ "/botox-vs-fillers-for-anti-aging-in-trivandrum/": {
+  "title": "Botox vs fillers: which one do you need? | Facelit",
+  "desc": "Botox is for lines that show when you move your face. Fillers are for hollows that are always there. Here's how to tell which you have."
+ },
+ "/top-5-trending-anti-aging-treatments-in-trivandrum/": {
+  "title": "Top 5 Trending Anti-Aging Treatments in Trivandrum - Facelit",
+  "desc": "Thinking about Botox, fillers, HIFU or Profhilo? What each one does, how long it lasts and who it suits, from our doctors in Trivandrum."
+ },
+ "/best-clinic-for-mnrf-in-trivandrum/": {
+  "title": "MNRF in Trivandrum for acne scars and pores | Facelit",
+  "desc": "Deep acne scars and open pores that peels haven't helped? MNRF at our Kowdiar clinic, 3 to 4 sessions, with 2 or 3 days of redness."
+ },
+ "/mnrf-why-it-is-a-popular-treatment-for-skin-rejuvenation/": {
+  "title": "MNRF benefits for acne scars and loose skin | Facelit",
+  "desc": "Heard about MNRF but not sure it's for you? How microneedling with radiofrequency treats scars, pores and loose skin, plus sessions and downtime."
+ },
+ "/best-micro-needling-clinic-in-trivandrum/": {
+  "title": "Microneedling in Trivandrum for acne scars | Facelit",
+  "desc": "Rough texture or shallow acne scars? Microneedling at our Kowdiar clinic helps skin heal smoother. Expect a day or two of pinkness."
+ },
+ "/microneedling-before-and-after/": {
+  "title": "Microneedling before and after: results by week | Facelit",
+  "desc": "Wondering what microneedling will do for your scars? What changes after 1, 3 and 6 sessions, plus downtime and aftercare. Real expectations."
+ },
+ "/best-iv-therapy-clinic-in-trivandrum/": {
+  "title": "IV drip therapy in Trivandrum: types and price | Facelit",
+  "desc": "Feeling drained, or getting ready for a big day? We check your health first, then choose a vitamin or glutathione drip. About 40 minutes."
+ },
+ "/glutathione-iv-drip-in-trivandrum-kerala/": {
+  "title": "Glutathione drip in Trivandrum: price, results | Facelit",
+  "desc": "Can a glutathione drip help with tan and dull skin? Yes, a little. It won't change your natural colour. See cost and how many sessions."
+ },
+ "/best-iv-vitamin-drip-for-health/": {
+  "title": "Vitamin IV drip: which one do you need? | Facelit",
+  "desc": "Tired all the time, catching every cold, or feeling low after a fever? What each vitamin drip contains and who it actually helps."
+ },
+ "/best-clinic-for-facials-in-trivandrum/": {
+  "title": "Medifacial in Trivandrum for tan and dull skin | Facelit",
+  "desc": "Salon facials not doing much? A clinic facial treats the problem, like tan, blackheads or dullness. See which one fits your skin and its price."
+ },
+ "/best-profhilo-treatment-in-trivandrum/": {
+  "title": "Profhilo in Trivandrum: price and results | Facelit",
+  "desc": "Fine lines and thin skin on your cheeks or neck? Two Profhilo sessions a month apart at our Kowdiar clinic. Small bumps go in a few hours."
+ },
+ "/best-lip-fillers-in-trivandrum/": {
+  "title": "Lip fillers in Trivandrum: price and results | Facelit",
+  "desc": "Want fuller lips without the overdone look? We start with a small amount. Swelling settles in 3 days and results last 6 to 9 months."
+ },
+ "/dermal-fillers-types-benefits-cost-in-trivandrum/": {
+  "title": "Dermal fillers in Trivandrum: types and cost | Facelit",
+  "desc": "Hollow under-eyes, flat cheeks or thin lips? Which filler is used where, how long each lasts, and what it costs at our Kowdiar clinic."
+ },
+ "/exosomes-hair-treatment-in-trivandrum/": {
+  "title": "Exosome hair treatment in Trivandrum: cost | Facelit",
+  "desc": "Hair thinning but don't want a blood draw? Exosomes at our Kowdiar clinic go in after gentle microneedling. Most people need 4 to 6 sessions."
+ },
+ "/best-hair-growth-treatment-in-trivandrum-qr-678/": {
+  "title": "QR678 hair treatment in Trivandrum: cost | Facelit",
+  "desc": "Thinning hair and no time for blood draws? QR678 at our Kowdiar clinic is 8 short sessions. See cost and what results look like."
+ },
+ "/scalp-treatment-in-trivandrum/": {
+  "title": "Dandruff and scalp treatment in Trivandrum | Facelit",
+  "desc": "Itchy, flaky or oily scalp that shampoo doesn't fix? Our doctors check the cause first. Scalp peels and treatments at our Kowdiar clinic."
+ },
+ "/weight-loss-treatment-in-trivandrum/": {
+  "title": "Weight loss clinic in Trivandrum, Kowdiar | Facelit",
+  "desc": "Diets, gym, and the weight still comes back? Doctor-led plans at our Kowdiar clinic: tests, diet, injections if suitable, and CM Slim."
+ },
+ "/acne-scar-treatment-in-trivandrum/": {
+  "title": "Acne scar treatment in Trivandrum: cost, options | Facelit",
+  "desc": "Pimples gone but the scars stayed? Most scars can be made much shallower with MNRF or CO2 laser. We'll tell you honestly how much."
+ },
+ "/best-skin-lightening-laser-treatment-in-trivandrum/": {
+  "title": "Tan removal and skin brightening in Trivandrum | Facelit",
+  "desc": "Patchy tan or dark spots that won't fade? Laser at our Kowdiar clinic evens out your tone. It won't change your natural skin colour."
+ },
+ "/under-eye-dark-circles-treatment-in-trivandrum-kerala/": {
+  "title": "Dark circles and under-eye treatment, Trivandrum | Facelit",
+  "desc": "People keep asking if you're tired? Dark circles come from pigment, thin skin or hollows. We find which one you have, then treat that."
+ },
+ "/open-pores-treatment-in-trivandrum/": {
+  "title": "Open pores treatment in Trivandrum | Facelit",
+  "desc": "Pores look bigger every year? They can't be closed for good, but peels and MNRF make them look much smaller. See what suits your skin."
+ },
+ "/skin-tag-removal-trivandrum-cautery-treatment/": {
+  "title": "Skin tag, wart and mole removal in Trivandrum | Facelit",
+  "desc": "Skin tags on your neck or warts that keep catching? Removed in one short visit at our Kowdiar clinic, with numbing first. Small scab heals in a week."
+ },
+ "/bridal-skincare-in-trivandrum/": {
+  "title": "Bridal skincare in Trivandrum: a 3-month plan | Facelit",
+  "desc": "Wedding coming up? Start 3 months out if you can. Here's what to do each month, and what to avoid in the last week before the big day."
+ },
+ "/skin-booster-restylane-treatment-trivandrum/": {
+  "title": "Skin booster in Trivandrum: Restylane price | Facelit",
+  "desc": "Skin feels dry and looks tired even with a good moisturiser? Restylane Skinboosters put water back into the skin. Usually 3 sessions."
+ },
+ "/pdrn-skin-treatment-in-kerala/": {
+  "title": "PDRN salmon DNA treatment in Kerala: price | Facelit",
+  "desc": "Acne scars or thin, tired skin that's slow to heal? PDRN helps skin repair itself. Usually 3 sessions. Trivandrum, Karunagappally, Guruvayur."
+ },
+ "/best-skin-clinic-in-karunagappally/": {
+  "title": "Best Skin Clinic in Karunagappally - Facelit",
+  "desc": "Acne, tan or pigmentation that won't settle? See a doctor at our Karunagappally clinic, no need to travel to Trivandrum. Book on WhatsApp."
+ },
+ "/best-hair-clinic-in-karunagappally/": {
+  "title": "Expert Hair Clinic in Karunagappally | Trusted Skin & Hair Care",
+  "desc": "Losing more hair than usual? Our Karunagappally doctors check your scalp and blood tests first, then suggest PRP, GFC or exosomes."
+ },
+ "/best-chemical-peel-in-karunagappally/": {
+  "title": "Chemical peel in Karunagappally for tan and marks | Facelit",
+  "desc": "Tan or dark marks left by pimples? A short peel at our Karunagappally clinic, with 2 or 3 days of light flaking. A doctor picks the peel."
+ },
+ "/best-gfc-hair-treatment-in-karunagappally/": {
+  "title": "GFC hair treatment in Karunagappally, Kollam | Facelit",
+  "desc": "Thinning hair and PRP hasn't done enough? GFC at our Karunagappally clinic needs fewer sessions. See cost and who it suits best."
+ },
+ "/best-profhilo-treatment-in-karunagappally/": {
+  "title": "Profhilo in Karunagappally for thin, crepey skin | Facelit",
+  "desc": "Fine lines and dry, thin skin on your cheeks or neck? Two Profhilo sessions a month apart at our Karunagappally clinic."
+ },
+ "/best-laser-hair-reduction-in-karunagappally/": {
+  "title": "Laser hair removal in Karunagappally, Kollam | Facelit",
+  "desc": "Tired of shaving and waxing? Laser hair reduction at our Karunagappally clinic, set for brown skin. Most people need 6 to 8 sessions."
+ },
+ "/best-iv-therapy-clinic-in-karunagappally/": {
+  "title": "IV drip therapy in Karunagappally, Kollam | Facelit",
+  "desc": "Run down after a fever or a busy month? Our Karunagappally doctors check your health first, then choose a drip. About 40 minutes."
+ },
+ "/glutathione-iv-drip-in-karunagappally/": {
+  "title": "Glutathione drip in Karunagappally, Kollam | Facelit",
+  "desc": "Dull skin and stubborn tan? A glutathione drip at our Karunagappally clinic can help even it out. It won't change your natural colour."
+ },
+ "/exosome-hair-treatment-in-karunagappally/": {
+  "title": "Exosome hair treatment in Karunagappally | Facelit",
+  "desc": "Seeing more scalp under the bathroom light? Exosomes at our Karunagappally clinic, no blood draw. Most people need 4 to 6 sessions."
+ },
+ "/hydrafacial-for-glowing-skin-in-karunagappally/": {
+  "title": "HydraFacial in Karunagappally, Kollam: price | Facelit",
+  "desc": "Skin dull and tired from the heat? A 45-minute HydraFacial at our Karunagappally clinic, and you can go straight back to work."
+ },
+ "/pigmentation-removal-treatment-in-karunagappally/": {
+  "title": "Pigmentation treatment in Karunagappally, Kollam | Facelit",
+  "desc": "Dark patches that get worse every summer? Our Karunagappally doctors check if it's tan, melasma or acne marks, because each needs a different fix."
+ },
+ "/under-eye-dark-circles-treatment-in-karunagappally/": {
+  "title": "Dark circles treatment in Karunagappally | Facelit",
+  "desc": "Look tired even after a full night's sleep? Our Karunagappally doctors find out why your circles are dark, then treat the real cause."
+ },
+ "/best-hair-clinic-in-guruvayur/": {
+  "title": "Best Hair Clinic in Guruvayur | Facelit Advanced Hair Treatments",
+  "desc": "Hair fall or thinning? Our Guruvayur doctors check your scalp and blood tests first, then plan PRP, GFC or exosomes. Book on WhatsApp."
+ },
+ "/best-chemical-peel-in-guruvayur/": {
+  "title": "Chemical peel in Guruvayur for tan and marks | Facelit",
+  "desc": "Tan from the Thrissur sun or old pimple marks? A light peel at our Guruvayur clinic, with a few days of light flaking at most."
+ },
+ "/anti-aging-skin-treatment-guruvayur-kerala/": {
+  "title": "Anti-wrinkle treatment in Guruvayur, Thrissur | Facelit",
+  "desc": "Lines around your eyes or a softer jawline? Our Guruvayur doctors suggest one or two treatments that fit, not a long package."
+ },
+ "/hair-loss-treatments-for-men/": {
+  "title": "Hair fall treatment for men: what works | Facelit",
+  "desc": "Receding hairline or thinning crown? What actually works for male hair loss, from tablets to PRP, GFC and exosomes, and when to start."
+ },
+ "/can-prp-reverse-hair-thinning-in-men/": {
+  "title": "Can PRP reverse hair thinning in men? | Facelit",
+  "desc": "Hair thinning and wondering if PRP can help? How PRP works on weak roots, how many sessions men need and when GFC or exosomes suit better."
+ },
+ "/hair-loss-symptoms-causes-treatments/": {
+  "title": "Hair loss: symptoms, causes and treatment | Facelit",
+  "desc": "Is your hair fall normal or a warning sign? The symptoms to watch, the common causes and the treatments that help, explained by doctors."
+ },
+ "/best-laser-treatment-for-deep-acne-scars/": {
+  "title": "Best laser for deep acne scars: CO2 vs pico | Facelit",
+  "desc": "Deep acne scars that won't fade? CO2, erbium glass and Pico lasers compared: results, downtime and how many sessions to expect."
+ },
+ "/best-acne-scar-treatment-for-sensitive-skin/": {
+  "title": "Acne scar treatment for sensitive skin | Facelit",
+  "desc": "Sensitive skin but want to fix acne scars? Gentle peels, RF microneedling and lasers chosen to treat scars without flare-ups."
+ },
+ "/best-treatment-for-melasma-on-face/": {
+  "title": "Melasma (karimangalyam) treatment that works | Facelit",
+  "desc": "Melasma keeps coming back? What triggers it, the creams that help, and when peels or Pico laser work better. Doctor advice from Facelit."
+ },
+ "/best-laser-treatments-to-remove-sun-tan-effectively/": {
+  "title": "Sun tan removal treatment: which laser works? | Facelit",
+  "desc": "Tan that won't fade even after months indoors? Which laser and peel treatments remove stubborn tan safely on Indian skin, and how fast."
+ },
+ "/chemical-peel-for-pigmentation-removal/": {
+  "title": "Chemical peel for pigmentation: results and cost | Facelit",
+  "desc": "Dark spots or melasma and not sure which peel to try? Glycolic, yellow, Cosmelan and Dermamelan compared for pigmentation and tan."
+ },
+ "/chemical-peel-before-and-after/": {
+  "title": "Chemical peel before and after: real results | Facelit",
+  "desc": "Wondering what a peel will really do for your skin? Before and after results for acne, marks and tan, plus peeling days and aftercare."
+ },
+ "/yellow-peel-treatment-benefits-procedure-side-effects/": {
+  "title": "Yellow peel: benefits, procedure and side effects | Facelit",
+  "desc": "Pigmentation or melasma not fading? How the yellow peel works, the peeling days, aftercare and who should avoid it. Know before you book."
+ },
+ "/hollywood-laser-peel-can-every-skin-type-benefit/": {
+  "title": "Hollywood carbon laser peel: price and results | Facelit",
+  "desc": "Dull skin, open pores or oiliness before an event? The Hollywood laser peel brightens with zero downtime. Does it suit your skin type?"
+ },
+ "/co2-laser-how-does-it-improve-your-skin/": {
+  "title": "CO2 laser treatment: how it improves your skin | Facelit",
+  "desc": "Considering CO2 laser for scars or wrinkles? How it resurfaces skin, the downtime, how many sessions you need and the results to expect."
+ },
+ "/the-truth-about-laser-hair-removal-is-it-permanent/": {
+  "title": "Is laser hair removal permanent? The honest answer | Facelit",
+  "desc": "Hoping laser means no more waxing for life? The honest answer: long-term reduction, how many sessions it takes and when top-ups are needed."
+ },
+ "/profhilo-body-treatments/": {
+  "title": "Profhilo body for crepey arms, knees and neck | Facelit",
+  "desc": "Crepey skin on your arms, knees or neck? Profhilo Body firms and hydrates loose skin without surgery. How it works and what to expect."
+ },
+ "/anti-aging-solutions-for-men-skincare/": {
+  "title": "Anti-ageing skin care and treatment for men | Facelit",
+  "desc": "Lines and tired skin showing up in your 30s or 40s? A simple routine for men, plus the treatments that help, from Botox to microneedling."
+ },
+ "/5-best-ways-to-treat-your-under-eye-aging/": {
+  "title": "Under-eye wrinkles and puffiness: 5 treatments | Facelit",
+  "desc": "Under-eyes looking puffy, dark or wrinkled? 5 ways to treat ageing around the eyes, from creams to fillers and laser, and what each costs."
+ },
+ "/5-celebrity-approved-skin-treatments-you-can-try-today/": {
+  "title": "5 celebrity skin treatments you can get in Kerala | Facelit",
+  "desc": "Want the glow you see on screen? 5 skin treatments celebrities use that you can book in Kerala, with the pros, cons and cost of each."
+ },
+ "/5-expert-skin-care-tips-for-people-in-their-30s/": {
+  "title": "Skin care in your 30s: 5 doctor tips | Facelit",
+  "desc": "Skin changing in your 30s? Five simple steps to slow ageing, fix dullness and control adult acne, and when a clinic treatment helps more."
+ },
+ "/skincare-and-hair-care-during-seasonal-changes/": {
+  "title": "Seasonal skin and hair care in Kerala | Facelit",
+  "desc": "Skin breaking out and hair falling more as the weather changes? How to adjust your routine for monsoon, summer and winter in Kerala."
+ },
+ "/how-to-maintain-healthy-skin-in-the-humid-climate-of-kerala/": {
+  "title": "Skin care for Kerala's humid weather | Facelit",
+  "desc": "Oily, sticky skin and breakouts in Kerala's humidity? A light routine, a sunscreen that won't feel heavy and fixes for oil and acne."
+ },
+ "/top-10-skin-problems-and-how-to-treat-them-effectively/": {
+  "title": "10 common skin problems and how to treat them | Facelit",
+  "desc": "Acne, pigmentation, open pores or dark circles? The 10 most common skin problems in Kerala and the treatments that actually help each one."
+ },
+ "/understanding-the-7-types-of-acne-causes-symptoms-solutions/": {
+  "title": "7 types of acne: causes and treatment | Facelit",
+  "desc": "Not sure what kind of acne you have? The 7 types, what causes each, and the right treatment, because the wrong one can make it worse."
+ },
+ "/pre-wedding-skincare-guide-every-bride-needs-to-know/": {
+  "title": "Pre-wedding skincare plan for brides in Kerala | Facelit",
+  "desc": "Worried about breakouts before your wedding? A month-by-month plan: what to start 6 months, 3 months and 2 weeks before, and what to avoid."
+ },
+ "/gfc-vs-prp-hair-treatment-which-one-should-you-choose/": {
+  "title": "GFC vs PRP for hair fall: which is better? | Facelit",
+  "desc": "Losing hair and torn between GFC and PRP? How they differ in strength, cost and results, and which one suits your type of hair loss."
+ },
+ "/how-to-reduce-pigmentation-on-the-face/": {
+  "title": "How to reduce pigmentation on the face | Facelit",
+  "desc": "Dark patches making your skin look uneven? What causes pigmentation, which creams help, and when peels or Pico laser work faster."
+ },
+ "/15-signs-its-time-to-visit-a-skin-hair-specialist/": {
+  "title": "15 signs you should see a skin and hair doctor | Facelit",
+  "desc": "Not sure if your skin or hair problem needs a doctor? 15 signs it's time to stop home remedies and get it checked, from hair fall to moles."
+ },
+ "/pigmentation-removal-treatments-which-one-works-best/": {
+  "title": "Pigmentation removal treatments compared | Facelit",
+  "desc": "Tried creams and pigmentation is still there? Peels, Pico laser, microneedling and IV drips compared: what works for which type of pigment."
+ },
+ "/what-are-medi-peels/": {
+  "title": "What are medi peels? Uses, results, downtime | Facelit",
+  "desc": "Acne marks, tan or dull skin and wondering about medi peels? How they differ from salon peels, what they treat and the downtime involved."
+ },
+ "/how-to-remove-black-marks-on-face-quickly/": {
+  "title": "How to remove black marks on face quickly | Facelit",
+  "desc": "Black marks left behind after pimples? What fades them fastest at home, what to avoid, and when a peel or laser clears them in weeks."
+ },
+ "/how-to-treat-dark-spots-on-the-face/": {
+  "title": "How to treat dark spots on the face | Facelit",
+  "desc": "Dark spots that won't fade? Home care that helps, mistakes that make them darker, and when peels or Pico laser clear them faster."
+ },
+ "/how-to-get-rid-of-pimples/": {
+  "title": "How to get rid of pimples for good | Facelit",
+  "desc": "Pimples keep coming back? Why they happen, what to stop doing, the products that help and when it's time to see a doctor for acne."
+ },
+ "/how-to-achieve-korean-glass-skin/": {
+  "title": "Korean glass skin on Indian skin: how to get it | Facelit",
+  "desc": "Want clear, glowing glass skin? A simple routine for Indian skin, the ingredients that matter and the clinic treatments that speed it up."
+ },
+ "/how-to-reduce-forehead-wrinkles/": {
+  "title": "How to reduce forehead wrinkles | Facelit",
+  "desc": "Forehead lines getting deeper? What helps at home, what doesn't, and how Botox, fillers or microneedling smooth them out."
+ },
+ "/how-to-reduce-dark-pimple-spots-on-face/": {
+  "title": "How to reduce dark pimple spots on the face | Facelit",
+  "desc": "Pimple gone but the dark spot stayed? Why marks form, what fades them at home and which clinic treatments clear them in weeks."
+ },
+ "/how-to-get-rid-of-clogged-pores/": {
+  "title": "How to get rid of clogged pores | Facelit",
+  "desc": "Blackheads and bumpy skin from clogged pores? What causes them, how to clear them at home and when a HydraFacial or peel works better."
+ },
+ "/how-to-get-rid-of-large-pores-and-how-to-treat-them/": {
+  "title": "How to get rid of large open pores | Facelit",
+  "desc": "Pores looking bigger every year? Why they enlarge, the skincare that helps and treatments like MNRF and peels that tighten them."
+ },
+ "/how-to-get-glowing-skin/": {
+  "title": "How to get glowing skin: a doctor's routine | Facelit",
+  "desc": "Skin looking dull and tired? A doctor-backed routine for glowing skin, the habits that matter and the treatments that give a quick boost."
+ },
+ "/how-to-lighten-dark-lips-permanently/": {
+  "title": "How to lighten dark lips: causes and treatment | Facelit",
+  "desc": "Dark or patchy lips making you self-conscious? Why lips darken and how to lighten them with lip care, sun protection, peels or laser."
+ },
+ "/how-to-remove-scars-from-face-permanently/": {
+  "title": "How to remove scars from the face | Facelit",
+  "desc": "Scars on your face knocking your confidence? Which scars fade on their own and which need CO2 laser, MNRF or subcision. Realistic results."
+ },
+ "/ultimate-guide-to-getting-rid-of-dry-skin/": {
+  "title": "How to get rid of dry skin for good | Facelit",
+  "desc": "Tight, flaky or itchy skin? What causes dryness, a simple routine to fix it, the ingredients that help and treatments for very dry skin."
+ },
+ "/how-iv-drips-improve-sleep-quality/": {
+  "title": "Can IV drips help you sleep better? | Facelit",
+  "desc": "Struggling to sleep well? How certain IV drips may support better sleep by restoring nutrients, who they help and what the evidence says."
+ },
+ "/what-is-nad-iv-therapy-used-for/": {
+  "title": "What is NAD IV therapy used for? | Facelit",
+  "desc": "Low energy or brain fog? What NAD IV therapy is, what it is used for, what the evidence says and who should avoid it."
+ },
+ "/how-does-prp-treatment-rejuvenate-your-face/": {
+  "title": "PRP for face: how it works and results | Facelit",
+  "desc": "Dull skin, fine lines or acne scars? How PRP uses your own platelets to boost collagen, how many sessions you need and when you'll see results."
+ },
+ "/how-does-microneedling-help-rejuvenate-and-brighten-the-skin/": {
+  "title": "How microneedling brightens and smooths skin | Facelit",
+  "desc": "Scars, pores or dull skin? How microneedling boosts collagen to smooth and brighten, the downtime and how many sessions it takes."
+ },
+ "/everything-you-need-to-know-about-permanent-tattoo-removal/": {
+  "title": "Laser tattoo removal: sessions, cost, aftercare | Facelit",
+  "desc": "Regret a tattoo? How Pico laser removes it, how many sessions you need, what it costs, how much it hurts and how to care for the skin."
+ },
+ "/how-to-fade-acne-scars-on-dark-skin/": {
+  "title": "How to fade acne scars on dark skin | Facelit",
+  "desc": "Acne scars and dark marks on brown skin? Safe ways to fade them without new pigmentation: ingredients, peels, microneedling and lasers."
+ },
+ "/what-is-nctf-treatment/": {
+  "title": "What is NCTF treatment? Benefits and results | Facelit",
+  "desc": "Dull, dehydrated skin with fine lines? NCTF is a skin booster that restores hydration and glow without surgery. How it works and results."
+ },
+ "/how-to-get-rid-of-dandruff-permanently/": {
+  "title": "How to get rid of dandruff for good | Facelit",
+  "desc": "Dandruff keeps coming back? What causes it, how to control it at home and when a scalp treatment is needed to stop the flakes and itch."
+ },
+ "/how-to-get-rid-of-chickenpox-scars-on-face/": {
+  "title": "How to get rid of chickenpox scars on face | Facelit",
+  "desc": "Chickenpox scars still visible years later? What fades on its own and how microneedling, MNRF and CO2 laser treat pitted scars."
+ },
+ "/how-can-you-reduce-stretch-marks-with-advanced-treatments/": {
+  "title": "Stretch marks treatment: what works and cost | Facelit",
+  "desc": "Stretch marks after pregnancy or weight change? How microneedling, laser and PRP fade them, and what results are realistic."
+ },
+ "/how-to-remove-tan-and-dark-patches-on-face/": {
+  "title": "How to remove tan and dark patches on face | Facelit",
+  "desc": "Tan lines and dark patches that won't fade? What causes them, what helps at home, and peels and lasers that even out skin tone."
+ },
+ "/how-to-treat-dry-and-flaky-skin-in-winter/": {
+  "title": "How to treat dry, flaky skin in winter | Facelit",
+  "desc": "Skin flaking and tight in cooler weather? How to repair your skin barrier, the right moisturiser and clinic hydration treatments."
+ },
+ "/how-to-choose-the-right-facial-for-your-skin-type/": {
+  "title": "How to choose the right facial for your skin | Facelit",
+  "desc": "Oily, dry, acne-prone or dull skin? How to pick the facial that fixes your concern, from HydraFacial to medi facials and peels."
+ },
+ "/how-to-get-rid-of-tan-on-face-and-body/": {
+  "title": "How to remove tan from face and body | Facelit",
+  "desc": "Stubborn tan on your face, arms or neck? Home remedies that help, what doesn't work, and peels and laser toning for faster results."
+ },
+ "/how-to-keep-the-skin-healthy-in-monsoon/": {
+  "title": "Monsoon skin care: stop breakouts and rashes | Facelit",
+  "desc": "Breakouts, fungal rashes and oily skin every monsoon? Simple routine changes and treatments to keep skin clear in Kerala's rainy season."
+ },
+ "/the-quiet-art-of-glowing-skin/": {
+  "title": "Glowing skin habits that actually last | Facelit",
+  "desc": "Tired of quick fixes that fade in a week? The everyday habits and occasional treatments that keep skin clear, even and glowing."
+ },
+ "/what-laser-care-can-and-cannot-do/": {
+  "title": "What laser treatments can and cannot do | Facelit",
+  "desc": "Thinking about laser but unsure what to expect? What lasers fix well, what they can't, and how to avoid disappointment or damage."
+ },
+ "/how-to-remove-accident-scars-on-face/": {
+  "title": "How to remove accident scars on face | Facelit",
+  "desc": "Scar from an accident on your face? How laser, microneedling and scar revision help, when to start treatment and what results to expect."
+ },
+ "/how-to-remove-blackheads-and-whiteheads-permanently/": {
+  "title": "How to remove blackheads and whiteheads | Facelit",
+  "desc": "Blackheads and whiteheads keep coming back? Why squeezing makes it worse, the daily care that helps and treatments that keep pores clear."
+ },
+ "/building-an-evening-routine-that-lasts/": {
+  "title": "Night skincare routine: a simple guide | Facelit",
+  "desc": "Too tired for a 10-step routine? A simple night routine you can keep: cleanse, treat, moisturise, and when a clinic visit beats another product."
+ },
+ "/how-to-get-rid-of-under-eye-bags-7-proven-ways/": {
+  "title": "How to get rid of under-eye bags: 7 ways | Facelit",
+  "desc": "Puffy under-eyes making you look tired? 7 ways to reduce bags, from sleep and salt to fillers and HIFU, and when to see a doctor."
+ },
+ "/how-to-lose-weight-quickly-in-2-weeks/": {
+  "title": "How to lose weight safely in 2 weeks | Facelit",
+  "desc": "Need to lose weight fast for an event? What is realistic and safe in 2 weeks, the changes that help most and when to see a doctor."
+ },
+ "/how-smartphones-damage-your-skin-how-to-prevent-it/": {
+  "title": "How smartphones damage your skin | Facelit",
+  "desc": "Breakouts on your cheek or lines on your neck? How phones, blue light and tech neck affect skin, and simple ways to protect it."
+ },
+ "/how-to-get-rid-of-pimple-marks-from-face/": {
+  "title": "How to get rid of pimple marks on face | Facelit",
+  "desc": "Pimple gone but the mark is still there? What fades with time, the creams that help and when peels or laser clear marks faster."
+ },
+ "/skin-boosters-help-reduce-fine-lines-and-wrinkles/": {
+  "title": "Skin boosters for fine lines: how they work | Facelit",
+  "desc": "Fine lines and dull, dry skin? How skin boosters hydrate deep in the skin to soften wrinkles, how many sessions you need and the results."
+ },
+ "/glp-1-weight-loss/": {
+  "title": "GLP-1 weight loss treatment in Kerala, doctor-led | Facelit",
+  "desc": "Always hungry, and the weight keeps coming back? GLP-1 medicines quieten that hunger. A doctor checks they suit you first. Trivandrum, Kollam, Guruvayur."
+ },
+ "/semaglutide/": {
+  "title": "Semaglutide in India: Wegovy, Ozempic or Rybelsus? | Facelit",
+  "desc": "Confused by Wegovy, Ozempic, Rybelsus and the generics? They're all semaglutide. Doses, injecting, side effects and safety, from doctors who prescribe it."
+ },
+ "/semaglutide-weight-loss/": {
+  "title": "Semaglutide weight loss programme in Kerala | Facelit",
+  "desc": "Lost weight, then watched it come back? Weekly semaglutide with Kerala meal plans, muscle protection and doctor reviews. Trivandrum, Kollam, Guruvayur."
+ },
+ "/blog/page/2/": {
+  "title": "Skin, hair and weight loss advice: page 2 | Facelit",
+  "desc": "Page 2 of the Facelit blog: more straight answers from our doctors on acne, pigmentation, hair fall, anti-ageing and weight loss."
+ },
+ "/blog/page/3/": {
+  "title": "Skin, hair and weight loss advice: page 3 | Facelit",
+  "desc": "Page 3 of the Facelit blog: more straight answers from our doctors on acne, pigmentation, hair fall, anti-ageing and weight loss."
+ },
+ "/blog/page/4/": {
+  "title": "Skin, hair and weight loss advice: page 4 | Facelit",
+  "desc": "Page 4 of the Facelit blog: more straight answers from our doctors on acne, pigmentation, hair fall, anti-ageing and weight loss."
+ },
+ "/blog/page/5/": {
+  "title": "Skin, hair and weight loss advice: page 5 | Facelit",
+  "desc": "Page 5 of the Facelit blog: more straight answers from our doctors on acne, pigmentation, hair fall, anti-ageing and weight loss."
+ },
+ "/category/skin/page/2/": {
+  "title": "Skin care articles: page 2 | Facelit",
+  "desc": "Page 2 of Facelit's skin articles: acne, pigmentation, scars, facials and laser care, explained by our doctors in Trivandrum, Kollam and Guruvayur."
+ },
+ "/category/skin/page/3/": {
+  "title": "Skin care articles: page 3 | Facelit",
+  "desc": "Page 3 of Facelit's skin articles: acne, pigmentation, scars, facials and laser care, explained by our doctors in Trivandrum, Kollam and Guruvayur."
+ },
+ "/category/skin/page/4/": {
+  "title": "Skin care articles: page 4 | Facelit",
+  "desc": "Page 4 of Facelit's skin articles: acne, pigmentation, scars, facials and laser care, explained by our doctors in Trivandrum, Kollam and Guruvayur."
+ }
+}

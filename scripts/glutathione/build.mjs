@@ -265,8 +265,8 @@ const sections = [
 ];
 
 k.writePage(process.argv[2], sections, {
-  title: "Glutathione IV Drip in Trivandrum & Kollam for Glowing Skin | Facelit",
-  desc: "Doctor-supervised glutathione IV drips at Facelit, Trivandrum & Karunagappally. Helps fade tan and dullness for brighter, more even skin, with antioxidant and immune support.",
+  title: "Glutathione IV drip price in Kerala: is it safe? | Facelit",
+  desc: "Skin looking dull and uneven? A glutathione drip can help with tan and dullness. It won't change your natural skin colour. Doctor-checked first.",
   image: "https://facelit.in/wp-content/uploads/2026/08/anti-aging-hero.webp",
   faqs,
   procedure: { name: "Glutathione IV Drip", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Administered intravenously in the arm",

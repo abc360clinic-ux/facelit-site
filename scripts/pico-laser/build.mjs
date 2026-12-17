@@ -273,8 +273,8 @@ const sections = [
 ];
 
 k.writePage(process.argv[2], sections, {
-  title: "PICO 450 Laser in Trivandrum | Melasma, Pigmentation & Tattoo | Facelit",
-  desc: "Trivandrum's only PicoCare 450 picosecond laser, at Facelit. Clears melasma, acne marks, freckles, tan and tattoos with less heat and little downtime. Safe for Indian skin.",
+  title: "Pico laser price in Kerala for pigmentation | Facelit",
+  desc: "Dark patches that keep coming back? Pico laser breaks up pigment with less heat, so it suits brown skin. Also removes tattoos. 3 to 6 sessions.",
   image: "https://facelit.in/wp-content/uploads/2026/11/picocare-450-machine.webp",
   faqs,
   procedure: { name: "Picosecond Laser Treatment (PicoCare 450)", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Face, lips, neck, underarms, hands, arms, back, legs",

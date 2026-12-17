@@ -259,8 +259,8 @@ const sections = [
 ];
 
 k.writePage(process.argv[2], sections, {
-  title: "Exosome Hair Treatment in Kerala for Hair Fall & Thinning | Facelit",
-  desc: "Doctor-led exosome hair treatment in Trivandrum, Kollam & Thrissur. Slows hair fall, revives weak follicles and thickens thinning hair. No blood draw, little downtime.",
+  title: "Exosome hair treatment cost in Kerala | Facelit",
+  desc: "Losing hair but nervous about needles or blood draws? Exosomes go in after gentle microneedling. Most people need 4 to 6 sessions.",
   image: "https://facelit.in/wp-content/uploads/2026/08/hair-treatments-hero.webp",
   faqs,
   procedure: { name: "Exosome Hair Treatment", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Scalp",

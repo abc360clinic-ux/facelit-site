@@ -376,8 +376,8 @@ const sections = [
 sections[3] = sections[3].replace("</section>", `${pageCss}${pageJs}</section>`);
 
 k.writePage(process.argv[2], sections, {
-  title: "Non-Surgical Body Contouring in Kerala | Trivandrum & Kollam | Facelit",
-  desc: "Doctor-led non-surgical body contouring at Facelit, Trivandrum, Kollam & Thrissur. CM Slim, HIFU and Profhilo Body with weight management to reduce stubborn fat, tone and tighten skin.",
+  title: "Body contouring and inch loss in Kerala | Facelit",
+  desc: "Tummy or love handles that won't move with diet and gym? CM Slim and HIFU target the area with no cuts. See how many sessions it takes.",
   image: "https://facelit.in/wp-content/uploads/2026/08/obesity-weight-management-hero.webp",
   faqs,
   procedure: { name: "Non-Surgical Body Contouring", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Abdomen, waist, buttocks, arms, thighs, chin and neck",

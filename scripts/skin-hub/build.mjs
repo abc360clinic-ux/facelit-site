@@ -250,8 +250,8 @@ const sections = [
 sections[2] = sections[2].replace("</section>", `${pageCss}</section>`);
 
 k.writePage(process.argv[2], sections, {
-  title: "Skin Treatments in Kerala | Acne, Scars, Pigmentation & Glow | Facelit",
-  desc: "Dermatologist-led skin treatments at Facelit, Trivandrum, Kollam & Thrissur: chemical peels, HydraFacial, PicoCare 450, CO2 laser, microneedling and exosomes for acne, scars, pigmentation and dull skin.",
+  title: "Acne, pigmentation and tan treatment in Kerala | Facelit",
+  desc: "Tried every face wash and your skin still breaks out or stays patchy? Our doctors work out why, then pick the right peel, laser or facial.",
   image: "https://facelit.in/wp-content/uploads/2026/08/skin-hero-1.webp",
   faqs,
   procedure: { name: "Dermatological Skin Treatments", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Face and body skin",

@@ -252,8 +252,8 @@ const sections = [
 ];
 
 k.writePage(process.argv[2], sections, {
-  title: "CO2 Fractional Laser in Trivandrum | CO2 + Erbium Glass 1550nm | Facelit",
-  desc: `CO2 fractional laser in Trivandrum with an ${FDA.replace("US ", "")} CO2 + Erbium Glass 1550nm dual laser. Treats acne scars, wrinkles, stretch marks and pores with less downtime.`,
+  title: "CO2 laser for acne scars: cost in Kerala | Facelit",
+  desc: "Deep acne scars or wrinkles that nothing else has touched? CO2 laser goes furthest, with about a week of redness. A doctor checks your skin first.",
   image: "https://facelit.in/wp-content/uploads/2026/07/586-co2-fraction-laser.webp",
   faqs,
   procedure: { name: "CO2 Fractional Laser Resurfacing", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Face, neck, abdomen, thighs, arms",

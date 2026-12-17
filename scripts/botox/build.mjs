@@ -326,8 +326,8 @@ const sections = [
 sections[3] = sections[3].replace("</section>", `${pageCss}${pageJs}</section>`);
 
 k.writePage(process.argv[2], sections, {
-  title: "Botox Treatment in Kerala for Wrinkles & Fine Lines | Facelit",
-  desc: "Doctor-led Botox in Trivandrum, Kollam & Thrissur for forehead lines, frown lines, crow's feet, jaw slimming and sweating. Natural results, no downtime, priced per unit.",
+  title: "Botox price in India: cost per unit in Kerala | Facelit",
+  desc: "Frown lines making you look cross or tired? Botox softens them in 15 minutes and lasts 3 to 4 months. Given only by our doctors.",
   image: "https://facelit.in/wp-content/uploads/2026/08/NCTF-Treatment.webp",
   faqs,
   procedure: { name: "Botox (Botulinum Toxin) Treatment", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Face",

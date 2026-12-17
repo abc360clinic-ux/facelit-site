@@ -154,8 +154,8 @@ sections[2] = sections[2].replace("</section>", `${g.css}</section>`);
 sections[sections.length - 3] = sections[sections.length - 3].replace("</section>", `<script>(function(){${pickerJs}\n${g.eligJs}})();</script></section>`);
 
 k.writePage(file, sections, {
-  title: "GLP-1 Weight Loss Treatment in Trivandrum | Facelit",
-  desc: "Doctor-prescribed GLP-1 weight loss treatment in Trivandrum, Kollam and Thrissur: semaglutide and tirzepatide with full assessment, monitoring and diet support.",
+  title: "GLP-1 weight loss treatment in Kerala, doctor-led | Facelit",
+  desc: "Always hungry, and the weight keeps coming back? GLP-1 medicines quieten that hunger. A doctor checks they suit you first. Trivandrum, Kollam, Guruvayur.",
   image: "https://facelit.in" + HERO[0],
   faqs,
   procedure: { name: "GLP-1 Weight Loss Treatment", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Subcutaneous injection in the abdomen, thigh or upper arm, or oral tablet",

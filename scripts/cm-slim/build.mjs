@@ -305,8 +305,8 @@ const sections = [
 sections[4] = sections[4].replace("</section>", `${pageCss}${pageJs}</section>`);
 
 k.writePage(process.argv[2], sections, {
-  title: "CM Slim in Trivandrum | Burn Fat & Build Muscle, No Downtime | Facelit",
-  desc: "CM Slim HI-EMT body sculpting at Facelit, Trivandrum. Builds muscle and reduces stubborn fat on the tummy, buttocks, arms and thighs in 30-minute sessions with no downtime.",
+  title: "CM Slim price in Trivandrum for tummy fat | Facelit",
+  desc: "Tummy still soft after pregnancy or weight loss? CM Slim tones the muscle and burns fat in 30-minute sessions. Most people book 4 to 6.",
   image: "https://facelit.in/wp-content/uploads/2026/08/obesity-weight-management-hero.webp",
   faqs,
   procedure: { name: "CM Slim HI-EMT Body Sculpting", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Abdomen, buttocks, thighs, arms and calves",

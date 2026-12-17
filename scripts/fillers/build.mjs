@@ -336,8 +336,8 @@ const sections = [
 sections[3] = sections[3].replace("</section>", `${pageCss}${pageJs}</section>`);
 
 k.writePage(process.argv[2], sections, {
-  title: "Hydrating Fillers in Kerala | Lip, Under-Eye & Skin Fillers | Facelit",
-  desc: "Doctor-led hyaluronic acid fillers in Trivandrum, Kollam & Thrissur. Hydrate dull skin, soften fine lines, and restore lips, under-eyes and cheeks. Natural, reversible results.",
+  title: "Lip and under-eye fillers price in Kerala | Facelit",
+  desc: "Thin lips or hollows under your eyes? Fillers add a little volume and last 6 to 12 months. We start small so you still look like you.",
   image: "https://facelit.in/wp-content/uploads/2026/08/anti-aging-hero.webp",
   faqs,
   procedure: { name: "Hydrating (Hyaluronic Acid) Fillers", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Face, neck and hands",

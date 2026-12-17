@@ -285,8 +285,8 @@ const sections = [
 
 k.writePage(process.argv[2], sections, {
   // Title and description come from the SEO roadmap sheet; keep them as written.
-  title: "MNRF Treatment for Acne Scars & Pores | Facelit Trivandrum",
-  desc: "MNRF (microneedling radiofrequency) in Trivandrum, Kollam and Guruvayur for acne scars, open pores, fine lines and loose skin. Doctor-led, with clear pricing.",
+  title: "MNRF treatment cost in Kerala for acne scars | Facelit",
+  desc: "Pitted scars that make-up can't hide? MNRF works under the scar to rebuild collagen. Usually 3 to 4 sessions, with 2 days of redness.",
   image: "https://facelit.in" + HERO,
   faqs,
   reviewed: { date: "2026-12-09" },

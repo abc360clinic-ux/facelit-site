@@ -245,8 +245,8 @@ const sections = [
 ];
 
 k.writePage(process.argv[2], sections, {
-  title: "Exosome Skin Treatment in Kerala for Glow, Scars & Ageing | Facelit",
-  desc: "Doctor-led exosome skin treatment in Trivandrum, Kollam and Thrissur for fine lines, acne scars, dull skin and pigmentation. Little downtime, suits Indian skin. Book now.",
+  title: "Exosome skin treatment cost in Kerala | Facelit",
+  desc: "Skin slow to heal after acne, or looking thin and tired? Exosomes help it repair. Often paired with microneedling. See sessions and cost.",
   image: "https://facelit.in/wp-content/uploads/2026/07/244-skin-pen-with-exosomes-jpg.webp",
   faqs,
   procedure: { name: "Exosome Skin Treatment", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Face, under-eyes, neck, chest, hands",

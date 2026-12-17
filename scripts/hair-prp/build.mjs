@@ -281,8 +281,8 @@ const sections = [
 ];
 
 k.writePage(process.argv[2], sections, {
-  title: "PRP Hair Treatment in Kerala for Hair Fall & Thinning | Facelit",
-  desc: "Doctor-led PRP hair treatment in Trivandrum, Kollam & Thrissur. Uses your own platelets to slow hair fall and regrow thinning hair. No surgery, no downtime.",
+  title: "PRP hair treatment cost in Kerala and sessions | Facelit",
+  desc: "Thinning at the parting or crown? PRP uses your own blood to strengthen weak roots. Most people need 4 to 6 sessions, a month apart.",
   image: "https://facelit.in/wp-content/uploads/2026/07/250-Untitled-design-15.webp",
   faqs,
   procedure: { name: "PRP (Platelet-Rich Plasma) Hair Treatment", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Scalp",

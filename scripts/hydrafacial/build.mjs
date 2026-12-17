@@ -270,8 +270,8 @@ const sections = [
 ];
 
 k.writePage(process.argv[2], sections, {
-  title: "Original HydraFacial in Kerala | Deep Cleanse & Instant Glow | Facelit",
-  desc: `Original HydraFacial Elite in Trivandrum, Kollam & Thrissur with ${FDA.replace("US ", "")} Vortex technology. Deep-cleans pores, hydrates and gives an instant glow with zero downtime.`,
+  title: "HydraFacial price in Kerala, sessions and results | Facelit",
+  desc: "Dull, tired skin before a wedding or event? A HydraFacial takes about 45 minutes and you can go straight back to work. See prices and packages.",
   image: "https://facelit.in/wp-content/uploads/2026/08/FACIAL12-scaled-1.webp",
   faqs,
   procedure: { name: "HydraFacial", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Face, neck, chest, back",

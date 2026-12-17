@@ -307,8 +307,8 @@ const sections = [
 sections[3] = sections[3].replace("</section>", `${pageCss}${pageJs}</section>`);
 
 k.writePage(process.argv[2], sections, {
-  title: "Lifestyle Coaching in Kerala for Weight Loss & Healthy Habits | Facelit",
-  desc: "Lifestyle coaching at Facelit, Trivandrum, Kollam & Thrissur. Build lasting habits around sleep, movement, eating, stress and routine for weight loss, PCOS, diabetes and energy.",
+  title: "Weight loss coach in Kerala, doctor-supervised | Facelit",
+  desc: "You know what to do but can't keep it going? Weekly coaching on sleep, stress, eating and activity, built around your work and family.",
   image: "https://facelit.in/wp-content/uploads/2026/08/obesity-weight-management-hero.webp",
   faqs,
   procedure: { name: "Lifestyle Coaching", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Whole body",

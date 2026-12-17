@@ -323,8 +323,8 @@ const sections = [
 sections[4] = sections[4].replace("</section>", `${pageCss}${pageJs}</section>`);
 
 k.writePage(process.argv[2], sections, {
-  title: "HIFU Skin Tightening in Trivandrum | Ultraformer III | Facelit",
-  desc: "Non-surgical HIFU face lift with Ultraformer III at Facelit, Trivandrum. Multi-depth focused ultrasound lifts jowls, jawline, cheeks and brows and tightens skin. One session, no downtime.",
+  title: "HIFU price in Kerala for face and double chin | Facelit",
+  desc: "Jawline getting soft or cheeks starting to drop? One HIFU session tightens the skin over 2 to 3 months. Back to work the same day.",
   image: "https://facelit.in/wp-content/uploads/2026/08/anti-aging-after-scaled-1.webp",
   faqs,
   procedure: { name: "HIFU (High-Intensity Focused Ultrasound) Skin Tightening with Ultraformer III", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Face, neck and body",

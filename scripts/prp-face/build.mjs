@@ -331,8 +331,8 @@ const sections = [
 sections[5] = sections[5].replace("</section>", `${pageCss}${pageJs}</section>`);
 
 k.writePage(process.argv[2], sections, {
-  title: "PRP Face Treatment in Kerala for Glow, Acne Scars & Fine Lines | Facelit",
-  desc: "Doctor-led PRP face treatment (vampire facial) in Trivandrum, Kollam & Thrissur. Your own platelets boost collagen to smooth fine lines, acne scars and pores and restore glow.",
+  title: "PRP face treatment in Kerala for acne marks | Facelit",
+  desc: "Acne marks and dull skin but want something natural? PRP uses your own blood to help skin repair. Usually 3 sessions, a month apart.",
   image: "https://facelit.in/wp-content/uploads/2026/08/NCTF-Treatment.webp",
   faqs,
   procedure: { name: "PRP (Platelet-Rich Plasma) Face Treatment", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Face",

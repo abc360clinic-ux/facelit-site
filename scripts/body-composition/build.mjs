@@ -282,8 +282,8 @@ const sections = [
 sections[3] = sections[3].replace("</section>", `${pageCss}${pageJs}</section>`);
 
 k.writePage(process.argv[2], sections, {
-  title: "Body Composition Analysis in Kerala | InBody Test for Fat & Muscle | Facelit",
-  desc: "InBody body composition analysis at Facelit, Kerala. Measure body fat %, muscle, visceral fat and water in about a minute, with a doctor-reviewed plan for weight loss and health.",
+  title: "InBody test price in Kerala: body fat and muscle | Facelit",
+  desc: "The scale doesn't tell you much. A 2-minute InBody test shows fat, muscle and water, and a doctor explains what each number means for you.",
   image: "https://facelit.in/wp-content/uploads/2026/08/about-hero.webp",
   faqs,
   procedure: { name: "Body Composition Analysis (InBody)", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Whole body",

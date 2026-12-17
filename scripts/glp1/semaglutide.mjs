@@ -183,8 +183,8 @@ sections[2] = sections[2].replace("</section>", `${g.css}${pageCss}</section>`);
 sections[sections.length - 3] = sections[sections.length - 3].replace("</section>", `<script>(function(){${doseJs}})();</script></section>`);
 
 k.writePage(file, sections, {
-  title: "Semaglutide Guide: Wegovy, Ozempic & Rybelsus | Facelit",
-  desc: "Semaglutide explained by Facelit doctors in Trivandrum: Wegovy vs Ozempic vs Rybelsus, generic brands, dose steps, injecting, storage, side effects and safety.",
+  title: "Semaglutide in India: Wegovy, Ozempic or Rybelsus? | Facelit",
+  desc: "Confused by Wegovy, Ozempic, Rybelsus and the generics? They're all semaglutide. Doses, injecting, side effects and safety, from doctors who prescribe it.",
   image: "https://facelit.in" + HERO[0],
   faqs,
   crumbs: [["Home", "https://facelit.in/"], ["Weight management", "https://facelit.in/obesity-and-weight-management/"], ["Weight Loss Injections", "https://facelit.in/weight-loss-injections/"], ["Semaglutide", "https://facelit.in/semaglutide/"]],

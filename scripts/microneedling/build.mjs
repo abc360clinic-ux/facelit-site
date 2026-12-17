@@ -266,8 +266,8 @@ const sections = [
 ];
 
 k.writePage(process.argv[2], sections, {
-  title: "Microneedling in Kerala with Dermapen 4 | Acne Scars & Pores | Facelit",
-  desc: "Dermapen 4 microneedling in Trivandrum, Kollam & Thrissur for acne scars, open pores, fine lines, pigmentation and stretch marks. Safe for Indian skin, 1–3 days downtime.",
+  title: "Microneedling cost in Kerala for scars and pores | Facelit",
+  desc: "Rough skin, open pores or shallow acne scars? Microneedling helps skin heal smoother. You'll look a little sunburnt for a day or two.",
   image: "https://facelit.in/wp-content/uploads/2026/08/anti-aging-after-scaled-1.webp",
   faqs,
   procedure: { name: "Microneedling (Collagen Induction Therapy)", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Face, under-eyes, neck, chest, abdomen, thighs",

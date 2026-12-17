@@ -340,8 +340,8 @@ const sections = [
 sections[4] = sections[4].replace("</section>", `${pageCss}${pageJs}</section>`);
 
 k.writePage(process.argv[2], sections, {
-  title: "Weight Loss Injections in Kerala | Mounjaro, Wegovy & Semaglutide | Facelit",
-  desc: "Doctor-prescribed weight loss injections at Facelit, Trivandrum, Kollam & Thrissur. Tirzepatide (Mounjaro) and semaglutide (Wegovy) explained, with full assessment, monitoring and diet support.",
+  title: "Weight loss injections in Kerala: Mounjaro, Wegovy | Facelit",
+  desc: "Wondering if Mounjaro or Wegovy is right for you? We check your health first, explain the side effects plainly, and stay with you through it.",
   image: "https://facelit.in/wp-content/uploads/2026/08/obesity-after-scaled-1.webp",
   faqs,
   procedure: { name: "Weight Loss Injections (GLP-1 Medicines)", procedureType: "https://schema.org/NoninvasiveProcedure", bodyLocation: "Subcutaneous injection in the abdomen, thigh or upper arm",
