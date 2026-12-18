@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
+  async headers() {
+    // facelit-site.vercel.app and every preview URL serve the whole site: keep them out of search (facelit.in unaffected)
+    return [{ source: "/:path*", has: [{ type: "host", value: ".*\\.vercel\\.app" }], headers: [{ key: "X-Robots-Tag", value: "noindex" }] }];
+  },
   async redirects() {
     return [
       // facelit.in is the main address (canonicals, sitemap, GSC, old WP site): send www to it, keeping the path

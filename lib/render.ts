@@ -8,6 +8,8 @@ const ADS_CONVERSION = "AW-16547983973/ryVECOvHod8cEOXk2NI9";
 const THEME = "/wp-content/themes/facelit/assets";
 const mailer = { bookingUrl: "/api/booking/", whatsappGoUrl: "/api/whatsapp-go/", callGoUrl: "/api/call-go/", thankYouUrl: "/thank-you/", clinicNumbers };
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+// Social preview for pages that never had one (contact, locations, blog/category archives): the homepage's own og:image
+const DEFAULT_SHARE_IMAGE = "https://facelit.in/wp-content/uploads/2026/09/hero_vid_facelit-poster-1.webp";
 const meta = (attr: string, k: string, v?: string | null) => (v ? `<meta ${attr}="${k}" content="${esc(v)}">` : "");
 
 // Honeypot: hidden field bots fill and humans never see; /api/* drops the lead silently if it is set.
@@ -16,6 +18,8 @@ const honeypot = '<input type="text" name="website" tabindex="-1" autocomplete="
 /** Full HTML document: no React runtime, so zero hydration cost (this is what keeps Lighthouse mobile >= 90). */
 export function renderPage(p: Page): string {
   const { head: h } = p;
+  const og = h.og.image ? h.og : { ...h.og, image: DEFAULT_SHARE_IMAGE };
+  const tw = h.tw.image ? h.tw : { ...h.tw, image: og.image };
   const clinic = CLINICS.find((c) => p.path === `/locations/${c.slug}/`);
   const ld = [...h.jsonld.map((s) => JSON.parse(s)), ...(clinic ? [clinicSchema(clinic)] : p.path === "/" ? CLINICS.map(clinicSchema) : [])];
   // LCP: preload the first eager hero image / video poster inside <main>
@@ -30,8 +34,8 @@ export function renderPage(p: Page): string {
 ${meta("name", "description", h.description)}
 ${meta("name", "robots", h.robots)}
 ${h.canonical ? `<link rel="canonical" href="${esc(h.canonical)}">` : ""}
-${Object.entries(h.og).map(([k, v]) => meta("property", `og:${k}`, v)).join("\n")}
-${Object.entries(h.tw).map(([k, v]) => meta("name", `twitter:${k}`, v)).join("\n")}
+${Object.entries(og).map(([k, v]) => meta("property", `og:${k}`, v)).join("\n")}
+${Object.entries(tw).map(([k, v]) => meta("name", `twitter:${k}`, v)).join("\n")}
 ${ld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n")}
 <link rel="stylesheet" href="${THEME}/css/main.css">
 ${lcp ? `<link rel="preload" as="image" href="${esc(lcp)}" fetchpriority="high">` : ""}
@@ -47,7 +51,7 @@ ${lcp ? `<link rel="preload" as="image" href="${esc(lcp)}" fetchpriority="high">
 <body class="relative min-h-full bg-cream-deep text-ink antialiased">
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=${PIXEL}&ev=PageView&noscript=1" alt=""></noscript>
-${addClinicWhatsApp(p.bodyHtml).replace(/(<form[^>]*data-booking-form[^>]*>)/g, `$1${honeypot}`)}
+${addClinicWhatsApp(p.bodyHtml).replace(/href="\/blog"/g, 'href="/blog/"').replace(/(<form[^>]*data-booking-form[^>]*>)/g, `$1${honeypot}`)}
 <script>var facelitMailer=${JSON.stringify(mailer)};</script>
 ${contactDock(p.path)}
 <script src="${THEME}/js/site.js"></script>

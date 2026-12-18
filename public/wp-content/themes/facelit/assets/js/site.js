@@ -31,6 +31,7 @@
     var links = header.querySelectorAll("[data-menu-link]");
     var open = false;
     var prevOverflow = "";
+    if (panel) panel.inert = true; // starts closed (aria-hidden="true" in the markup)
 
     function setOpen(next) {
       open = next;
@@ -43,6 +44,7 @@
       }
       if (panel) {
         panel.setAttribute("aria-hidden", open ? "false" : "true");
+        panel.inert = !open; // closed panel: keep its links out of the Tab order
         panel.classList.toggle("pointer-events-auto", open);
         panel.classList.toggle("pointer-events-none", !open);
         panel.classList.toggle("translate-y-0", open);
