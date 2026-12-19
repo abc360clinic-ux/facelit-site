@@ -2,6 +2,7 @@ import { CLINICS, clinicSchema } from "./clinics";
 import { addClinicWhatsApp, clinicNumbers, contactDock } from "./contact-dock";
 import type { Page } from "./pages";
 
+const ADS_GTM = "GTM-52QZW95V"; // container auto-created for the new Google Ads account (AW-18637258474)
 const GTM = "GTM-M8L82NNR", GA4 = "G-B8EYSGPS41", PIXEL = "1931994780803861";
 // Google Ads conversion + Meta Lead, fired on /thank-you/ after a form is sent (carried over from the live WP thank-you page)
 const ADS_CONVERSION = "AW-16547983973/ryVECOvHod8cEOXk2NI9";
@@ -52,6 +53,9 @@ ${lcp ? `<link rel="preload" as="image" href="${esc(lcp)}" fetchpriority="high">
 <!-- GA4 + Meta Pixel carried over from the live WP site (not in the brief); drop if GTM already fires them -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=${GA4}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA4}');</script>
+<!-- Google Ads account tag, as provided by Google Ads (Set up a Google tag > Install manually) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=${ADS_GTM}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${PIXEL}');fbq('track','PageView');</script>
 </head>
 <body class="relative min-h-full bg-cream-deep text-ink antialiased">
