@@ -53,7 +53,8 @@ async function emailLead(l: Lead, via: string): Promise<void> {
       from: process.env.LEAD_FROM ?? "Facelit Leads <onboarding@resend.dev>",
       to: (process.env.LEAD_TO ?? "abc360clinic@gmail.com").split(","),
       reply_to: l.email || undefined,
-      subject: `New lead (${via}): ${l.name} – ${l.treatment || l.formType || "enquiry"}${l.location ? ` – ${l.location}` : ""}`,
+      // source = the form ID (e.g. lead-chemical-peel-treatment), so every lead can be traced to its page
+      subject: `New lead (${via}${l.source && l.source !== "website" ? ` · ${l.source}` : ""}): ${l.name} – ${l.treatment || l.formType || "enquiry"}${l.location ? ` – ${l.location}` : ""}`,
       html: `<table cellpadding="6">${rows}</table>`,
     }),
   });
