@@ -1,6 +1,7 @@
 // Shared building blocks for redesigned treatment pages (same look as /chemical-peel-treatment/).
 // A page script builds its <main> with these helpers, then calls writePage().
 import fs from "fs";
+import { compactBody } from "./compact.mjs";
 
 export const U = "/wp-content/uploads/2026/07/";
 export const arrow = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>`;
@@ -149,7 +150,7 @@ export function writePage(jsonPath, sections, { title, desc, image, faqs, proced
   const page = JSON.parse(fs.readFileSync(jsonPath, "utf8"));
   const b = page.bodyHtml, s = b.indexOf("<main"), e = b.indexOf("</main>") + 7;
   if (s < 0 || e < 7) throw new Error("main not found");
-  page.bodyHtml = b.slice(0, s) + main + b.slice(e);
+  page.bodyHtml = compactBody(b.slice(0, s) + main + b.slice(e), page.path);
   const h = page.head;
   h.title = h.og.title = h.tw.title = title;
   h.description = h.og.description = h.tw.description = desc;

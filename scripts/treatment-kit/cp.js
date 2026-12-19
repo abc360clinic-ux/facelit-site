@@ -31,3 +31,17 @@ d.querySelectorAll('[data-finder]').forEach(function(w){
  });
 });
 })();
+// Folded sections (phones only): tap the heading row or the + to open; links to a section open it
+(function(){
+ var d=document,secs=[].slice.call(d.querySelectorAll('.cp-folded'));
+ if(!secs.length)return;
+ function set(s,o){var b=s.querySelector('.cp-fold-btn');s.classList.toggle('cp-open',o);if(b){b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',(o?'Hide: ':'Show: ')+b.getAttribute('aria-label').replace(/^(Show|Hide): /,''))}}
+ secs.forEach(function(s){var b=s.querySelector('.cp-fold-btn'),box=s.querySelector('.cp-fold-box');if(!b||!box)return;
+  b.addEventListener('click',function(e){e.stopPropagation();set(s,!s.classList.contains('cp-open'))});
+  box.addEventListener('click',function(){if(!s.classList.contains('cp-open')&&b.offsetParent)set(s,true)});
+ });
+ function openFor(id){var s=id&&d.getElementById(decodeURIComponent(id));if(s&&s.classList.contains('cp-folded'))set(s,true)}
+ openFor(location.hash.slice(1));
+ d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)openFor(a.getAttribute('href').slice(1))});
+ window.addEventListener('hashchange',function(){openFor(location.hash.slice(1))});
+})();
