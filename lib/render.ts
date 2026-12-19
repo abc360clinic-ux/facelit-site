@@ -5,6 +5,16 @@ import type { Page } from "./pages";
 const GTM = "GTM-M8L82NNR", GA4 = "G-B8EYSGPS41", PIXEL = "1931994780803861";
 // Google Ads conversion + Meta Lead, fired on /thank-you/ after a form is sent (carried over from the live WP thank-you page)
 const ADS_CONVERSION = "AW-16547983973/ryVECOvHod8cEOXk2NI9";
+// Counts a conversion only when a form was really sent (site.js leaves the lead in sessionStorage), and only once per
+// lead, so refreshes and direct visits to /thank-you/ don't inflate Ads/Meta numbers. The lead id dedupes on both sides.
+const conversionJs = `(function(){var L=null,S=window.sessionStorage;try{L=JSON.parse(S.getItem("facelit_lead")||"null")}catch(e){}
+if(!L){try{var i=S.getItem("facelit_lead_id");if(i)L={id:i}}catch(e){}}
+if(!L||!L.id||L.counted)return;L.counted=1;try{S.setItem("facelit_lead",JSON.stringify(L));S.removeItem("facelit_lead_id")}catch(e){}
+var p={form_id:L.src||"",treatment:L.t||"",clinic_location:L.loc||""};
+gtag('event','conversion',{'send_to':'${ADS_CONVERSION}','transaction_id':L.id});
+gtag('event','generate_lead',p);
+fbq('track','Lead',{content_name:p.treatment,content_category:p.form_id},{eventID:L.id});
+(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:"facelit_lead",lead_id:L.id},p));})();`;
 const THEME = "/wp-content/themes/facelit/assets";
 const mailer = { bookingUrl: "/api/booking/", whatsappGoUrl: "/api/whatsapp-go/", callGoUrl: "/api/call-go/", thankYouUrl: "/thank-you/", clinicNumbers };
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -51,7 +61,7 @@ ${addClinicWhatsApp(p.bodyHtml).replace(/(<form[^>]*data-booking-form[^>]*>)/g, 
 <script>var facelitMailer=${JSON.stringify(mailer)};</script>
 ${contactDock(p.path)}
 <script src="${THEME}/js/site.js"></script>
-${p.path === "/thank-you/" ? `<script>gtag('event','conversion',{'send_to':'${ADS_CONVERSION}'});fbq('track','Lead');</script>` : ""}
+${p.path === "/thank-you/" ? `<script>${conversionJs}</script>` : ""}
 </body>
 </html>`;
 }

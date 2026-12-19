@@ -1790,7 +1790,22 @@
             if (leadId) {
               try {
                 window.sessionStorage.setItem("facelit_lead_id", leadId);
+                // /thank-you/ reads this to greet the visitor and fire the ad conversion once per lead
+                window.sessionStorage.setItem(
+                  "facelit_lead",
+                  JSON.stringify({
+                    id: leadId,
+                    src: payload.source || "",
+                    t: payload.treatment || "",
+                    r: payload.regarding || "",
+                    loc: payload.location || "",
+                    n: String(payload.name || "").split(/\s+/)[0].slice(0, 40),
+                  })
+                );
               } catch (err2) {}
+            }
+            if (payload.source && payload.source !== "website") {
+              thankYou += "?src=" + encodeURIComponent(payload.source);
             }
             form.dataset.redirecting = "1";
             window.location.assign(thankYou);
