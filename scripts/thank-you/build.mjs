@@ -1,7 +1,7 @@
 // Builds the /thank-you/ page every booking form lands on (site.js -> /thank-you/?src=<form id>).
 // Replaces only <main> in content/pages/thank-you.json; header and footer stay as they are.
 // The page reads the lead that site.js left in sessionStorage ("facelit_lead") to greet the visitor by name,
-// show their treatment, clinic and reference, and point WhatsApp/Call at the clinic they chose.
+// show their treatment and clinic, and point WhatsApp/Call at the clinic they chose.
 // The Google Ads / Meta / GA4 conversion itself is fired from lib/render.ts (once per lead, real submissions only).
 // Usage: node scripts/thank-you/build.mjs [content/pages/thank-you.json]
 import fs from "node:fs";
@@ -33,7 +33,6 @@ const I = {
   wa: svg('<path d="M3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 8 19.3Z"/><path d="M9.2 8.6c.2-.4.5-.5.8-.5h.4c.2 0 .3.1.4.3l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1.1 1.4 1.9 2.5 2.5.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.2.1.3.2.3.4v.4c0 .3-.2.7-.5.9-.6.4-1.3.5-2 .3-2.2-.7-4-2.4-4.8-4.6-.3-.9-.2-1.6.4-2.4Z" fill="currentColor" stroke="none"/>'),
   call: svg('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/>'),
   pin: svg('<path d="M12 21.7 5.5 11.8A6.5 6.5 0 1 1 18.5 11.8Z"/><circle cx="12" cy="10.5" r="2"/>'),
-  copy: svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>'),
   tick: svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>', ' stroke-width="2.4"'),
   arrow: svg('<path d="M5 12h14M13 6l6 6-6 6"/>'),
   play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>',
@@ -41,7 +40,7 @@ const I = {
 };
 
 const STEPS = [
-  ["Request sent", "Your details have reached our care team.", "done"],
+  ["Request sent", "Your details have reached the Facelit care team.", "done"],
   ["We call you", "Keep your phone close. We'll call from the clinic's number to fix a day and time that suits you.", "now"],
   ["Meet the doctor", "A doctor looks at your concern in person, asks about your health and past treatments, and explains what is likely to work for you.", ""],
   ["Your plan", "You get a clear plan with sessions, timelines and costs, and you decide in your own time.", ""],
@@ -91,12 +90,7 @@ const CSS = `
 @media(min-width:640px){.ty-h1{font-size:3.6rem}}
 .ty-lead{margin:1rem auto 0;max-width:34rem;font-size:1rem;line-height:1.65;color:rgba(253,247,239,.85)}
 .ty-lead b{color:#fff;font-weight:600}
-.ty-ref{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.35rem;padding:.45rem .55rem .45rem 1rem;border-radius:999px;background:rgba(253,247,239,.1);border:1px solid rgba(253,247,239,.2);font-size:.85rem;color:rgba(253,247,239,.8)}
-.ty-ref{white-space:nowrap;max-width:100%}
-.ty-ref b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;letter-spacing:.04em;color:#fff}
-.ty-ref button{display:inline-flex;align-items:center;gap:.3rem;border:0;border-radius:999px;padding:.35rem .7rem;background:rgba(253,247,239,.16);color:#fff;font:500 .78rem/1 inherit;cursor:pointer}
-.ty-ref svg{width:.9rem;height:.9rem}
-.ty-acts{display:grid;gap:.6rem;max-width:30rem;margin:1.75rem auto 0}
+.ty-acts{display:grid;gap:.6rem;max-width:38rem;margin:1.75rem auto 0}
 @media(min-width:520px){.ty-acts{grid-template-columns:1fr 1fr}}
 .ty-btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:3.25rem;padding:.8rem 1.2rem;border-radius:999px;font-size:.95rem;font-weight:500;line-height:1.2;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease,background .15s}
 .ty-btn:hover{transform:translateY(-1px)}
@@ -206,22 +200,20 @@ function track(n,p){try{window.gtag&&gtag("event",n,p||{})}catch(e){}try{(window
 var name=String(L.n||"").replace(/[^\\p{L} .'-]/gu,"").trim().split(/\\s+/)[0]||"";
 if(name)name=name.charAt(0).toUpperCase()+name.slice(1);
 var t=String(L.t||"").trim();if(/^(general enquiry|not sure|other)/i.test(t))t="";
-var c=C[L.loc]||null,ref=L.id?"FL-"+String(L.id).replace(/[^a-z0-9]/gi,"").slice(0,8).toUpperCase():"";
+var c=C[L.loc]||null;
 if(name)q("[data-ty-name]").textContent=", "+name;
-if(t||c){var lead=q("[data-ty-lead]");lead.textContent="";lead.append("Your consultation request");
+if(t||c){var lead=q("[data-ty-lead]");lead.textContent="";lead.append("Thank you for choosing Facelit. Your consultation request");
 if(t){lead.append(" for ");var b=d.createElement("b");b.textContent=t;lead.append(b)}
-if(c){lead.append(" at our ");var b2=d.createElement("b");b2.textContent=c.label;lead.append(b2," clinic")}
+if(c){lead.append(" at ");var b2=d.createElement("b");b2.textContent="Facelit "+c.label;lead.append(b2)}
 lead.append(" is with our care team. We'll call you on the number you shared to fix a time that suits you.")}
-if(ref){var r=q("[data-ty-ref]");r.hidden=false;r.querySelector("b").textContent=ref;
-r.querySelector("button").addEventListener("click",function(){var btn=this;try{navigator.clipboard.writeText(ref).then(function(){btn.lastChild.nodeValue=" Copied";setTimeout(function(){btn.lastChild.nodeValue=" Copy"},1800)})}catch(e){}})}
 var cl=c||C.Trivandrum;
-var msg="Hi Facelit "+cl.label+"! "+(name?"I'm "+name+". ":"")+"I just requested a consultation"+(t?" for "+t:"")+" on facelit.in"+(ref?" (ref "+ref+")":"")+". Could you please share the available slots?";
+var msg="Hi Facelit "+cl.label+"! "+(name?"I'm "+name+". ":"")+"I just requested a consultation"+(t?" for "+t:"")+" on facelit.in. Could you please share the available slots?";
 var wa=q("[data-ty-wa]"),call=q("[data-ty-call]");
 wa.href="https://wa.me/"+cl.num+"?text="+encodeURIComponent(msg);call.href="tel:+"+cl.num;
-if(c){wa.lastChild.nodeValue=" WhatsApp "+c.label;call.lastChild.nodeValue=" Call "+c.label;wa.setAttribute("data-fx-loc",L.loc);call.setAttribute("data-fx-loc",L.loc)}
+if(c){wa.lastChild.nodeValue=" WhatsApp Facelit "+c.label;call.lastChild.nodeValue=" Call Facelit "+c.label;wa.setAttribute("data-fx-loc",L.loc);call.setAttribute("data-fx-loc",L.loc)}
 qa("[data-ty-clwa]").forEach(function(a){var k=C[a.getAttribute("data-fx-loc")];if(k)a.href="https://wa.me/"+k.num+"?text="+encodeURIComponent(msg.replace(/^Hi Facelit [^!]+!/,"Hi Facelit "+k.label+"!"))});
 if(c){var mine=q('[data-ty-cl="'+L.loc+'"]');if(mine){mine.classList.add("is-mine");mine.parentNode.prepend(mine)}
-var h=q("[data-ty-clh]");if(h)h.textContent="Your clinic, and our other two"}
+var h=q("[data-ty-clh]");if(h)h.textContent="Your Facelit clinic, and our other two"}
 var txt=(t+" "+(L.r||"")+" "+(L.src||"")+" "+location.search).toLowerCase(),cat="skin";
 if(/laser.?hair|hair.?(removal|reduction)/.test(txt))cat="skin";
 else if(/hair|scalp|gfc|qr678|bald|crown|hairline/.test(txt))cat="hair";
@@ -240,7 +232,7 @@ const prepHtml = PREP.map(([p, cat]) =>
 const reelsHtml = REELS.map((r) =>
   `<li><a class="ty-reel" href="https://www.instagram.com/reel/${r.id}/" target="_blank" rel="noopener" data-ty-ev="instagram_click"><img src="${r.img}" alt="${attr(r.alt)}" width="${r.w}" height="640" loading="lazy" decoding="async"><span class="ty-play">${I.play}</span><b>${r.title}</b></a></li>`).join("");
 const clinicsHtml = CLINICS.map((c) =>
-  `<article class="ty-cl" data-ty-cl="${c.v}"><span class="ty-mine">Your clinic</span><h3 class="ty-serif">${I.pin}${c.label}</h3><p>${c.addr}</p><p><a href="tel:+${c.num}" style="color:inherit">${fmt(c.num)}</a></p>
+  `<article class="ty-cl" data-ty-cl="${c.v}"><span class="ty-mine">Your clinic</span><h3 class="ty-serif">${I.pin}Facelit ${c.label}</h3><p>${c.addr}</p><p><a href="tel:+${c.num}" style="color:inherit">${fmt(c.num)}</a></p>
 <div class="ty-cl-acts"><a class="c" href="tel:+${c.num}" data-fx-track="call" data-fx-loc="${c.v}">${I.call} Call</a><a class="w" href="${attr(wa(c))}" target="_blank" rel="noopener" data-ty-clwa data-fx-track="whatsapp" data-fx-loc="${c.v}">${I.wa} WhatsApp</a><a class="m" href="${attr(c.map)}" target="_blank" rel="noopener" data-ty-ev="directions_click">${I.pin} Get directions</a></div></article>`).join("");
 const sparks = [0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<i class="ty-spark" style="--a:${a}deg"></i>`).join("");
 const T = CLINICS[0];
@@ -249,15 +241,14 @@ const MAIN = `<main id="ty" class="ty relative overflow-x-clip text-ink">
 <style>${CSS}</style>
 <section class="ty-hero"><div class="ty-wrap"><div class="ty-card">
 <div class="ty-badge" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="36" stroke="#e9c89f" stroke-width="3"/><path d="m25 41 10 10 21-22" stroke="#fdf7ef" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>${sparks}</div>
-<span class="ty-eyebrow">Request received</span>
+<span class="ty-eyebrow">Facelit · Request received</span>
 <h1 class="ty-h1 font-serif-medium">Thank you<span data-ty-name></span>.</h1>
-<p class="ty-lead" data-ty-lead>Your request is with our care team. We'll call you on the number you shared to fix a time that suits you.</p>
-<p class="ty-ref" data-ty-ref hidden>Reference <b></b><button type="button" aria-label="Copy reference">${I.copy} Copy</button></p>
+<p class="ty-lead" data-ty-lead>Thank you for choosing Facelit. Your request is with our care team. We'll call you on the number you shared to fix a time that suits you.</p>
 <div class="ty-acts">
-<a class="ty-btn ty-btn--wa" data-ty-wa href="${attr(wa(T))}" target="_blank" rel="noopener" data-fx-track="whatsapp" data-fx-loc="${T.v}">${I.wa} WhatsApp us</a>
-<a class="ty-btn ty-btn--call" data-ty-call href="tel:+${T.num}" data-fx-track="call" data-fx-loc="${T.v}">${I.call} Call us</a>
+<a class="ty-btn ty-btn--wa" data-ty-wa href="${attr(wa(T))}" target="_blank" rel="noopener" data-fx-track="whatsapp" data-fx-loc="${T.v}">${I.wa} WhatsApp Facelit</a>
+<a class="ty-btn ty-btn--call" data-ty-call href="tel:+${T.num}" data-fx-track="call" data-fx-loc="${T.v}">${I.call} Call Facelit</a>
 </div>
-<p class="ty-note">Can't wait for our call? Message the clinic now. Your details and reference are already filled in.</p>
+<p class="ty-note">Can't wait for our call? Message Facelit now. Your details are already filled in.</p>
 </div></div></section>
 
 <div class="ty-wrap">
@@ -288,7 +279,7 @@ const MAIN = `<main id="ty" class="ty relative overflow-x-clip text-ink">
 <section class="ty-sec" aria-labelledby="ty-ig">
 <div class="ty-ig-head">
 <span class="ty-ava"><img src="${UP}/cropped-facelit-icon-192x192.webp" alt="" width="192" height="192" loading="lazy"></span>
-<div class="ty-ig-id"><span class="ty-eyebrow">While you wait</span><h2 id="ty-ig" class="ty-h2 ty-serif" style="margin-top:.3rem">See us on Instagram</h2><span>@facelitclinics · doctor-led tips, treatment explainers and clinic moments</span></div>
+<div class="ty-ig-id"><span class="ty-eyebrow">While you wait</span><h2 id="ty-ig" class="ty-h2 ty-serif" style="margin-top:.3rem">See Facelit on Instagram</h2><span>@facelitclinics · doctor-led tips, treatment explainers and clinic moments</span></div>
 <a class="ty-follow" href="https://www.instagram.com/facelitclinics/" target="_blank" rel="noopener" data-ty-ev="instagram_follow_click">${I.ig} Follow @facelitclinics</a>
 </div>
 <ul class="ty-reels">${reelsHtml}</ul>
@@ -296,7 +287,7 @@ const MAIN = `<main id="ty" class="ty relative overflow-x-clip text-ink">
 
 <section class="ty-sec" aria-labelledby="ty-cl">
 <span class="ty-eyebrow">Find us</span>
-<h2 id="ty-cl" class="ty-h2 ty-serif" data-ty-clh>Our three clinics</h2>
+<h2 id="ty-cl" class="ty-h2 ty-serif" data-ty-clh>Our three Facelit clinics</h2>
 <div class="ty-clinics">${clinicsHtml}</div>
 </section>
 

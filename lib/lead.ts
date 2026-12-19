@@ -21,7 +21,7 @@ export function validate(l: Lead): string {
 export async function sendLead(l: Lead, via = "form"): Promise<string> {
   const id = crypto.randomUUID();
   if (l.website) return id; // honeypot filled -> pretend success, send nothing
-  const results = await Promise.allSettled([saveToSheet(l, id, via), emailLead(l, via, id)]);
+  const results = await Promise.allSettled([saveToSheet(l, id, via), emailLead(l, via)]);
   const failed = results.filter((r): r is PromiseRejectedResult => r.status === "rejected");
   failed.forEach((r) => console.error(r.reason));
   if (failed.length === results.length) throw new Error("Lead was neither saved to the sheet nor emailed");
@@ -42,12 +42,10 @@ async function saveToSheet(l: Lead, id: string, via: string): Promise<void> {
   if (!res.ok || !out?.ok) throw new Error(`Leads sheet ${res.status}: ${out?.error ?? "no JSON reply"}`);
 }
 
-async function emailLead(l: Lead, via: string, id: string): Promise<void> {
+async function emailLead(l: Lead, via: string): Promise<void> {
   const key = process.env.RESEND_API_KEY;
   if (!key) throw new Error("RESEND_API_KEY not set");
-  // "ref" is the reference the visitor sees on /thank-you/ (and quotes on WhatsApp): FL- + first 8 chars of the lead id
-  const ref = `<tr><td><b>ref</b></td><td>FL-${id.replace(/-/g, "").slice(0, 8).toUpperCase()}</td></tr>`;
-  const rows = ref + FIELDS.filter((k) => l[k]).map((k) => `<tr><td><b>${k}</b></td><td>${esc(l[k]!)}</td></tr>`).join("");
+  const rows = FIELDS.filter((k) => l[k]).map((k) => `<tr><td><b>${k}</b></td><td>${esc(l[k]!)}</td></tr>`).join("");
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
