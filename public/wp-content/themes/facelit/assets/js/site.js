@@ -1573,6 +1573,78 @@
       return status;
     }
 
+    /** Thank-you page hand-off: leaves the lead for /thank-you/ (greeting + one ad conversion per lead). */
+    function goToThankYou(payload, leadId) {
+      var thankYou =
+        (window.facelitMailer && window.facelitMailer.thankYouUrl) || "/thank-you/";
+      thankYou = String(thankYou).split("#")[0].split("?")[0];
+      if (thankYou.charAt(thankYou.length - 1) !== "/") thankYou += "/";
+      if (leadId) {
+        try {
+          window.sessionStorage.setItem("facelit_lead_id", leadId);
+          window.sessionStorage.setItem(
+            "facelit_lead",
+            JSON.stringify({
+              id: leadId,
+              src: payload.source || "",
+              t: payload.treatment || "",
+              r: payload.regarding || "",
+              loc: payload.location || "",
+              n: String(payload.name || "").split(/\s+/)[0].slice(0, 40),
+            })
+          );
+        } catch (err) {}
+      }
+      if (payload.source && payload.source !== "website") {
+        thankYou += "?src=" + encodeURIComponent(payload.source);
+      }
+      window.location.assign(thankYou);
+    }
+
+    /**
+     * If the lead could not be sent (server or network trouble), don't leave the visitor stuck:
+     * show a WhatsApp button for their clinic with every detail filled in. Tapping it opens the chat
+     * and moves on to /thank-you/ (counted as a lead, id "wa-...").
+     */
+    function offerWhatsAppFallback(form, payload) {
+      var map = (window.facelitMailer && window.facelitMailer.clinicNumbers) || {};
+      var loc = payload.location && map[payload.location] ? payload.location : "Trivandrum";
+      var num = String(map[loc] || "917356657222").replace(/\D+/g, "");
+      var label = loc === "Karunagappalli" ? "Karunagappally" : loc;
+      var bits = [];
+      if (payload.treatment && !/^general enquiry$/i.test(payload.treatment)) bits.push("Treatment: " + payload.treatment);
+      if (payload.regarding) bits.push("Concern: " + payload.regarding);
+      if (payload.timing) bits.push("Preferred time: " + payload.timing);
+      var text =
+        "Hi Facelit " + label + "! I'd like to book a consultation." +
+        "\nName: " + payload.name +
+        "\nPhone: " + payload.phone +
+        (bits.length ? "\n" + bits.join("\n") : "") +
+        "\n(sent from facelit.in)";
+      var status = ensureBookingStatus(form);
+      status.textContent = "";
+      var p = document.createElement("span");
+      p.style.cssText = "display:block;color:#5c574f";
+      p.textContent = "Our booking form isn't responding right now. Send the same details on WhatsApp and our " + label + " team will confirm your slot.";
+      var a = document.createElement("a");
+      a.href = "https://wa.me/" + num + "?text=" + encodeURIComponent(text);
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.setAttribute("data-fx-track", "whatsapp");
+      a.setAttribute("data-fx-loc", loc);
+      a.textContent = "Send on WhatsApp";
+      a.style.cssText = "display:inline-flex;align-items:center;justify-content:center;margin-top:.6rem;padding:.75rem 1.25rem;border-radius:999px;background:#167a43;color:#fff;font-weight:500;text-decoration:none";
+      a.addEventListener("click", function () {
+        form.dataset.redirecting = "1";
+        var id = "wa-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+        setTimeout(function () {
+          goToThankYou(payload, id);
+        }, 400);
+      });
+      status.appendChild(p);
+      status.appendChild(a);
+    }
+
     function showBookingStatus(form, message) {
       var status = ensureBookingStatus(form);
       status.textContent = message || "";
@@ -1719,6 +1791,11 @@
     }
 
     forms.forEach(function (form) {
+      form.addEventListener("reset", function () {
+        var st = form.querySelector("[data-booking-status]");
+        if (st) st.textContent = "";
+        form.dataset.redirecting = "";
+      });
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         if (form.dataset.submitting === "1") return;
@@ -1768,56 +1845,30 @@
         })
           .then(function (res) {
             return res.json().then(function (data) {
-              return { ok: res.ok, data: data };
+              return { ok: res.ok, status: res.status, data: data };
             });
           })
           .then(function (result) {
             if (!result.ok) {
-              var msg =
-                (result.data && (result.data.message || result.data.code)) ||
-                "Something went wrong. Please try again.";
-              showStatus(String(msg));
+              if (result.status === 400) {
+                showStatus(
+                  String(
+                    (result.data && (result.data.message || result.data.code)) ||
+                      "Please check your details and try again."
+                  )
+                );
+              } else {
+                offerWhatsAppFallback(form, payload);
+              }
               return;
             }
             var leadId = result.data && result.data.id ? String(result.data.id) : "";
-            var thankYou =
-              (window.facelitMailer && window.facelitMailer.thankYouUrl) ||
-              "/thank-you/";
-            thankYou = String(thankYou).split("#")[0].split("?")[0];
-            if (thankYou.charAt(thankYou.length - 1) !== "/") {
-              thankYou += "/";
-            }
-            if (leadId) {
-              try {
-                window.sessionStorage.setItem("facelit_lead_id", leadId);
-                // /thank-you/ reads this to greet the visitor and fire the ad conversion once per lead
-                window.sessionStorage.setItem(
-                  "facelit_lead",
-                  JSON.stringify({
-                    id: leadId,
-                    src: payload.source || "",
-                    t: payload.treatment || "",
-                    r: payload.regarding || "",
-                    loc: payload.location || "",
-                    n: String(payload.name || "").split(/\s+/)[0].slice(0, 40),
-                  })
-                );
-              } catch (err2) {}
-            }
-            if (payload.source && payload.source !== "website") {
-              thankYou += "?src=" + encodeURIComponent(payload.source);
-            }
             form.dataset.redirecting = "1";
-            window.location.assign(thankYou);
+            goToThankYou(payload, leadId);
             return;
-            showStatus(
-              (result.data && result.data.message) ||
-                "Thanks — we'll reach out shortly."
-            );
-            form.reset();
           })
           .catch(function () {
-            showStatus("Network error. Please try again.");
+            offerWhatsAppFallback(form, payload);
           })
           .finally(function () {
             if (form.dataset.redirecting === "1") return;

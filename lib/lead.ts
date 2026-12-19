@@ -21,6 +21,11 @@ export function validate(l: Lead): string {
 export async function sendLead(l: Lead, via = "form"): Promise<string> {
   const id = crypto.randomUUID();
   if (l.website) return id; // honeypot filled -> pretend success, send nothing
+  // Local preview (npm run dev) has no Resend/Sheet keys: log the lead instead of failing, so the flow can be tested.
+  if (process.env.NODE_ENV !== "production" && !process.env.RESEND_API_KEY && !process.env.LEADS_SHEET_URL) {
+    console.log(`[lead · dev, not sent] ${via} ${id}`, l);
+    return id;
+  }
   const results = await Promise.allSettled([saveToSheet(l, id, via), emailLead(l, via)]);
   const failed = results.filter((r): r is PromiseRejectedResult => r.status === "rejected");
   failed.forEach((r) => console.error(r.reason));
