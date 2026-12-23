@@ -372,36 +372,46 @@ const visit = shell("visit", `${head("Your first visit", "What Happens at Your F
  <div class="cp-card"><h3 class="font-serif">Tell us if you</h3>${list(["Are pregnant, trying to conceive or breastfeeding", "Take isotretinoin, blood thinners or steroids", "Get cold sores, keloids or easy scarring", "Have had a peel, laser or injection recently"], warn)}</div>
  </div>`);
 
-/* ---------------- Getting here (interactive distance picker) ---------------- */
-// [area, km, minutes, tip]. Approximate road distances from Jawahar Nagar, Kowdiar.
+/* ---------------- Getting here: route planner ----------------
+ * Kept open on phones (user, 2026-12-23). Each area gets its own Google Maps directions link
+ * (origin = area, destination = the clinic's GBP coordinates). Distances and times are estimates. */
+const DEST = "8.5151281,76.9655446";
+// [chip label, Maps origin, km, time, time unit, tip, zone 0|1|2]
 const AREAS = [
-  ["Vellayambalam", "1", "5", "Head towards Kowdiar; Jawahar Nagar is just off the main road."],
-  ["Sasthamangalam", "2", "7", "A short drive via Vellayambalam."],
-  ["Pattom", "2.5", "10", "Via Kuravankonam or Kowdiar Square."],
-  ["Peroorkada", "3.5", "12", "Down the Peroorkada road towards Kowdiar."],
-  ["Kesavadasapuram", "3.5", "12", "Via Pattom and Kuravankonam."],
-  ["Vazhuthacaud", "3", "10", "Via Vellayambalam."],
-  ["Thampanoor (railway station, KSRTC)", "5", "15 to 20", "An auto or taxi from Central station or the KSRTC bus stand is the easiest way."],
-  ["East Fort", "5.5", "20", "Via MG Road and Vellayambalam."],
-  ["Ulloor and Medical College", "5", "15 to 20", "Via Kesavadasapuram and Pattom."],
-  ["Sreekaryam", "7", "20 to 25", "Via Ulloor and Kesavadasapuram."],
-  ["Kazhakkoottam and Technopark", "13", "30 to 40", "Via the bypass or Sreekaryam. Weekend slots are popular with Technopark staff."],
-  ["Trivandrum Airport", "9 to 10", "25 to 30", "A taxi straight from the airport if you are flying in."],
-  ["Kovalam", "17", "40", "Via the bypass and Thampanoor."],
-  ["Nedumangad", "16", "35", "Via Peroorkada."],
-  ["Neyyattinkara", "23", "45 to 55", "Via NH 66 and Thampanoor."],
-  ["Attingal", "30", "50 to 60", "Via Kazhakkoottam."],
-  ["Varkala", "45", "75 to 90", "Via Attingal and Kazhakkoottam."],
-  ["Nagercoil", "75", "About 2 hours", "Our closest clinic for patients from Kanyakumari district."],
+  ["Vellayambalam", "Vellayambalam", "1", "5", "min drive", "Head towards Kowdiar; Jawahar Nagar is just off the main road.", 0],
+  ["Sasthamangalam", "Sasthamangalam", "2", "7", "min drive", "A short drive via Vellayambalam.", 0],
+  ["Pattom", "Pattom", "2.5", "10", "min drive", "Via Kuravankonam or Kowdiar Square.", 0],
+  ["Vazhuthacaud", "Vazhuthacaud", "3", "10", "min drive", "Via Vellayambalam.", 0],
+  ["Peroorkada", "Peroorkada", "3.5", "12", "min drive", "Down the Peroorkada road towards Kowdiar.", 0],
+  ["Kesavadasapuram", "Kesavadasapuram", "3.5", "12", "min drive", "Via Pattom and Kuravankonam.", 0],
+  ["Thampanoor", "Thampanoor", "5", "15–20", "min drive", "From Central railway station or the KSRTC bus stand, an auto or taxi is the easiest way.", 1],
+  ["East Fort", "East Fort", "5.5", "20", "min drive", "Via MG Road and Vellayambalam.", 1],
+  ["Ulloor & Medical College", "Ulloor", "5", "15–20", "min drive", "Via Kesavadasapuram and Pattom.", 1],
+  ["Sreekaryam", "Sreekaryam", "7", "20–25", "min drive", "Via Ulloor and Kesavadasapuram.", 1],
+  ["Airport", "Trivandrum International Airport", "9–10", "25–30", "min drive", "Flying in? Take a taxi straight from the airport.", 1],
+  ["Technopark", "Technopark", "13", "30–40", "min drive", "Via the bypass or Sreekaryam. Weekend slots are popular with Technopark staff.", 2],
+  ["Nedumangad", "Nedumangad", "16", "35", "min drive", "Via Peroorkada.", 2],
+  ["Kovalam", "Kovalam", "17", "40", "min drive", "Via the bypass and Thampanoor.", 2],
+  ["Neyyattinkara", "Neyyattinkara", "23", "45–55", "min drive", "Via NH 66 and Thampanoor.", 2],
+  ["Attingal", "Attingal", "30", "50–60", "min drive", "Via Kazhakkoottam.", 2],
+  ["Varkala", "Varkala", "45", "75–90", "min drive", "Via Attingal and Kazhakkoottam. Book a morning slot so you are home before dark.", 2],
+  ["Nagercoil", "Nagercoil, Tamil Nadu", "75", "~2", "hour drive", "Our closest clinic for patients from Kanyakumari district. Ask for a single longer visit to save a second trip.", 2],
 ];
-const gettingHere = shell("getting-here", `${head("Getting here", "How to Reach Facelit Kowdiar From Anywhere in Trivandrum", "Tap your area to see roughly how far we are. Distances and times are approximate and depend on traffic.")}
- <div class="tv-dist" data-tvd>
- <div class="tv-dchips" role="group" aria-label="Choose your area">${AREAS.map(([a], i) => `<button type="button" data-tvd-b="${i}" aria-pressed="${i === 0}">${a}</button>`).join("")}</div>
- <div class="tv-dout" aria-live="polite">${AREAS.map(([a, km, min, tip], i) => `<div class="tv-dres" data-tvd-r="${i}"${i ? " hidden" : ""}><small>From ${a}</small><div class="tv-dnum"><div><b class="font-serif">${km}</b><span>km by road</span></div><div><b class="font-serif">${min}</b><span>minutes by car</span></div></div><p>${tip}</p></div>`).join("")}
- <div class="tv-dacts">${mapBtn("tv-btn")}${callBtn("tv-btn tv-btn--o")}</div>
+const ZONES = ["Within 15 min", "15 to 30 min", "30 min and more"];
+const dirUrl = (o) => `https://www.google.com/maps/dir/?api=1&amp;origin=${encodeURIComponent(o.includes(",") ? o : o + ", Thiruvananthapuram, Kerala")}&amp;destination=${DEST}&amp;travelmode=driving`;
+const meter = (km) => Math.max(6, Math.min(100, Math.round((Math.log(parseFloat(km) + 1) / Math.log(80)) * 100)));
+const ROUTE = "M18 66 C 90 66, 96 18, 170 26 S 262 40, 302 20";
+const gettingHere = shell("getting-here", `${head("Getting here", "How to Reach Facelit Kowdiar From Anywhere in Trivandrum", "Pick where you are starting from. You'll see the distance, the usual drive time and one-tap directions. Times are approximate and depend on traffic.")}
+ <div class="tv-route" data-tvd>
+ <div class="tv-rpick" role="group" aria-label="Choose your area">${ZONES.map((z, zi) => `<div class="tv-rzone"><p><i style="--z:${zi}"></i>${z}</p><div class="tv-dchips">${AREAS.map(([a, , , , , , zn], i) => (zn === zi ? `<button type="button" data-tvd-b="${i}" aria-pressed="${i === 0}">${a}</button>` : "")).join("")}</div></div>`).join("")}</div>
+ <div class="tv-gocard">
+ <div class="tv-rviz" aria-hidden="true"><svg viewBox="0 0 320 84" preserveAspectRatio="none"><path class="tv-rpath-bg" d="${ROUTE}"/><path class="tv-rpath" d="${ROUTE}" pathLength="1"/><circle class="tv-rstart" cx="18" cy="66" r="5"/><circle class="tv-rping" cx="302" cy="20" r="6"/><circle class="tv-rend" cx="302" cy="20" r="6"/><circle class="tv-rcar" r="4"><animateMotion dur="1.4s" begin="indefinite" fill="freeze" path="${ROUTE}" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".4 0 .2 1"/></circle></svg>
+ <div class="tv-rends"><span data-tvd-from>${AREAS[0][0]}</span><span>Facelit Kowdiar</span></div></div>
+ <div aria-live="polite">${AREAS.map(([a, o, km, t, unit, tip], i) => `<div class="tv-dres" data-tvd-r="${i}"${i ? " hidden" : ""}><small>From ${a}</small><div class="tv-rstats"><div><b>${km}</b><span>km by road</span></div><div><b>${t}</b><span>${unit}</span></div></div><div class="tv-rmeter"><i style="width:${meter(km)}%"></i></div><div class="tv-rscale"><span>Next door</span><span>Across town</span><span>Day trip</span></div><p>${tip}</p><a class="tv-btn tv-btn--glow" href="${dirUrl(o)}" target="_blank" rel="noopener" data-fx-track="directions">${I.nav}<span>Directions from ${a}</span></a></div>`).join("")}</div>
+ ${callBtn("tv-btn tv-btn--ghost")}
  </div>
  </div>
- ${list(["Search “Facelit Kowdiar” in Google Maps and it will take you to our door", "Auto and taxi drivers know Jawahar Nagar; mention Kowdiar or Vellayambalam", "Parking is available at the clinic", "Call us if you get lost and we'll guide you in"])}`);
+ <ul class="tv-rtips">${[[I.pin, "Search “Facelit Kowdiar” in Google Maps and it will take you to our door."], [I.car, "Auto and taxi drivers know Jawahar Nagar. Mention Kowdiar or Vellayambalam."], [I.car, "Parking is available at the clinic."], [I.phone, "Lost on the way? Call us and we'll guide you in."]].map(([ic, t]) => `<li>${ic}<span>${t}</span></li>`).join("")}</ul>`);
 
 /* ---------------- Why Kowdiar ---------------- */
 const why = shell("why", `
@@ -623,18 +633,48 @@ const pageCss = `<style>
 .tv-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .tv-map-btn{position:absolute;left:.75rem;bottom:.75rem;display:inline-flex;align-items:center;gap:.4rem;padding:.55rem .9rem;border-radius:999px;background:#fdf7ef;color:#2d3c2d;font-size:.8rem;font-weight:500;box-shadow:0 8px 20px -10px rgba(0,0,0,.4)}
 .tv-map-btn svg{width:.95rem;height:.95rem}
-/* distance picker */
-.tv-dist{display:grid;gap:1rem;margin-top:1.25rem}@media(min-width:900px){.tv-dist{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}}
-.tv-dist>*{min-width:0}
+/* route planner (getting here) */
+.tv-route{display:grid;gap:1.1rem;margin-top:1.25rem}@media(min-width:900px){.tv-route{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:start}}
+.tv-route>*{min-width:0}
+.tv-rpick{display:grid;gap:.9rem}
+.tv-rzone p{display:flex;align-items:center;gap:.45rem;margin-bottom:.45rem;font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#986a3e}
+.tv-rzone p i{width:.5rem;height:.5rem;border-radius:999px;background:hsl(calc(140 - var(--z)*50) 35% 45%);box-shadow:0 0 0 3px hsl(calc(140 - var(--z)*50) 35% 45% / .18)}
 .tv-dchips{display:flex;flex-wrap:wrap;gap:.45rem}
-@media(max-width:639px){.tv-dchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -1rem;padding:0 1rem .25rem}.tv-dchips::-webkit-scrollbar{display:none}}
-.tv-dchips button{flex:none;padding:.5rem .9rem;border-radius:999px;border:1px solid rgba(58,77,57,.2);background:rgba(255,255,255,.55);color:#2d3c2d;font-size:.82rem;cursor:pointer;white-space:nowrap}
-.tv-dchips button[aria-pressed=true]{background:#3a4d39;border-color:#3a4d39;color:#fdf7ef}
-.tv-dout{padding:1.15rem;border-radius:1.3rem;background:#fff;border:1px solid rgba(28,26,23,.08)}
-.tv-dres small{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#986a3e}
-.tv-dnum{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem}.tv-dnum>div{padding:.75rem;border-radius:1rem;background:#f6f1e8}
-.tv-dnum b{display:block;font-size:1.6rem;line-height:1.1;color:#3a4d39}.tv-dnum span{font-size:.78rem;color:#5c574f}
-.tv-dres p{margin-top:.7rem;font-size:.9rem;line-height:1.55;color:#4a463f}
+@media(max-width:639px){.tv-dchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:-.3rem -1.25rem -.6rem;padding:.3rem 1.25rem .9rem;scroll-padding:0 1.25rem;scroll-snap-type:x proximity}.tv-dchips::-webkit-scrollbar{display:none}.tv-dchips button{scroll-snap-align:start}}
+.tv-dchips button{flex:none;padding:.55rem .95rem;border-radius:999px;border:1px solid rgba(58,77,57,.2);background:rgba(255,255,255,.6);color:#2d3c2d;font-size:.84rem;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s,transform .15s}
+.tv-dchips button:active{transform:scale(.96)}
+.tv-dchips button[aria-pressed=true]{background:#1f2b20;border-color:#1f2b20;color:#f3e3c7;box-shadow:0 6px 18px -8px rgba(31,43,32,.7),inset 0 0 0 1px rgba(217,185,138,.35)}
+.tv-gocard{position:relative;overflow:hidden;padding:1.25rem;border-radius:1.6rem;color:#f4ede2;background:radial-gradient(120% 80% at 100% 0%,rgba(201,163,106,.22),transparent 55%),linear-gradient(160deg,#243225,#151d16);box-shadow:0 30px 60px -30px rgba(21,29,22,.8),inset 0 0 0 1px rgba(255,255,255,.06)}
+@media(min-width:640px){.tv-gocard{padding:1.6rem}}
+.tv-gocard:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 75%);mask-image:linear-gradient(180deg,#000,transparent 75%)}
+.tv-gocard>*{position:relative}
+.tv-rviz svg{display:block;width:100%;height:84px;overflow:visible}
+.tv-rpath-bg{fill:none;stroke:rgba(255,255,255,.12);stroke-width:2;stroke-dasharray:3 6;vector-effect:non-scaling-stroke}
+.tv-rpath{fill:none;stroke:#d9b98a;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 6px rgba(217,185,138,.6))}
+.tv-gocard.is-go .tv-rpath{animation:tvDraw 1.4s cubic-bezier(.4,0,.2,1) both}@keyframes tvDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.tv-rstart{fill:#151d16;stroke:#f4ede2;stroke-width:2}
+.tv-rend{fill:#d9b98a}.tv-rping{fill:none;stroke:#d9b98a;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:tvPing 2s ease-out infinite}
+@keyframes tvPing{from{transform:scale(1);opacity:.9}to{transform:scale(3.2);opacity:0}}
+.tv-rcar{fill:#fff;filter:drop-shadow(0 0 5px #fff)}
+.tv-rends{display:flex;justify-content:space-between;gap:1rem;margin-top:.35rem;font-size:.72rem;letter-spacing:.06em;color:rgba(244,237,226,.65)}.tv-rends span:last-child{color:#d9b98a;text-align:right}
+.tv-route .tv-dres{margin-top:1rem}
+.tv-route .tv-dres small{font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#d9b98a}
+.tv-rstats{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.55rem}
+.tv-rstats>div{padding:.8rem .9rem;border-radius:1rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.tv-rstats b{display:block;font-family:var(--font-serif,Georgia),serif;font-weight:400;font-size:clamp(1.7rem,7vw,2.3rem);line-height:1.05;color:#fff}
+.tv-rstats span{font-size:.76rem;color:rgba(244,237,226,.7)}
+.tv-rmeter{position:relative;height:6px;margin-top:1rem;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.tv-rmeter i{position:absolute;inset:0 auto 0 0;border-radius:inherit;background:linear-gradient(90deg,#7fb08a,#d9b98a,#e08a5f);transform-origin:left;animation:tvGrow .9s cubic-bezier(.4,0,.2,1) both}@keyframes tvGrow{from{transform:scaleX(0)}to{transform:none}}
+.tv-rscale{display:flex;justify-content:space-between;margin-top:.35rem;font-size:.66rem;letter-spacing:.04em;color:rgba(244,237,226,.5)}
+.tv-route .tv-dres p{margin-top:.8rem;font-size:.9rem;line-height:1.55;color:rgba(244,237,226,.85)}
+.tv-route .tv-dres{animation:tvIn .3s ease}
+.tv-btn--glow{margin-top:1rem;width:100%;background:#d9b98a;color:#1f2b20;box-shadow:0 10px 30px -10px rgba(217,185,138,.8)}.tv-btn--glow:hover{background:#e6c99d}
+.tv-btn--glow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tv-btn--ghost{margin-top:.55rem;width:100%;background:transparent;color:#f4ede2;border:1px solid rgba(255,255,255,.22)}.tv-btn--ghost:hover{background:rgba(255,255,255,.06)}
+.tv-rtips{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:1.2rem}@media(max-width:639px){.tv-rtips li{flex-direction:column;gap:.4rem;padding:.75rem;font-size:.8rem}}@media(min-width:1024px){.tv-rtips{grid-template-columns:repeat(4,1fr)}}
+.tv-rtips li{display:flex;gap:.65rem;align-items:flex-start;padding:.85rem .95rem;border-radius:1rem;background:rgba(255,255,255,.6);border:1px solid rgba(28,26,23,.07);font-size:.86rem;line-height:1.45;color:#4a463f}
+.tv-rtips svg{flex:none;width:1.1rem;height:1.1rem;margin-top:.1rem;color:#986a3e}
+@media(prefers-reduced-motion:reduce){.tv-rping,.tv-rmeter i,.tv-rcard.is-go .tv-rpath{animation:none}}
 .tv-dres{animation:tvIn .25s ease}@keyframes tvIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.tv-dres{animation:none}.tv-mx-track,.tv-rv,.tv-reels,.tv-mx-rail{scroll-behavior:auto}}
 </style>`;
@@ -675,8 +715,12 @@ var rv=d.querySelector('[data-rv]'),rf=d.querySelector('.tv-rfilter');if(rv&&rf)
 rf.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});rv.querySelectorAll('[data-rc]').forEach(function(c){c.hidden=v!=='all'&&c.getAttribute('data-rc')!==v});rv.scrollLeft=0;var w=rv.closest('[data-sl]');if(w&&w._st)w._st()});
 rv.addEventListener('click',function(e){var b=e.target.closest('.tv-rmore');if(!b)return;var c=b.closest('.tv-rcard'),op=c.classList.toggle('is-open');b.textContent=op?'Show less':'Read full review';b.setAttribute('aria-expanded',op)})}
 /* distance picker */
-var dw=d.querySelector('[data-tvd]');if(dw){dw.addEventListener('click',function(e){var b=e.target.closest('[data-tvd-b]');if(!b)return;var i=b.getAttribute('data-tvd-b');
-dw.querySelectorAll('[data-tvd-b]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});dw.querySelectorAll('[data-tvd-r]').forEach(function(r){r.hidden=r.getAttribute('data-tvd-r')!==i})})}
+var dw=d.querySelector('[data-tvd]');if(dw){var rc=dw.querySelector('.tv-gocard'),car=dw.querySelector('animateMotion'),fr=dw.querySelector('[data-tvd-from]'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function play(){if(rm)return;rc.classList.remove('is-go');void rc.offsetWidth;rc.classList.add('is-go');try{car.beginElement()}catch(e){}}
+dw.addEventListener('click',function(e){var b=e.target.closest('[data-tvd-b]');if(!b)return;var i=b.getAttribute('data-tvd-b');
+dw.querySelectorAll('[data-tvd-b]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});dw.querySelectorAll('[data-tvd-r]').forEach(function(r){r.hidden=r.getAttribute('data-tvd-r')!==i});fr.textContent=b.textContent;play();
+if(matchMedia('(max-width:899px)').matches){var t=rc.getBoundingClientRect().top;if(t>innerHeight*.55)rc.scrollIntoView({behavior:rm?'auto':'smooth',block:'center'})}});
+if('IntersectionObserver'in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){play();io.disconnect()}},{threshold:.4});io.observe(rc)}}
 })();</script>`;
 
 const sections = [pageCss, heroHtml, jumpHtml, treatments, finder, technology, doctor, seasons, visit, why, reviews, faq, info, gettingHere, more,
