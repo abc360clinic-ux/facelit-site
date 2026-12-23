@@ -4,6 +4,8 @@
 import * as cheerio from "cheerio";
 
 const CLINICS = [["Trivandrum", "Trivandrum"], ["Karunagappalli", "Karunagappally"], ["Guruvayur", "Guruvayur"]];
+/** On a clinic's own location page that clinic is preselected in the form and the booking pop-up. */
+const HERE = { "/locations/trivandrum/": "Trivandrum", "/locations/karunagappalli/": "Karunagappalli", "/locations/guruvayur/": "Guruvayur" };
 const esc = (s) => String(s).replace(/&(?![a-z#0-9]+;)/gi, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 /** "/chemical-peel-treatment/" -> "lead-chemical-peel-treatment" (stable, unique per page). */
@@ -152,7 +154,7 @@ export function bookingDialog({ path, treatment, concerns = [] }) {
  <fieldset class="bk-q"><legend>What would you like help with?</legend><div class="bk-chips">${[...(chips.length ? chips : ["Skin", "Hair", "Anti-ageing", "Body & weight"]), "Not sure yet"].map((c) => `<label><input type="radio" name="regarding" value="${esc(c)}"><span>${esc(c)}</span></label>`).join("")}</div></fieldset>
  </div>
  <div class="bk-step" hidden>
- <fieldset class="bk-q"><legend>Which clinic suits you?</legend><div class="bk-chips bk-loc">${CLINICS.map(([v, l]) => `<label><input type="radio" name="location" value="${v}"><span>${l}</span></label>`).join("")}</div></fieldset>
+ <fieldset class="bk-q"><legend>Which clinic suits you?</legend><div class="bk-chips bk-loc">${CLINICS.map(([v, l]) => `<label><input type="radio" name="location" value="${v}"${HERE[path] === v ? " checked" : ""}><span>${l}</span></label>`).join("")}</div></fieldset>
  <fieldset class="bk-q"><legend>Preferred day</legend><div class="bk-chips bk-days"></div></fieldset>
  <fieldset class="bk-q"><legend>Preferred time</legend><div class="bk-chips">${["Morning", "Afternoon", "Evening"].map((v) => `<label><input type="radio" name="bk-time" value="${v}"><span>${v}</span></label>`).join("")}</div></fieldset>
  </div>
@@ -191,7 +193,7 @@ export function leadForm({ path, treatment, concerns = [] }) {
  <label><span class="sr-only">Phone number</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-required="true" minlength="7" placeholder="Phone number"></label>
  </div>
  ${chips.length ? `<fieldset class="lf-q"><legend>What would you like help with? <small>(optional)</small></legend><div class="lf-chips">${[...chips, "Not sure yet"].map((c) => `<label><input type="radio" name="regarding" value="${esc(c)}"><span>${esc(c)}</span></label>`).join("")}</div></fieldset>` : ""}
- <fieldset class="lf-q"><legend>Preferred clinic</legend><div class="lf-chips lf-loc">${CLINICS.map(([v, l], i) => `<label><input type="radio" name="location" value="${v}"${i ? "" : " required"}><span>${l}</span></label>`).join("")}</div></fieldset>
+ <fieldset class="lf-q"><legend>Preferred clinic</legend><div class="lf-chips lf-loc">${CLINICS.map(([v, l], i) => `<label><input type="radio" name="location" value="${v}"${i ? "" : " required"}${HERE[path] === v ? " checked" : ""}><span>${l}</span></label>`).join("")}</div></fieldset>
  <button type="submit" class="lf-btn">Request a call back</button>
  <p class="lf-n">This doesn't confirm an appointment. We'll call you on this number.</p>
  </form>
