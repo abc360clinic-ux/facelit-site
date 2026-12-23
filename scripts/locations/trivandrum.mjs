@@ -28,26 +28,38 @@ const callBtn = (cls = "tv-btn") => `<a href="${TEL}" class="${cls}" data-fx-ope
 const waBtn = (cls = "tv-btn tv-btn--wa") => `<a href="${amp(WA)}" class="${cls}" target="_blank" rel="noopener" data-fx-open="whatsapp" data-fx-loc="Trivandrum">${I.wa}<span>WhatsApp</span></a>`;
 const mapBtn = (cls = "tv-btn tv-btn--o") => `<a href="${amp(MAPS)}" class="${cls}" target="_blank" rel="noopener">${I.nav}<span>Directions</span></a>`;
 
-/* ---------------- Hero ---------------- */
-const HERO_IMG = A + "facelit-trivandrum-clinic-scaled-1.webp";
-const heroHtml = k.hero({
-  tags: ["Kowdiar, Thiruvananthapuram", "Doctor-led", "Since 2023"],
-  h1: "Skin, Hair and Laser Clinic in Kowdiar, Trivandrum",
-  img: [HERO_IMG, "Reception of the Facelit skin, hair and laser clinic in Jawahar Nagar, Kowdiar, Trivandrum"],
-  pos: "62% center",
-  intro: `Facelit's flagship clinic is in Jawahar Nagar, Kowdiar, a few minutes from Vellayambalam and Sasthamangalam. People from across Trivandrum come here for pigmentation, acne, dull skin, hair fall, unwanted hair and weight concerns. A doctor sees you first, and every treatment and machine Facelit offers in Kerala is under this one roof.`,
-  facts: [["4.9 ★", "Google rating, 130 reviews"], ["30+", "treatments at Kowdiar"], ["7 days", "9:30 am to 6:30 pm"], ["11", "advanced machines"]],
-  cta2: [WA, "WhatsApp us"],
-}).replace(`<a href="${WA}"`, `<a href="${amp(WA)}" target="_blank" rel="noopener" data-fx-open="whatsapp" data-fx-loc="Trivandrum"`);
-if (!heroHtml.includes('data-fx-open="whatsapp"')) throw new Error("hero WhatsApp button not patched");
+/* ---------------- Hero ----------------
+ * The original location-page photo (loc-hero.webp) stays as the hero image (user, 2026-12-23).
+ * Desktop: full-bleed photo behind the text, as before. Phones: the photo sits directly under the H1. */
+const HERO_IMG = A + "loc-hero.webp";
+const HERO_ALT = "Facelit skin, hair and laser clinic in Kowdiar, Trivandrum";
+const OG_IMG = A + "facelit-trivandrum-clinic-scaled-1.webp";
+const heroFacts = [["4.9 ★", "Google rating, 130 reviews"], ["30+", "treatments at Kowdiar"], ["7 days", "9:30 am to 6:30 pm"], ["11", "advanced machines"]];
+const heroHtml = `
+ <section class="mx-auto max-w-7xl px-5 pb-4 pt-32 sm:px-8 sm:pb-5 sm:pt-36">
+ <div class="liquid-glass--section overflow-hidden rounded-[1.75rem] border border-ink/8 lg:rounded-[2.35rem] tv-hero">
+ <img class="tv-hero-bg" src="${HERO_IMG}" alt="" width="1828" height="976" fetchpriority="high" decoding="async">
+ <div class="tv-hero-in">
+ <div class="mb-5 flex flex-wrap gap-2">${["Kowdiar, Thiruvananthapuram", "Doctor-led", "Since 2023"].map((t) => `<span class="rounded-full border border-forest/15 bg-white/35 px-3 py-1.5 text-[10px] font-medium tracking-[0.13em] text-forest uppercase">${t}</span>`).join("")}</div>
+ <h1 class="max-w-3xl font-serif-medium text-[2.15rem] leading-[1.12] tracking-tight text-forest sm:text-5xl md:text-[3.15rem]">Skin, Hair and Laser Clinic in Kowdiar, Trivandrum</h1>
+ <img src="${HERO_IMG}" alt="${HERO_ALT}" width="1828" height="976" class="cp-hero-m tv-hero-m" fetchpriority="high" decoding="async">
+ <div class="prose mt-6 max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg"><p>Facelit's flagship clinic is in Jawahar Nagar, Kowdiar, a few minutes from Vellayambalam and Sasthamangalam. People from across Trivandrum come here for pigmentation, acne, dull skin, hair fall, unwanted hair and weight concerns. A doctor sees you first, and every treatment and machine Facelit offers in Kerala is under this one roof.</p></div>
+ <div class="cp-facts" role="list">${heroFacts.map(([b, s]) => `<div class="cp-fact" role="listitem"><b>${b}</b><span>${s}</span></div>`).join("")}</div>
+ <div class="mt-8 flex flex-wrap items-center gap-3">
+ <a href="/appointment/" class="btn-3d-forest btn-press inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-medium whitespace-nowrap">Book Now</a>
+ <a href="${amp(WA)}" target="_blank" rel="noopener" data-fx-open="whatsapp" data-fx-loc="Trivandrum" class="btn-press liquid-glass--chip inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-medium whitespace-nowrap text-ink">WhatsApp us</a>
+ </div>
+ </div>
+ </div>
+ </section>`;
 
-const jumpHtml = k.jump([["clinic-info", "Timings &amp; map"], ["treatments", "Treatments"], ["finder", "Find your plan"], ["local-care", "Trivandrum care"], ["results", "Reviews"], ["technology", "Machines"], ["getting-here", "Getting here"], ["faq", "FAQs"]]);
+const jumpHtml = k.jump([["treatments", "Treatments"], ["finder", "Find your plan"], ["kowdiar-machines", "Machines"], ["kowdiar-doctor", "Doctors"], ["local-care", "Trivandrum care"], ["results", "Reviews &amp; videos"], ["faq", "FAQs"], ["clinic-info", "Timings &amp; map"]]);
 
-/* ---------------- Clinic info (address, live open/closed, actions, map) ---------------- */
+/* ---------------- Clinic info: address, live open/closed, actions, map (placed near the bottom, user 2026-12-23) ---------------- */
 const info = shell("clinic-info", `
  <div class="tv-info">
  <div class="tv-info-main">
- ${head("Visit us", "Facelit Kowdiar: Address, Timings and Contact", "")}
+ ${head("Visit us", "Visit Facelit Kowdiar: Address, Timings and Map", "")}
  <p class="tv-open" data-tv-open><i aria-hidden="true"></i><span>Open all week, 9:30 am to 6:30 pm</span></p>
  <dl class="tv-dl">
  <div><dt>${I.pin}Address</dt><dd>${ADDR}</dd></div>
@@ -103,15 +115,44 @@ const T = [
   ["Nutrition Counselling", "/nutrition-counselling/", "weight", "Body", "Practical Kerala meal plans for weight, PCOS and diabetes. No crash diets, and you keep your rice.", ["Weight", "PCOS"], "A food and lifestyle review, then a plan you can follow at home and work.", "None", "Regular follow-ups"],
 ];
 const NT = T.length;
-const menuHtml = `
- <div class="cp-filter" role="group" aria-label="Filter treatments">
- ${[["all", `All ${NT}`], ["popular", "Most asked for"], ["skin", "Skin"], ["hair", "Hair"], ["ageing", "Anti-ageing"], ["body", "Body"], ["weight", "Weight"]].map(([f, t], i) => `<button type="button" data-f="${f}" aria-pressed="${i === 0}">${t}</button>`).join("")}
- </div>
- <div class="cp-grid cp-grid--3 cp-swipe" data-peels>
- ${T.map(([n, url, c, lvl, d, tags, how, down, sess]) => `<article class="cp-card cp-peel${/popular/.test(c) ? " tv-pop" : ""}" data-c="${c}"><div class="cp-peel-top"><h3 class="font-serif">${url ? `<a href="${url}">${n}</a>` : n}</h3><span class="cp-lvl">${lvl}</span></div><p>${d}</p><div>${tags.map((t) => `<span class="cp-tag">${t}</span>`).join("")}</div><details class="cp-pd"><summary>Details ${plus}</summary><dl><dt>How it works</dt><dd>${how}</dd><dt>Downtime</dt><dd>${down}</dd><dt>Sessions</dt><dd>${sess}</dd></dl></details><div class="cp-book tv-book">${url ? `<a href="${url}" class="tv-more">About this ${arrow}</a>` : ""}<a href="/appointment/">Book now</a></div></article>`).join("\n ")}
- </div>${k.swipeHint}
- <div class="cp-center"><button type="button" class="cp-showmore" data-showmore data-noun="treatments" aria-expanded="false">Show all</button></div>`;
-const treatments = shell("treatments", `${head("Treatments at Kowdiar", "Skin, Hair, Laser and Body Treatments in Trivandrum", `Our Kowdiar clinic offers ${NT} treatments, more than any other Facelit. The ones Trivandrum asks about most come first: medi-facials, pigmentation, hair fall, laser hair reduction, weight loss and skin tag removal. Tap <b>Details</b> on any card to see how it works, the downtime and the usual number of sessions.`)}${menuHtml}`);
+// Treatments as tap-to-open groups (user, 2026-12-23: shorter on mobile, more interactive). Each treatment sits in one
+// group; "Most asked for" is open by default. A search box filters every group at once.
+const GROUPS = [
+  ["popular", "Most asked for in Trivandrum", "What people in Trivandrum search for and book most", icon("star")],
+  ["skin", "Skin, acne and scars", "Peels, lasers, cold plasma, scar and growth removal", icon("spark")],
+  ["ageing", "Anti-ageing and lifting", "Injectables, boosters, threads and HIFU", icon("lift")],
+  ["hair", "Hair fall and scalp", "GFC, PRP, QR678, exosomes and scalp care", icon("hair")],
+  ["body", "Body, weight and wellness", "CM Slim, IV drips, InBody and nutrition", icon("body")],
+];
+function icon(n) {
+  const p = { star: '<path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6L12 16.2 6.6 19.2l1.3-6-4.5-4 6-.6z"/>', spark: k.icons.spark, lift: k.icons.lift,
+    hair: '<path d="M6 20c0-7 1-13 6-16"/><path d="M10 20c0-6 1-10 4-13"/><path d="M14 20c0-5 1-8 4-10"/>', body: '<path d="M9 3c-.5 4 .5 6 0 9s-2 5-1 9"/><path d="M15 3c.5 4-.5 6 0 9s2 5 1 9"/>' }[n];
+  return svg(p);
+}
+const groupOf = (c) => (/popular/.test(c) ? "popular" : /^skin/.test(c) ? "skin" : /^ageing/.test(c) ? "ageing" : /^hair/.test(c) ? "hair" : "body");
+// Extra words people type, so the search finds the right card.
+const KW = { "Medi-Facials": "facial glow bridal wedding dull", "Pigmentation &amp; Melasma Laser": "pigment melasma tan dark spots freckles pico", "Cosmelan &amp; Depigmentation Peels": "pigment melasma tan peel",
+  "Hair Fall Treatment": "hair loss baldness thinning alopecia", "Laser Hair Reduction": "hair removal facial hair upper lip chin underarm pcos lhr", "Medical Weight Loss": "obesity belly fat weight loss pcos thyroid diabetes",
+  "Skin Tag, Wart &amp; Mole Removal": "skin tag wart mole growth cautery", "Anti-Acne &amp; Black Peels": "acne pimples breakouts oily blackheads", "Cold Plasma for Acne": "acne pimples", "CO2 Fractional Laser": "acne scars chickenpox pits",
+  "Anti-Wrinkle Injections": "botox wrinkles lines", "Hydrating Fillers": "lips under eye dark circles hollows", "HIFU (Ultraformer III)": "sagging double chin jawline lift wrinkles", "Thread Lift": "sagging lift wrinkles",
+  "Scalp Peel &amp; Dandruff Care": "dandruff itchy scalp", "CM Slim &amp; HIPEX Chair": "belly fat tummy abs pelvic floor", "Glutathione &amp; Antioxidant IV": "skin whitening brightening glow iv drip" };
+const plain = (s) => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").toLowerCase();
+const row = ([n, url, c, , d, tags, how, down, sess]) => `<article class="tv-tr" data-s="${plain([n, d, tags.join(" "), KW[n] || ""].join(" ")).replace(/"/g, "")}"><details>
+ <summary><h3 class="font-serif">${n}</h3><small>${tags.join(" · ")}</small><span class="tv-tr-p" aria-hidden="true">${plus}</span></summary>
+ <div class="tv-tr-b"><p>${d}</p><dl><div><dt>How it works</dt><dd>${how}</dd></div><div><dt>Downtime</dt><dd>${down}</dd></div><div><dt>Sessions</dt><dd>${sess}</dd></div></dl>
+ <div class="tv-tr-a">${url ? `<a href="${url}" class="tv-tr-more">About this treatment ${arrow}</a>` : ""}<a href="/appointment/" class="tv-tr-book">Book now</a></div></div>
+ </details></article>`;
+const treatHtml = `
+ <div class="tv-tx" data-tx>
+ <label class="tv-search">${svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>')}<span class="sr-only">Search treatments</span><input type="search" placeholder="Search a concern, e.g. melasma or hair fall" autocomplete="off" data-tx-q></label>
+ <div class="tv-qchips" aria-label="Popular searches">${["Melasma", "Acne", "Tan", "Hair fall", "Facial hair", "Belly fat", "Wrinkles"].map((q) => `<button type="button" data-tx-chip>${q}</button>`).join("")}</div>
+ <p class="tv-tx-none" hidden data-tx-none>No exact match. Tell us your concern on <a href="${amp(WA)}" target="_blank" rel="noopener" data-fx-open="whatsapp" data-fx-loc="Trivandrum">WhatsApp</a> and the team will guide you.</p>
+ ${GROUPS.map(([g, t, sub, ic], gi) => { const rows = T.filter((r) => groupOf(r[2]) === g); return `<details class="tv-grp" data-grp${gi === 0 ? " data-first" : ""}>
+ <summary><span class="tv-grp-ic">${ic}</span><span class="tv-grp-t"><b class="font-serif">${t}</b><small>${sub}</small></span><span class="tv-grp-n" data-grp-n>${rows.length}</span><span class="tv-grp-p" aria-hidden="true">${plus}</span></summary>
+ <div class="tv-grp-list">${rows.map(row).join("\n ")}</div>
+ </details>`; }).join("\n ")}
+ </div>`;
+const treatments = shell("treatments", `${head("Treatments at Kowdiar", "Skin, Hair, Laser and Body Treatments in Trivandrum", `Our Kowdiar clinic offers ${NT} treatments, more than any other Facelit. Open a group, or search your concern, then tap a treatment to see how it works, the downtime and the usual number of sessions.`)}${treatHtml}`);
 
 /* ---------------- Plan finder (kit finder markup, per-image class) ---------------- */
 const F = [
@@ -192,24 +233,56 @@ const seasons = shell("local-care", `${head("Trivandrum skin and hair", "Skin an
     ["Single-visit options: HIFU, HydraFacial, anti-wrinkle injections or fillers", "Starting a laser or peel course at Kowdiar and continuing your home care abroad", "WhatsApp follow-ups with our team after you fly back", "Overseas phone numbers are fine in our booking form"]) },
  ])}`);
 
-/* ---------------- Machines at Kowdiar ---------------- */
-// [name, image|null, w, h, what it treats, link|null]
+/* ---------------- Machines at Kowdiar: spotlight showcase ----------------
+ * One large machine at a time (swipe on phones, arrows/rail everywhere). The cut-out photos have white backgrounds,
+ * so they are blended onto a warm stage with mix-blend-mode:multiply instead of sitting in white boxes. */
+// [name, type, image|null, w, h, onlyHere, bestFor[], text, sessions, link|null]
 const MACH = [
-  ["PicoCare 450", M + "picocare-450-machine.webp", 470, 790, "Picosecond laser for melasma, pigmentation, tan and tattoo removal.", "/pico-450-laser/"],
-  ["CO2 + Erbium Glass 1550nm", A + "WhatsApp-Image-2025-01-24-at-15.28.39_e9c9182a.webp", 331, 343, "Fractional laser for acne scars, open pores and rough texture.", "/co2-fractional-laser/"],
-  ["Vivace MNRF", M + "vivace-mnrf-machine.webp", 320, 740, "Microneedling radiofrequency for scars, pores and skin tightening.", "/mnrf-treatment/"],
-  ["Ultraformer III HIFU", M + "ultraformer-iii-machine.webp", 294, 730, "Focused ultrasound to lift the jawline, jowls, brows and double chin.", "/hifu/"],
-  ["HydraFacial Elite", M + "hydrafacial-elite-machine.webp", 420, 750, "The original HydraFacial for deep cleansing, extraction and hydration.", "/hydrafacial-treatments/"],
-  ["Candela GentleMax Pro", M + "gentlemax-pro-machine.webp", 355, 830, "Laser hair reduction for the face and body, suited to brown skin.", "/laser-hair-reduction/"],
-  ["InMode Optimas", M + "inmode-optimas-machine.webp", 350, 744, "Laser and light platform for hair reduction, pigmentation and redness.", null],
-  ["CM Slim + HIPEX Chair", M + "cm-slim-machine.webp", 310, 588, "Muscle toning and fat reduction, plus pelvic floor strengthening.", "/cm-slim-hipex-chair/"],
-  ["Dr Platon Cold Plasma", null, 0, 0, "Cold plasma to calm active acne and help skin heal.", null],
-  ["InBody 380", null, 0, 0, "Body composition scan for fat, muscle and visceral fat.", "/body-composition-analysis/"],
-  ["Skin Analyser", null, 0, 0, "Close-up skin imaging to track pigmentation, pores and progress.", null],
+  ["PicoCare 450", "Picosecond laser", M + "picocare-450-machine.webp", 470, 790, true, ["Melasma", "Pigmentation", "Tan", "Freckles", "Tattoos"],
+    "Pulses lasting trillionths of a second shatter pigment and tattoo ink into tiny particles, with far less heat than older lasers. That makes it our first choice for melasma and pigmentation on brown skin.", "4 to 10 sessions, 2 to 4 weeks apart", "/pico-450-laser/"],
+  ["CO2 + Erbium Glass 1550nm", "Fractional laser", A + "WhatsApp-Image-2025-01-24-at-15.28.39_e9c9182a.webp", 331, 343, true, ["Acne scars", "Chickenpox scars", "Open pores", "Rough texture"],
+    "Two lasers in one machine. Tiny columns of energy resurface scarred skin and trigger new collagen, while the 1550nm mode works gently on pores and fine texture.", "3 to 5 sessions, 4 to 6 weeks apart", "/co2-fractional-laser/"],
+  ["Vivace MNRF", "Microneedling radiofrequency", M + "vivace-mnrf-machine.webp", 320, 740, false, ["Acne scars", "Open pores", "Loose skin", "Stretch marks"],
+    "Fine insulated needles deliver radiofrequency heat under the skin, rebuilding collagen beneath scars and enlarged pores while keeping the surface largely intact.", "3 to 4 sessions, a month apart", "/mnrf-treatment/"],
+  ["Ultraformer III", "HIFU lifting", M + "ultraformer-iii-machine.webp", 294, 730, false, ["Jowls", "Double chin", "Jawline", "Brow lift"],
+    "Focused ultrasound heats the deep lifting layers of the face and neck. Skin tightens gradually over 2 to 3 months, without surgery or needles.", "1 session for most people", "/hifu/"],
+  ["HydraFacial Elite", "Original HydraFacial", M + "hydrafacial-elite-machine.webp", 420, 750, false, ["Clogged pores", "Dull skin", "Dehydration", "Events"],
+    "The original HydraFacial with patented vortex tips and branded serums. It cleanses, extracts and hydrates in one sitting, so you leave with clean, glowing skin.", "Monthly, or before an event", "/hydrafacial-treatments/"],
+  ["Candela GentleMax Pro", "Laser hair reduction", M + "gentlemax-pro-machine.webp", 355, 830, false, ["Upper lip and chin", "Underarms", "Arms and legs", "Bikini line"],
+    "A dual-wavelength laser with built-in cooling. The Nd:YAG mode suits brown skin, so unwanted hair can be reduced safely on Indian skin types.", "6 to 8 sessions, 4 to 6 weeks apart", "/laser-hair-reduction/"],
+  ["InMode Optimas", "Laser, light and RF platform", M + "inmode-optimas-machine.webp", 350, 744, false, ["Hair reduction", "Pigmentation", "Redness", "Photo facial"],
+    "One platform with several handpieces for laser hair reduction, light-based photo facials and treatments for pigmentation and visible redness.", "Depends on the treatment", null],
+  ["CM Slim + HIPEX Chair", "Body contouring", M + "cm-slim-machine.webp", 310, 588, true, ["Belly fat", "Muscle tone", "Arms and thighs", "Pelvic floor"],
+    "High-intensity electromagnetic energy makes muscles contract thousands of times in a session, building muscle and reducing stubborn fat. The HIPEX chair strengthens the pelvic floor while you sit fully clothed.", "4 sessions over 2 weeks", "/cm-slim-hipex-chair/"],
+  ["InBody 380", "Body composition scan", null, 0, 0, true, ["Body fat", "Muscle mass", "Visceral fat"],
+    "Stand on the scanner and hold two handles for about a minute. You get a printed report of fat, muscle, water and visceral fat, which we use to plan and track weight loss.", "Retest every 4 to 8 weeks", "/body-composition-analysis/"],
+  ["Dr Platon Cold Plasma", "Cold plasma", null, 0, 0, false, ["Active acne", "Healing"],
+    "Cold plasma reduces acne-causing bacteria on the skin and supports healing, without heat, needles or downtime.", "4 to 6 sessions", null],
+  ["Skin Analyser", "Skin imaging", null, 0, 0, false, ["Pigmentation", "Pores", "Progress photos"],
+    "Close-up imaging shows pigmentation, pores and texture that are hard to see in a mirror, so we can plan treatment and compare results visit by visit.", "At consultation and reviews", null],
 ];
-const machIcon = svg('<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6M9 11h6"/><circle cx="12" cy="16" r="1.5"/>');
-const technology = shell("technology", `${head("Technology", "Advanced Machines at Our Kowdiar Clinic", "Kowdiar is our flagship, with the full Facelit machine range. PicoCare 450, CO2 laser, CM Slim and the InBody scan are only available here, so Trivandrum patients don't need to travel for advanced treatments.")}
- <div class="tv-mach cp-swipe">${MACH.map(([n, im, w, h, d, url]) => `<article class="tv-mcard">${im ? `<div class="tv-mimg"><img src="${im}" alt="${n} machine at Facelit Kowdiar, Trivandrum" width="${w}" height="${h}" loading="lazy" decoding="async"></div>` : `<div class="tv-mimg tv-mimg--ico">${machIcon}</div>`}<h3 class="font-serif">${n}</h3><p>${d}</p>${url ? `<a href="${url}" class="tv-mlink">Treatments ${arrow}</a>` : ""}</article>`).join("")}</div>${k.swipeHint}
+const NM = MACH.length;
+const machIco = svg('<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6M9 11h6"/><circle cx="12" cy="16" r="1.5"/>', 1.3);
+const chev = (d) => svg(d === "l" ? '<path d="M15 5l-7 7 7 7"/>' : '<path d="M9 5l7 7-7 7"/>', 1.8);
+const machHtml = `
+ <div class="tv-mx" data-mx>
+ <div class="tv-mx-rail" role="tablist" aria-label="Choose a machine">${MACH.map(([n, , im], i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-mx-b="${i}"><span class="tv-mx-th">${im ? `<img src="${im}" alt="" width="40" height="40" loading="lazy" decoding="async">` : machIco}</span>${n}</button>`).join("")}</div>
+ <div class="tv-mx-track" data-mx-track tabindex="0" aria-label="Machines at Facelit Kowdiar">${MACH.map(([n, type, im, w, h, only, best, txt, sess, url], i) => `
+ <article class="tv-mx-slide" role="tabpanel" aria-label="${n}" data-mx-s="${i}">
+ <div class="tv-mx-vis">${only ? `<span class="tv-mx-badge">${tick("currentColor")}Only at Kowdiar</span>` : ""}<span class="tv-mx-n">${String(i + 1).padStart(2, "0")} / ${NM}</span>${im ? `<img src="${im}" alt="${n} machine at Facelit Kowdiar, Trivandrum" width="${w}" height="${h}" loading="lazy" decoding="async">` : `<span class="tv-mx-ico">${machIco}</span>`}</div>
+ <div class="tv-mx-info">
+ <p class="cp-eyebrow">${type}</p>
+ <h3 class="font-serif">${n}</h3>
+ <p class="tv-mx-txt">${txt}</p>
+ <p class="tv-mx-l">Best for</p><div class="tv-mx-best">${best.map((b) => `<span>${b}</span>`).join("")}</div>
+ <p class="tv-mx-sess">${k.icons.clock ? svg(k.icons.clock) : ""}<span>${sess}</span></p>
+ <div class="tv-mx-acts"><a href="/appointment/" class="tv-btn">Book a session</a>${url ? `<a href="${url}" class="tv-btn tv-btn--o">See the treatment</a>` : ""}</div>
+ </div>
+ </article>`).join("")}
+ </div>
+ <div class="tv-mx-nav"><button type="button" data-mx-prev aria-label="Previous machine">${chev("l")}</button><span data-mx-count>1 / ${NM}</span><button type="button" data-mx-next aria-label="Next machine">${chev("r")}</button></div>
+ </div>`;
+const technology = shell("kowdiar-machines", `${head("Technology", "Advanced Machines at Our Kowdiar Clinic", "Kowdiar is our flagship, with the full Facelit machine range. PicoCare 450, the CO2 laser, CM Slim and the InBody scan are only available here, so you don't need to travel for advanced treatments. Swipe or tap a machine to see what it treats.")}${machHtml}
  <p class="tv-small">See every machine and what it does on <a href="/ecosystem/">our technology page</a>.</p>`);
 
 /* ---------------- Reviews (real, from the home page) ---------------- */
@@ -233,25 +306,57 @@ const R = [
 ];
 const RCATS = [["all", "All"], ["skin", "Acne, tan &amp; peels"], ["facial", "HydraFacial"], ["laser", "Laser hair"], ["hair", "Hair fall"]];
 const stars5 = `<span class="tv-stars" role="img" aria-label="5 out of 5 stars">${I.star.repeat(5)}</span>`;
-const reviews = shell("results", `${head("Reviews", "What Trivandrum Patients Say About Facelit", "")}
- <div class="tv-rating"><b class="font-serif">4.9</b><div>${stars5}<span>Google rating from 130 reviews of our Kowdiar clinic</span></div><a href="${amp(MAPS)}" target="_blank" rel="noopener" class="tv-rating-link">See on Google ${arrow}</a></div>
- <div class="cp-filter tv-rfilter" role="group" aria-label="Filter reviews by treatment">${RCATS.map(([v, t], i) => `<button type="button" data-rf="${v}" aria-pressed="${i === 0}">${t}</button>`).join("")}</div>
- <div class="tv-rv cp-swipe" data-rv>${R.map(([n, c, t, txt]) => `<figure class="tv-rcard" data-rc="${c}"><div class="tv-rtop"><span class="tv-av" aria-hidden="true">${n.charAt(0).toUpperCase()}</span><div><figcaption>${n}</figcaption>${stars5}</div></div><span class="cp-tag">${t}</span><blockquote${txt.length > 260 ? ' class="tv-clamp"' : ""}>“${txt}”</blockquote>${txt.length > 260 ? '<button type="button" class="tv-rmore" aria-expanded="false">Read full review</button>' : ""}</figure>`).join("")}</div>${k.swipeHint}
- <p class="tv-small">Reviews shared by Facelit patients, quoted as written. Results vary from person to person.</p>`);
+const slNav = (label) => `<div class="tv-slnav"><button type="button" data-sl-prev aria-label="Previous ${label}">${chev("l")}</button><button type="button" data-sl-next aria-label="Next ${label}">${chev("r")}</button></div>`;
 
-/* ---------------- Doctor ---------------- */
+// Latest @facelitclinics reels (newest first). Thumbnails saved from Instagram; Western-model thumbnails left out.
+// [shortcode, image, w, h, title, who]
+const IGU = "/wp-content/uploads/2026/12/", IG7 = "/wp-content/uploads/2026/07/";
+const REELS = [
+  ["DaxhZdAyfC8", IG7 + "instagram-DaxhZdAyfC8.webp", 360, 640, "Do clinical weight-loss treatments have side effects?", "Dr. Devi KR · Malayalam"],
+  ["DafZHR4SrNo", IG7 + "instagram-DafZHR4SrNo.webp", 360, 640, "How do celebrities lose weight so fast?", "Facelit doctor · Malayalam"],
+  ["DZHOLPwDaeE", IG7 + "instagram-DZHOLPwDaeE.webp", 427, 640, "Clear, glowing skin with medi peels", "Dr. Devi KR"],
+  ["DVYfWrOEmKS", IGU + "instagram-DVYfWrOEmKS.webp", 400, 711, "Skin advice from our aesthetic physician", "Dr. Aswathy Sukumaran"],
+  ["DVOHR-gEnh3", IGU + "instagram-DVOHR-gEnh3.webp", 400, 711, "CO2 laser in action", "Facelit Clinics"],
+  ["DTDJjp0ki4I", IGU + "instagram-DTDJjp0ki4I.webp", 400, 711, "Laser hair reduction, step by step", "Facelit Clinics"],
+  ["DSXT-fVkm4B", IGU + "instagram-DSXT-fVkm4B.webp", 400, 711, "Yellow Peel for brighter skin", "Facelit Clinics"],
+  ["DSKoAlZkvO_", IGU + "instagram-DSKoAlZkvO_.webp", 400, 711, "Premium HydraFacial", "Facelit Clinics"],
+];
+const playIco = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>`;
+const igIco = svg('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>');
+
+const reviews = shell("results", `${head("Reviews and videos", "What Trivandrum Patients Say About Facelit", "")}
+ <div class="tv-rating"><b class="font-serif">4.9</b><div>${stars5}<span>Google rating from 130 reviews of our Kowdiar clinic</span></div><a href="${amp(MAPS)}" target="_blank" rel="noopener" class="tv-rating-link">See on Google ${arrow}</a></div>
+ <div class="tv-slhead"><div class="cp-filter tv-rfilter" role="group" aria-label="Filter reviews by treatment">${RCATS.map(([v, t], i) => `<button type="button" data-rf="${v}" aria-pressed="${i === 0}">${t}</button>`).join("")}</div>${slNav("review")}</div>
+ <div class="tv-sl" data-sl><div class="tv-rv" data-rv data-sl-track tabindex="0" aria-label="Patient reviews">${R.map(([n, c, t, txt]) => `<figure class="tv-rcard" data-rc="${c}"><div class="tv-rtop"><span class="tv-av" aria-hidden="true">${n.charAt(0).toUpperCase()}</span><div><figcaption>${n}</figcaption>${stars5}</div></div><span class="cp-tag">${t}</span><blockquote${txt.length > 260 ? ' class="tv-clamp"' : ""}>“${txt}”</blockquote>${txt.length > 260 ? '<button type="button" class="tv-rmore" aria-expanded="false">Read full review</button>' : ""}</figure>`).join("")}</div></div>
+ <p class="tv-small">Reviews shared by Facelit patients, quoted as written. Results vary from person to person.</p>
+ <div class="tv-ig">
+ <div class="tv-slhead tv-slhead--ig"><div><p class="cp-eyebrow">On Instagram</p><h3 class="font-serif tv-ig-t">Watch Dr. Devi and Our Doctors Explain Treatments</h3><a class="tv-ig-follow" href="https://www.instagram.com/facelitclinics/" target="_blank" rel="noopener">${igIco}Follow @facelitclinics</a></div>${slNav("video")}</div>
+ <div class="tv-sl" data-sl><ul class="tv-reels" data-sl-track tabindex="0" aria-label="Latest Facelit videos on Instagram">${REELS.map(([id, im, w, h, t, who]) => `<li><a class="tv-reel" href="https://www.instagram.com/reel/${id}/" target="_blank" rel="noopener"><img src="${im}" alt="${t}, Facelit Instagram video" width="${w}" height="${h}" loading="lazy" decoding="async"><span class="tv-play">${playIco}</span><span class="tv-reel-t"><small>${who}</small>${t}</span></a></li>`).join("")}</ul></div>
+ </div>`);
+
+/* ---------------- Doctor + medically reviewed + Google reviews ---------------- */
 const D = k.DOCTOR;
-const doctor = shell("doctor", `
+// Short excerpts from real reviews that mention Dr. Devi, quoted as written.
+const DQ = [
+  ["Fathima", "Dr. Devi is very patient and understanding. She calmly listened to all my concerns, took time to understand my skin condition completely, and then prescribed the necessary treatment."],
+  ["Ozza777", "I consulted Dr. Devi there, and she suggested a 6-session plan. But honestly, I started seeing big changes within just 2 sessions itself"],
+  ["Aiswarya Vinod", "I was attended by Dr. Devi. She is very friendly and suggested many things for my skin."],
+];
+const doctor = shell("kowdiar-doctor", `
  <div class="tv-doc">
- <img src="${D.img}" alt="${D.name}, ${D.qual}, founder of Facelit" width="1143" height="1376" loading="lazy" decoding="async">
+ <div class="tv-doc-ph"><img src="${D.img}" alt="${D.name}, ${D.qual}, founder of Facelit" width="1143" height="1376" loading="lazy" decoding="async"><span class="tv-doc-tag"><b>${D.name}</b>${D.qual} · Founder</span></div>
  <div>
  <p class="cp-eyebrow">Your doctors</p>
  <h2 class="cp-h2 font-serif">A Doctor Sees You First, Every Time</h2>
- <p class="cp-p">At Kowdiar, nothing is booked until a doctor has examined your skin, scalp or body and talked you through the options. ${D.name} (${D.qual}) founded Facelit and leads its medical team. She is a ${D.role.replace("&amp;", "and")} doctor, and she and the Kowdiar doctors decide every treatment plan, setting and follow-up.</p>
- ${list(["Honest advice, including when a treatment won't help you", "A written plan with the number of sessions and the cost before you start", "Settings and products chosen for Indian skin", "Progress photos and reviews at each visit"])}
- <a class="cp-textlink" href="${D.url}">About ${D.name} and the Facelit team ${arrow}</a>
+ <p class="cp-p">At Kowdiar, nothing is booked until a doctor has examined your skin, scalp or body and talked you through the options. ${D.name} (${D.qual}) founded Facelit and leads its medical team. She and the Kowdiar doctors decide every treatment plan, machine setting and follow-up.</p>
+ ${list(["Honest advice, including when a treatment won't help you", "A written plan with the number of sessions and the cost before you start", "Settings and products chosen for Indian skin"])}
+ <div class="tv-trust">
+ <div class="tv-trust-g"><b class="font-serif">4.9</b><div>${stars5}<span>Google rating · 130 reviews</span><a href="#results">Read patient reviews ${arrow}</a></div></div>
+ ${k.reviewer("December 2026")}
  </div>
- </div>`);
+ </div>
+ </div>
+ <div class="tv-dq">${DQ.map(([n, q]) => `<figure><blockquote>“${q}”</blockquote><figcaption>${stars5}<span>${n}</span></figcaption></figure>`).join("")}</div>`);
 
 /* ---------------- First visit ---------------- */
 const visit = shell("visit", `${head("Your first visit", "What Happens at Your First Visit to Facelit Kowdiar", "Most first visits take 30 to 45 minutes, or longer if you start a treatment the same day.")}
@@ -334,8 +439,7 @@ const faqs = [
 ];
 const faq = shell("faq", `${head("Questions", "Facelit Trivandrum: Frequently Asked Questions", "")}
  <div class="cp-faq" data-faq>${accordion(faqs, false, 6)}</div>
- <div class="cp-center"><button type="button" class="cp-showmore" data-faqmore aria-expanded="false">More questions</button></div>
- ${k.reviewer("December 2026")}`);
+ <div class="cp-center"><button type="button" class="cp-showmore" data-faqmore aria-expanded="false">More questions</button></div>`);
 
 /* ---------------- Guides + other clinics ---------------- */
 const more = shell("more", `${head("Read more", "Trivandrum Guides and Other Facelit Clinics", "")}
@@ -352,6 +456,153 @@ const more = shell("more", `${head("Read more", "Trivandrum Guides and Other Fac
 
 /* ---------------- Page CSS / JS ---------------- */
 const pageCss = `<style>
+/* hero: desktop full-bleed photo (as before), phones photo under the H1 */
+.tv-hero{position:relative}
+.tv-hero-bg{display:none}
+.tv-hero-in{position:relative;z-index:1;padding:2.5rem 1.5rem}
+@media(min-width:640px){.tv-hero-in{padding:3.5rem 2.5rem}}
+@media(min-width:1024px){
+ .tv-hero{min-height:640px;display:flex;align-items:center}
+ .tv-hero-bg{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% center}
+ .tv-hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(250,244,234,.97) 0,rgba(250,244,234,.9) 38%,rgba(250,244,234,.35) 58%,rgba(250,244,234,0) 72%)}
+ .tv-hero-in{z-index:2;max-width:41rem;padding:4rem 3.5rem}
+ .tv-hero-m{display:none}
+}
+/* buttons */
+.tv-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:2.9rem;padding:.6rem 1.1rem;border-radius:999px;background:#3a4d39;border:1px solid #3a4d39;color:#fdf7ef;font-size:.85rem;font-weight:500;text-align:center;line-height:1.15;transition:opacity .15s}
+.tv-btn:hover{opacity:.88}.tv-btn svg{width:1.05rem;height:1.05rem;flex:none}
+.tv-btn--wa{background:#167a43;border-color:#167a43}.tv-btn--o{background:#fff;color:#2d3c2d;border-color:rgba(58,77,57,.25)}
+.tv-small{margin-top:1rem;font-size:.82rem;color:#5c574f}.tv-small a{text-decoration:underline;text-underline-offset:3px;color:#2d3c2d}
+.tv-stars{display:inline-flex;gap:2px;color:#d99a2b}.tv-stars svg{width:.85rem;height:.85rem}
+/* treatments: search + groups */
+.tv-tx{margin-top:1.5rem;display:grid;gap:.75rem}
+.tv-search{display:flex;align-items:center;gap:.6rem;padding:.2rem 1rem;border-radius:999px;border:1px solid rgba(58,77,57,.2);background:#fff}
+.tv-search svg{width:1.15rem;height:1.15rem;color:#986a3e;flex:none}
+.tv-search input{flex:1;min-width:0;border:0;background:transparent;padding:.75rem 0;font-size:16px;color:#1c1a17;outline:none}
+.tv-search:focus-within{border-color:#3a4d39;box-shadow:0 0 0 3px rgba(58,77,57,.12)}
+.tv-qchips{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;margin-bottom:.25rem}.tv-qchips::-webkit-scrollbar{display:none}
+.tv-qchips button{flex:none;padding:.4rem .8rem;border-radius:999px;background:rgba(152,106,62,.1);color:#986a3e;font-size:.78rem;font-weight:500;cursor:pointer}
+.tv-qchips button[aria-pressed=true]{background:#986a3e;color:#fff}
+.tv-tx-none{padding:.9rem 1rem;border-radius:1rem;background:#fff;font-size:.9rem;color:#4a463f}.tv-tx-none a{text-decoration:underline;font-weight:500}
+.tv-grp{border:1px solid rgba(28,26,23,.09);border-radius:1.3rem;background:rgba(255,255,255,.55);overflow:hidden}
+.tv-grp[hidden]{display:none}
+.tv-grp>summary{list-style:none;display:flex;align-items:center;gap:.85rem;padding:1rem 1.1rem;cursor:pointer}
+.tv-grp>summary::-webkit-details-marker,.tv-tr summary::-webkit-details-marker{display:none}
+.tv-grp-ic{flex:none;display:flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;border-radius:.9rem;background:#3a4d39;color:#f3d9bd}.tv-grp-ic svg{width:1.3rem;height:1.3rem}
+.tv-grp-t{flex:1;min-width:0}.tv-grp-t b{display:block;font-size:1.15rem;line-height:1.25;font-weight:400;color:#2d3c2d}.tv-grp-t small{display:block;margin-top:.15rem;font-size:.8rem;color:#6b655c}
+.tv-grp-n{flex:none;min-width:1.9rem;padding:.2rem .5rem;border-radius:999px;background:rgba(152,106,62,.12);color:#986a3e;font-size:.75rem;font-weight:600;text-align:center}
+.tv-grp-p,.tv-tr-p{flex:none;display:flex;color:#986a3e}.tv-grp-p svg,.tv-tr-p svg{width:1.15rem;height:1.15rem;transition:transform .2s}
+.tv-grp[open]>summary .tv-grp-p svg,.tv-tr details[open] .tv-tr-p svg{transform:rotate(45deg)}
+.tv-grp[open]>summary{border-bottom:1px solid rgba(28,26,23,.07)}
+.tv-grp-list{display:grid;padding:.35rem .6rem .7rem}
+@media(min-width:900px){.tv-grp-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.25rem;padding:.5rem 1.1rem 1rem}}
+.tv-tr{border-bottom:1px solid rgba(28,26,23,.07);min-width:0}.tv-tr[hidden]{display:none}
+.tv-tr summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.75rem;align-items:center;padding:.8rem .5rem;cursor:pointer}
+.tv-tr summary h3{grid-column:1;font-size:1.05rem;line-height:1.3;color:#2d3c2d}
+.tv-tr summary small{grid-column:1;font-size:.76rem;color:#986a3e;margin-top:.1rem}
+.tv-tr-p{grid-column:2;grid-row:1/span 2}
+.tv-tr-b{padding:0 .5rem 1rem}
+.tv-tr-b>p{font-size:.9rem;line-height:1.6;color:#4a463f}
+.tv-tr-b dl{display:grid;gap:.4rem;margin:.75rem 0 0}
+.tv-tr-b dl>div{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.6rem;padding:.5rem .7rem;border-radius:.75rem;background:#f6f1e8}
+.tv-tr-b dt{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#986a3e;padding-top:.15rem}
+.tv-tr-b dd{margin:0;font-size:.86rem;line-height:1.5;color:#2d3c2d}
+.tv-tr-a{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.85rem}
+.tv-tr-more{display:inline-flex;align-items:center;gap:.3rem;font-size:.84rem;font-weight:500;color:#2d3c2d;text-decoration:underline;text-underline-offset:3px}.tv-tr-more svg{width:.8rem;height:.8rem}
+.tv-tr-book{padding:.6rem 1.2rem;border-radius:999px;background:#3a4d39;color:#fdf7ef;font-size:.84rem;font-weight:500}
+/* finder */
+.tv-contain{object-fit:contain!important;background:#f6f1e8;padding:1rem}
+.tv-flink{margin-top:.75rem}
+/* machines spotlight */
+@media(max-width:767px){.cp-finder .cp-fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:.2rem}.cp-finder .cp-fchips::-webkit-scrollbar{display:none}.cp-finder .cp-fchips button{flex:none}.cp-finder .cp-fcard .cp-img{max-height:170px}.tv-doc .tv-doc-ph img{max-height:260px}.tv-mx .tv-mx-vis{height:260px}}
+.tv-mx{margin-top:1.5rem}
+.tv-mx-rail{position:relative;display:flex;gap:.45rem;overflow-x:auto;scrollbar-width:none;padding-bottom:.35rem;scroll-behavior:smooth}.tv-mx-rail::-webkit-scrollbar{display:none}
+.tv-mx-rail button{flex:none;display:inline-flex;align-items:center;gap:.5rem;padding:.3rem .9rem .3rem .3rem;border-radius:999px;border:1px solid rgba(58,77,57,.18);background:rgba(255,255,255,.6);color:#2d3c2d;font-size:.8rem;font-weight:500;cursor:pointer;white-space:nowrap}
+.tv-mx-rail button[aria-selected=true]{background:#3a4d39;border-color:#3a4d39;color:#fdf7ef}
+.tv-mx-th{display:flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;border-radius:999px;background:#fff;overflow:hidden}
+.tv-mx-th img{height:1.9rem;width:auto;object-fit:contain;mix-blend-mode:multiply}.tv-mx-th svg{width:1.1rem;height:1.1rem;color:#986a3e}
+.tv-mx-track{position:relative;display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:.9rem;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}.tv-mx-track::-webkit-scrollbar{display:none}
+.tv-mx-track:focus-visible{outline:2px solid #3a4d39;outline-offset:4px;border-radius:1.6rem}
+.tv-mx-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:grid;border-radius:1.6rem;overflow:hidden;border:1px solid rgba(28,26,23,.08);background:#fffdf9}
+@media(min-width:900px){.tv-mx-slide{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+.tv-mx-vis{position:relative;display:flex;align-items:center;justify-content:center;height:300px;padding:2.75rem 1rem 1.25rem;background:radial-gradient(120% 90% at 50% 70%,#fffaf2 0,#f3e8d6 55%,#e7d6bd 100%)}
+.tv-mx-vis:after{content:"";position:absolute;left:22%;right:22%;bottom:1.1rem;height:1.4rem;border-radius:50%;background:radial-gradient(closest-side,rgba(58,47,30,.22),transparent);pointer-events:none}
+@media(min-width:900px){.tv-mx-vis{height:auto;min-height:460px;padding:3.5rem 2rem 2rem}}
+.tv-mx-vis img{position:relative;z-index:1;max-height:100%;max-width:80%;width:auto;height:auto;object-fit:contain;mix-blend-mode:multiply}
+@media(min-width:900px){.tv-mx-vis img{max-height:390px}}
+.tv-mx-ico{display:flex;align-items:center;justify-content:center;width:8rem;height:8rem;border-radius:2rem;background:rgba(255,255,255,.7);color:#986a3e}.tv-mx-ico svg{width:4rem;height:4rem}
+.tv-mx-badge{position:absolute;z-index:2;left:1rem;top:1rem;display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .75rem;border-radius:999px;background:#3a4d39;color:#fdf7ef;font-size:.72rem;font-weight:600;letter-spacing:.04em}.tv-mx-badge svg{width:.95rem;height:.95rem}
+.tv-mx-n{position:absolute;z-index:2;right:1rem;top:1.05rem;font-size:.75rem;font-weight:600;letter-spacing:.1em;color:#986a3e}
+.tv-mx-info{padding:1.3rem 1.2rem 1.4rem;display:flex;flex-direction:column}
+@media(min-width:900px){.tv-mx-info{padding:2.5rem 2.5rem 2.25rem;justify-content:center}}
+.tv-mx-info h3{margin-top:.35rem;font-size:1.75rem;line-height:1.15;color:#2d3c2d}@media(min-width:900px){.tv-mx-info h3{font-size:2.2rem}}
+.tv-mx-txt{margin-top:.7rem;font-size:.92rem;line-height:1.65;color:#4a463f}
+.tv-mx-l{margin-top:1rem;font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#986a3e}
+.tv-mx-best{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.45rem}.tv-mx-best span{padding:.35rem .7rem;border-radius:999px;background:#eef3ea;color:#2d3c2d;font-size:.78rem;font-weight:500}
+.tv-mx-sess{display:flex;align-items:center;gap:.45rem;margin-top:.9rem;font-size:.85rem;color:#2d3c2d}.tv-mx-sess svg{width:1.05rem;height:1.05rem;color:#986a3e;flex:none}
+.tv-mx-acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.15rem}
+@media(max-width:479px){.tv-mx-acts .tv-btn{flex:1}}
+.tv-mx-nav,.tv-slnav{display:flex;align-items:center;justify-content:center;gap:.75rem;margin-top:.9rem}
+.tv-slnav{margin-top:0;justify-content:flex-end;flex:none}
+.tv-mx-nav span{min-width:4rem;text-align:center;font-size:.82rem;font-weight:600;color:#2d3c2d}
+.tv-mx-nav button,.tv-slnav button{display:flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;border-radius:999px;border:1px solid rgba(58,77,57,.22);background:#fff;color:#2d3c2d;cursor:pointer;transition:background .15s,opacity .15s}
+.tv-mx-nav button:hover,.tv-slnav button:hover{background:#3a4d39;color:#fdf7ef}
+.tv-mx-nav button:disabled,.tv-slnav button:disabled{opacity:.35;pointer-events:none}
+.tv-mx-nav svg,.tv-slnav svg{width:1.1rem;height:1.1rem}
+/* doctor */
+.tv-doc{display:grid;gap:1.5rem;align-items:center}@media(min-width:900px){.tv-doc{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:3rem}}
+.tv-doc>*{min-width:0}
+.tv-doc-ph{position:relative}.tv-doc-ph img{width:100%;max-height:480px;object-fit:cover;object-position:50% 15%;border-radius:1.4rem}
+@media(max-width:899px){.tv-doc-ph img{max-height:320px}}
+.tv-doc-tag{position:absolute;left:.8rem;bottom:.8rem;display:flex;flex-direction:column;padding:.55rem .85rem;border-radius:.9rem;background:rgba(253,247,239,.94);font-size:.75rem;color:#5c574f}.tv-doc-tag b{font-size:.95rem;color:#2d3c2d}
+.tv-trust{display:grid;gap:.75rem;margin-top:1.25rem}@media(min-width:1100px){.tv-trust{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:stretch}}
+.tv-trust .cp-rev{margin-top:0;max-width:none}
+.tv-trust-g{display:flex;align-items:center;gap:.9rem;padding:.85rem 1rem;border-radius:1.1rem;background:#3a4d39;color:#fdf7ef}
+.tv-trust-g>b{font-size:2.3rem;line-height:1}.tv-trust-g>div{display:flex;flex-direction:column;gap:.15rem;font-size:.8rem;color:rgba(253,247,239,.85)}
+.tv-trust-g .tv-stars{color:#e8b75c}.tv-trust-g a{display:inline-flex;align-items:center;gap:.3rem;color:#fdf7ef;font-weight:500;text-decoration:underline;text-underline-offset:3px}.tv-trust-g a svg{width:.8rem;height:.8rem}
+.tv-dq{display:flex;gap:.75rem;margin-top:1.5rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.tv-dq::-webkit-scrollbar{display:none}
+.tv-dq figure{flex:0 0 82%;scroll-snap-align:start;margin:0;padding:1rem 1.1rem;border-radius:1.2rem;background:#fff;border:1px solid rgba(28,26,23,.07);display:flex;flex-direction:column;justify-content:space-between;gap:.7rem}
+@media(min-width:768px){.tv-dq figure{flex:1 1 0}}
+.tv-dq blockquote{margin:0;font-size:.9rem;line-height:1.6;color:#4a463f}
+.tv-dq figcaption{display:flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:600;color:#2d3c2d}
+/* local care */
+.tv-season .cp-p{margin-top:.25rem}.tv-season-two{margin-top:1rem!important}
+@media(min-width:768px){.tv-season-two{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.tv-season .cp-list a{text-decoration:underline;text-underline-offset:3px;color:#2d3c2d;font-weight:500}
+/* reviews + reels sliders */
+.tv-rating{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-top:1.25rem;padding:1rem 1.15rem;border-radius:1.2rem;background:#3a4d39;color:#fdf7ef}
+.tv-rating>b{font-size:2.6rem;line-height:1}.tv-rating>div{display:flex;flex-direction:column;gap:.25rem;font-size:.85rem;color:rgba(253,247,239,.85)}
+.tv-rating .tv-stars{color:#e8b75c}.tv-rating-link{margin-left:auto;display:inline-flex;align-items:center;gap:.35rem;padding:.5rem .9rem;border-radius:999px;background:#fdf7ef;color:#2d3c2d;font-size:.82rem;font-weight:500}.tv-rating-link svg{width:.8rem;height:.8rem}
+@media(max-width:479px){.tv-rating-link{margin-left:0;width:100%;justify-content:center}}
+.tv-slhead{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-top:1.1rem}
+.tv-slhead>*:first-child{min-width:0}
+.tv-rfilter{margin-top:0!important}
+@media(max-width:639px){.tv-slhead .tv-slnav{display:none}}
+.tv-sl{position:relative;margin-top:1rem}
+.tv-rv,.tv-reels{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;padding:0 0 .25rem;margin:0;list-style:none}
+.tv-rv::-webkit-scrollbar,.tv-reels::-webkit-scrollbar{display:none}
+.tv-rv:focus-visible,.tv-reels:focus-visible{outline:2px solid #3a4d39;outline-offset:4px;border-radius:1rem}
+.tv-rcard{flex:0 0 86%;scroll-snap-align:start;margin:0;display:flex;flex-direction:column;gap:.65rem;align-items:flex-start;padding:1.15rem;border:1px solid rgba(28,26,23,.09);border-radius:1.3rem;background:rgba(255,255,255,.7)}
+@media(min-width:640px){.tv-rcard{flex-basis:calc(50% - .5rem)}}@media(min-width:1024px){.tv-rcard{flex-basis:calc(33.333% - .67rem)}}
+.tv-rcard[hidden]{display:none}
+.tv-rtop{display:flex;align-items:center;gap:.7rem}.tv-av{display:flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;border-radius:99px;background:#e9e1d2;color:#3a4d39;font-weight:600}
+.tv-rcard figcaption{font-size:.9rem;font-weight:600;color:#2d3c2d}
+.tv-rcard .cp-tag{margin-top:0}
+.tv-rcard blockquote{margin:0;font-size:.9rem;line-height:1.6;color:#4a463f}
+.tv-clamp{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}.tv-rcard.is-open .tv-clamp{display:block}
+.tv-rmore{font-size:.82rem;font-weight:500;color:#2d3c2d;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tv-ig{margin-top:2rem;padding-top:1.75rem;border-top:1px solid rgba(28,26,23,.08)}
+.tv-slhead--ig{margin-top:0}
+.tv-ig-t{margin-top:.3rem;font-size:1.45rem;line-height:1.2;color:#2d3c2d}@media(min-width:640px){.tv-ig-t{font-size:1.75rem}}
+.tv-ig-follow{display:inline-flex;align-items:center;gap:.4rem;margin-top:.6rem;font-size:.85rem;font-weight:500;color:#2d3c2d;text-decoration:underline;text-underline-offset:3px}.tv-ig-follow svg{width:1.05rem;height:1.05rem;color:#c1356b}
+.tv-reels li{flex:0 0 58%;scroll-snap-align:start}
+@media(min-width:640px){.tv-reels li{flex-basis:calc(33.333% - .67rem)}}@media(min-width:1024px){.tv-reels li{flex-basis:calc(20% - .8rem)}}
+.tv-reel{position:relative;display:block;aspect-ratio:9/16;border-radius:1.2rem;overflow:hidden;background:#e9e2d7}
+.tv-reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}.tv-reel:hover img{transform:scale(1.04)}
+.tv-reel:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,0) 55%)}
+.tv-play{position:absolute;z-index:1;right:.6rem;top:.6rem;display:flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:999px;background:rgba(28,26,23,.55);color:#fff;backdrop-filter:blur(4px)}.tv-play svg{width:.95rem;height:.95rem;margin-left:1px}
+.tv-reel-t{position:absolute;z-index:1;left:.8rem;right:.8rem;bottom:.8rem;font-size:.88rem;font-weight:500;line-height:1.3;color:#fff}.tv-reel-t small{display:block;margin-bottom:.2rem;font-size:.7rem;font-weight:500;color:rgba(255,255,255,.8)}
+/* visit info (bottom) */
 .tv-info{display:grid;gap:1.5rem}@media(min-width:1024px){.tv-info{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem;align-items:stretch}}
 .tv-info>*{min-width:0}
 .tv-open{display:inline-flex;align-items:center;gap:.55rem;margin-top:1rem;padding:.45rem .9rem;border-radius:999px;background:#eef3ea;color:#2d3c2d;font-size:.85rem;font-weight:500}
@@ -364,51 +615,15 @@ const pageCss = `<style>
 .tv-dl dd{margin:0;font-size:.92rem;line-height:1.5;color:#2d3c2d}.tv-dl dd a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:479px){.tv-dl>div{grid-template-columns:1fr;gap:.2rem}}
 .tv-acts,.tv-dacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:1.1rem}
+.tv-acts .tv-btn,.tv-dacts .tv-btn{padding:.6rem .5rem}
 .tv-dacts{grid-template-columns:repeat(2,minmax(0,1fr))}
-.tv-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:2.9rem;padding:.6rem .5rem;border-radius:999px;background:#3a4d39;border:1px solid #3a4d39;color:#fdf7ef;font-size:.85rem;font-weight:500;text-align:center;line-height:1.15;transition:opacity .15s}
-.tv-btn:hover{opacity:.88}.tv-btn svg{width:1.05rem;height:1.05rem;flex:none}
-.tv-btn--wa{background:#167a43;border-color:#167a43}.tv-btn--o{background:#fff;color:#2d3c2d;border-color:rgba(58,77,57,.25)}
 @media(max-width:479px){.tv-acts .tv-btn span{font-size:.78rem}.tv-acts>.tv-btn:first-child span{white-space:nowrap}.tv-acts{grid-template-columns:1fr 1fr}.tv-acts>.tv-btn:first-child{grid-column:1/-1}}
-.tv-map{position:relative;min-height:260px;border-radius:1.25rem;overflow:hidden;background:#efe9de;border:1px solid rgba(28,26,23,.08)}
+.tv-map{position:relative;min-height:280px;border-radius:1.25rem;overflow:hidden;background:#efe9de;border:1px solid rgba(28,26,23,.08)}
 @media(min-width:1024px){.tv-map{min-height:100%}}
 .tv-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .tv-map-btn{position:absolute;left:.75rem;bottom:.75rem;display:inline-flex;align-items:center;gap:.4rem;padding:.55rem .9rem;border-radius:999px;background:#fdf7ef;color:#2d3c2d;font-size:.8rem;font-weight:500;box-shadow:0 8px 20px -10px rgba(0,0,0,.4)}
 .tv-map-btn svg{width:.95rem;height:.95rem}
-.cp-peel h3 a{color:inherit}.cp-peel h3 a:hover{text-decoration:underline;text-underline-offset:3px}
-.tv-pop{border-color:rgba(152,106,62,.35);background:linear-gradient(180deg,rgba(253,247,239,.95),rgba(255,255,255,.55))}
-.tv-book{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
-.tv-more{display:inline-flex;align-items:center;gap:.3rem;font-size:.82rem;color:#2d3c2d;text-decoration:underline;text-underline-offset:3px}.tv-more svg{width:.8rem;height:.8rem}
-.tv-contain{object-fit:contain!important;background:#f6f1e8;padding:1rem}
-.tv-flink{margin-top:.75rem}
-.tv-season .cp-p{margin-top:.25rem}.tv-season-two{margin-top:1rem!important}
-@media(min-width:768px){.tv-season-two{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-.tv-season .cp-list a{text-decoration:underline;text-underline-offset:3px;color:#2d3c2d;font-weight:500}
-.tv-mach{display:grid;gap:1rem;margin-top:1.75rem;grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(min-width:768px){.tv-mach{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1024px){.tv-mach{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.tv-mcard{display:flex;flex-direction:column;border:1px solid rgba(28,26,23,.09);border-radius:1.3rem;background:rgba(255,255,255,.55);padding:1rem}
-.tv-mimg{display:flex;align-items:center;justify-content:center;height:170px;border-radius:1rem;background:#f6f1e8;margin-bottom:.85rem;overflow:hidden}
-.tv-mimg img{max-height:150px;width:auto;object-fit:contain}.tv-mimg--ico svg{width:3rem;height:3rem;color:#986a3e}
-.tv-mcard h3{font-size:1.1rem;line-height:1.25;color:#3a4d39}.tv-mcard p{margin-top:.4rem;font-size:.86rem;line-height:1.55;color:#5c574f;flex:1}
-.tv-mlink{display:inline-flex;align-items:center;gap:.3rem;margin-top:.7rem;font-size:.82rem;font-weight:500;color:#2d3c2d;text-decoration:underline;text-underline-offset:3px}.tv-mlink svg{width:.8rem;height:.8rem}
-.tv-small{margin-top:1rem;font-size:.82rem;color:#5c574f}.tv-small a{text-decoration:underline;text-underline-offset:3px;color:#2d3c2d}
-.tv-rating{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-top:1.25rem;padding:1rem 1.15rem;border-radius:1.2rem;background:#3a4d39;color:#fdf7ef}
-.tv-rating>b{font-size:2.6rem;line-height:1}.tv-rating>div{display:flex;flex-direction:column;gap:.25rem;font-size:.85rem;color:rgba(253,247,239,.85)}
-.tv-rating .tv-stars{color:#e8b75c}.tv-rating-link{margin-left:auto;display:inline-flex;align-items:center;gap:.35rem;padding:.5rem .9rem;border-radius:999px;background:#fdf7ef;color:#2d3c2d;font-size:.82rem;font-weight:500}.tv-rating-link svg{width:.8rem;height:.8rem}
-@media(max-width:479px){.tv-rating-link{margin-left:0;width:100%;justify-content:center}}
-.tv-stars{display:inline-flex;gap:2px;color:#d99a2b}.tv-stars svg{width:.85rem;height:.85rem}
-.tv-rfilter{margin-top:1.1rem!important}
-.tv-rv{display:grid;gap:1rem;margin-top:1.1rem;grid-template-columns:repeat(1,minmax(0,1fr))}
-@media(min-width:640px){.tv-rv{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1024px){.tv-rv{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.tv-rcard{margin:0;display:flex;flex-direction:column;gap:.65rem;align-items:flex-start;padding:1.15rem;border:1px solid rgba(28,26,23,.09);border-radius:1.3rem;background:rgba(255,255,255,.6)}
-.tv-rcard[hidden]{display:none}
-.tv-rtop{display:flex;align-items:center;gap:.7rem}.tv-av{display:flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;border-radius:99px;background:#e9e1d2;color:#3a4d39;font-weight:600}
-.tv-rcard figcaption{font-size:.9rem;font-weight:600;color:#2d3c2d}
-.tv-rcard blockquote{margin:0;font-size:.9rem;line-height:1.6;color:#4a463f}
-.tv-clamp{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}.tv-rcard.is-open .tv-clamp{display:block}
-.tv-rmore{font-size:.82rem;font-weight:500;color:#2d3c2d;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.tv-doc{display:grid;gap:1.5rem;align-items:center}@media(min-width:768px){.tv-doc{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:3rem}}
-.tv-doc>*{min-width:0}.tv-doc img{width:100%;max-height:440px;object-fit:cover;object-position:50% 15%;border-radius:1.4rem}
-@media(max-width:767px){.tv-doc img{max-height:300px}}
+/* distance picker */
 .tv-dist{display:grid;gap:1rem;margin-top:1.25rem}@media(min-width:900px){.tv-dist{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}}
 .tv-dist>*{min-width:0}
 .tv-dchips{display:flex;flex-wrap:wrap;gap:.45rem}
@@ -421,22 +636,50 @@ const pageCss = `<style>
 .tv-dnum b{display:block;font-size:1.6rem;line-height:1.1;color:#3a4d39}.tv-dnum span{font-size:.78rem;color:#5c574f}
 .tv-dres p{margin-top:.7rem;font-size:.9rem;line-height:1.55;color:#4a463f}
 .tv-dres{animation:tvIn .25s ease}@keyframes tvIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.tv-dres{animation:none}}
-@media(max-width:639px){.tv-mach.cp-swipe,.tv-rv.cp-swipe{display:flex}.tv-mach.cp-swipe>*{flex-basis:62%}.tv-rv.cp-swipe>*{flex-basis:86%}}
+@media(prefers-reduced-motion:reduce){.tv-dres{animation:none}.tv-mx-track,.tv-rv,.tv-reels,.tv-mx-rail{scroll-behavior:auto}}
 </style>`;
 
 const pageJs = `<script>(function(){
 var d=document;
+function idxOf(track){var k=track.children,b=0,best=1e9;for(var i=0;i<k.length;i++){if(k[i].hidden)continue;var x=Math.abs(k[i].offsetLeft-k[0].offsetLeft-track.scrollLeft);if(x<best){best=x;b=i}}return b}
+/* opening hours badge (IST) */
 var o=d.querySelector('[data-tv-open]');if(o){var n=new Date(),t=new Date(n.getTime()+(n.getTimezoneOffset()+330)*60000),m=t.getHours()*60+t.getMinutes(),s=o.querySelector('span');
 if(m>=570&&m<1110){s.textContent='Open now · closes at 6:30 pm'}else{o.classList.add('is-closed');s.textContent=m<570?'Closed now · opens today at 9:30 am':'Closed now · opens tomorrow at 9:30 am'}}
+/* treatments: search + groups */
+var tx=d.querySelector('[data-tx]');if(tx){var f0=tx.querySelector('[data-first]');if(f0&&matchMedia('(min-width:768px)').matches){f0.open=true;f0.setAttribute('data-open','')}
+var q=tx.querySelector('[data-tx-q]'),none=tx.querySelector('[data-tx-none]'),gs=[].slice.call(tx.querySelectorAll('[data-grp]')),chips=[].slice.call(tx.querySelectorAll('[data-tx-chip]'));
+function run(){var v=q.value.trim().toLowerCase(),w=v.split(/\\s+/).filter(Boolean),tot=0;
+gs.forEach(function(g){var c=0;g.querySelectorAll('[data-s]').forEach(function(r){var ok=w.every(function(x){return r.getAttribute('data-s').indexOf(x)>=0});r.hidden=!ok;if(ok)c++});
+g.querySelector('[data-grp-n]').textContent=c;g.hidden=!!v&&!c;g.open=v?c>0:g.hasAttribute('data-open');tot+=c});
+none.hidden=!v||tot>0;chips.forEach(function(b){b.setAttribute('aria-pressed',b.textContent.toLowerCase()===v)})}
+q.addEventListener('input',run);
+chips.forEach(function(b){b.addEventListener('click',function(){q.value=q.value.toLowerCase()===b.textContent.toLowerCase()?'':b.textContent;run()})});
+}
+/* machines spotlight */
+var mx=d.querySelector('[data-mx]');if(mx){var tr=mx.querySelector('[data-mx-track]'),sl=[].slice.call(tr.children),rail=mx.querySelector('.tv-mx-rail'),bs=[].slice.call(rail.querySelectorAll('[data-mx-b]')),cnt=mx.querySelector('[data-mx-count]'),pv=mx.querySelector('[data-mx-prev]'),nx=mx.querySelector('[data-mx-next]'),cur=0;
+function go(i){i=Math.max(0,Math.min(sl.length-1,i));tr.scrollTo({left:sl[i].offsetLeft-sl[0].offsetLeft})}
+function mark(i){if(i===cur&&bs[i].getAttribute('aria-selected')==='true')return;cur=i;bs.forEach(function(b,k){b.setAttribute('aria-selected',k===i)});cnt.textContent=(i+1)+' / '+sl.length;pv.disabled=i===0;nx.disabled=i===sl.length-1;
+var b=bs[i];rail.scrollTo({left:b.offsetLeft-rail.clientWidth/2+b.clientWidth/2})}
+var rq;tr.addEventListener('scroll',function(){cancelAnimationFrame(rq);rq=requestAnimationFrame(function(){mark(idxOf(tr))})},{passive:true});
+bs.forEach(function(b,i){b.addEventListener('click',function(){go(i)})});pv.addEventListener('click',function(){go(cur-1)});nx.addEventListener('click',function(){go(cur+1)});
+tr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+cur=-1;mark(0)}
+/* generic sliders (reviews, reels): arrows live in the nearest preceding .tv-slhead */
+d.querySelectorAll('[data-sl]').forEach(function(w){var tr=w.querySelector('[data-sl-track]'),h=w.previousElementSibling;while(h&&!h.classList.contains('tv-slhead'))h=h.previousElementSibling;if(!h)return;
+var pv=h.querySelector('[data-sl-prev]'),nx=h.querySelector('[data-sl-next]');if(!pv)return;
+function st(){pv.disabled=tr.scrollLeft<4;nx.disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4}
+pv.addEventListener('click',function(){tr.scrollBy({left:-tr.clientWidth*.9})});nx.addEventListener('click',function(){tr.scrollBy({left:tr.clientWidth*.9})});
+tr.addEventListener('scroll',function(){requestAnimationFrame(st)},{passive:true});window.addEventListener('resize',st);st();w._st=st});
+/* review filter + read more */
 var rv=d.querySelector('[data-rv]'),rf=d.querySelector('.tv-rfilter');if(rv&&rf){rf.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.getAttribute('data-rf');
-rf.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});rv.querySelectorAll('[data-rc]').forEach(function(c){c.hidden=v!=='all'&&c.getAttribute('data-rc')!==v});rv.scrollLeft=0});
+rf.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});rv.querySelectorAll('[data-rc]').forEach(function(c){c.hidden=v!=='all'&&c.getAttribute('data-rc')!==v});rv.scrollLeft=0;var w=rv.closest('[data-sl]');if(w&&w._st)w._st()});
 rv.addEventListener('click',function(e){var b=e.target.closest('.tv-rmore');if(!b)return;var c=b.closest('.tv-rcard'),op=c.classList.toggle('is-open');b.textContent=op?'Show less':'Read full review';b.setAttribute('aria-expanded',op)})}
-var w=d.querySelector('[data-tvd]');if(w){w.addEventListener('click',function(e){var b=e.target.closest('[data-tvd-b]');if(!b)return;var i=b.getAttribute('data-tvd-b');
-w.querySelectorAll('[data-tvd-b]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});w.querySelectorAll('[data-tvd-r]').forEach(function(r){r.hidden=r.getAttribute('data-tvd-r')!==i})})}
+/* distance picker */
+var dw=d.querySelector('[data-tvd]');if(dw){dw.addEventListener('click',function(e){var b=e.target.closest('[data-tvd-b]');if(!b)return;var i=b.getAttribute('data-tvd-b');
+dw.querySelectorAll('[data-tvd-b]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});dw.querySelectorAll('[data-tvd-r]').forEach(function(r){r.hidden=r.getAttribute('data-tvd-r')!==i})})}
 })();</script>`;
 
-const sections = [pageCss, heroHtml, jumpHtml, info, treatments, finder, seasons, technology, reviews, doctor, visit, gettingHere, why, faq, more,
+const sections = [pageCss, heroHtml, jumpHtml, treatments, finder, technology, doctor, seasons, visit, why, reviews, faq, info, gettingHere, more,
   k.cta("Ready to visit Facelit Kowdiar?", "Book a consultation at our Trivandrum clinic. A doctor will check your skin, hair or body, explain what's going on and give you a clear plan with costs before you start."),
   pageJs];
 
@@ -444,7 +687,7 @@ const jsonPath = process.argv[2];
 const cur = JSON.parse(fs.readFileSync(jsonPath, "utf8")).head;
 k.writePage(jsonPath, sections, {
   title: cur.title, desc: cur.description,
-  image: "https://facelit.in" + HERO_IMG,
+  image: "https://facelit.in" + OG_IMG,
   faqs,
   crumbs: [["Home", "https://facelit.in/"], ["Locations", "https://facelit.in/locations/"], ["Trivandrum", "https://facelit.in/locations/trivandrum/"]],
   reviewed: { date: "2026-12-23" },
@@ -456,7 +699,7 @@ const page = JSON.parse(fs.readFileSync(jsonPath, "utf8"));
 page.head.jsonld = page.head.jsonld.filter((j) => !j.includes('"openingHoursSpecification"'));
 page.head.jsonld.push(JSON.stringify({
   "@context": "https://schema.org", "@type": "MedicalClinic", "@id": "https://facelit.in/locations/trivandrum/#clinic",
-  url: "https://facelit.in/locations/trivandrum/", hasMap: MAPS, image: "https://facelit.in" + HERO_IMG,
+  url: "https://facelit.in/locations/trivandrum/", hasMap: MAPS, image: "https://facelit.in" + OG_IMG,
   geo: { "@type": "GeoCoordinates", latitude: 8.5151281, longitude: 76.9655446 },
   openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "09:30", closes: "18:30" }],
   areaServed: ["Thiruvananthapuram", "Kowdiar", "Vellayambalam", "Pattom", "Kazhakkoottam", "Neyyattinkara", "Attingal"].map((n) => ({ "@type": "Place", name: n })),

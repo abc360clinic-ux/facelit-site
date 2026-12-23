@@ -14,7 +14,7 @@ const CSS_SIG = ".cp{--cp-forest", JS_SIG = "Tabs: all panels are in the HTML";
 /** Sections that sell or let people interact stay open; everything else folds. */
 export const KEEP_OPEN = new Set(["concerns", "concern", "match", "face-map", "body-map", "stages", "decades", "problem",
   "treatments", "peels", "plans", "all", "finder", "options", "eligible", "units", "calculator", "bmi", "check", "score",
-  "report", "results", "faq", "clinic-info", "local-care"]);
+  "report", "results", "faq", "clinic-info", "local-care", "kowdiar-machines", "kowdiar-doctor"]);
 
 const plus = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>`;
 /** Treatment name sent with the lead, taken from the H1 ("Chemical Peel in Trivandrum" -> "Chemical Peel"). */
