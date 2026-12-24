@@ -123,7 +123,7 @@ export const compareTable = (cols, rows) => `
 export const whyList = (rows) => `<ol class="cp-why">${rows.map(([t, d], i) => `<li><span class="n">0${i + 1}</span><div><h3 class="font-serif">${t}</h3><p>${d}</p></div></li>`).join("\n ")}</ol>`;
 
 /** "Medically reviewed by" byline. Reuse DOCTOR unless another doctor reviews the page. */
-export const DOCTOR = { name: "Dr. Devi KR", qual: "MBBS, MD", role: "General Physician, Aesthetic &amp; Cosmetic Medicine", org: "Facelit Aesthetics and Longevity Clinic", img: "/wp-content/uploads/2026/07/devi.webp", url: "/about-us/" };
+export const DOCTOR = { name: "Dr. Devi KR", qual: "MBBS, MD", role: "Consultant Physician – Obesity &amp; Aesthetic Expert", org: "Facelit Aesthetics and Longevity Clinic", img: "/wp-content/uploads/2026/07/devi.webp", url: "/about-us/" };
 export const reviewer = (updated, d = DOCTOR) => `<div class="cp-rev"><img src="${d.img}" alt="${d.name}, ${d.qual}" width="1143" height="1376" loading="lazy" decoding="async"><div><small>Medically reviewed by</small><b><a href="${d.url}">${d.name}</a>, ${d.qual}</b><span>${d.role}. Founder, ${d.org}.</span>${updated ? `<span>Updated ${updated}</span>` : ""}</div></div>`;
 
 export const links = (rows) => `<div class="cp-links">${rows.map(([h, s, t]) => `<a href="${h}"><span><small>${s}</small>${t}</span>${arrow}</a>`).join("\n ")}</div>`;

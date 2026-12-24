@@ -270,7 +270,7 @@ const MAIN = `<main id="ty" class="ty relative overflow-x-clip text-ink">
 <img src="${UP}/devi.webp" alt="Dr. Devi KR, Founder and Director of Facelit" width="1143" height="1376" loading="lazy" decoding="async">
 <div class="ty-doc-b"><span class="ty-eyebrow">Who you'll meet</span>
 <h3 id="ty-doc" class="ty-serif">Dr. Devi KR</h3>
-<p class="ty-cred">MBBS, MD · Founder &amp; Director, Facelit Aesthetics and Longevity Clinic</p>
+<p class="ty-cred">MBBS, MD · Consultant Physician – Obesity &amp; Aesthetic Expert<br>Founder &amp; Director, Facelit Aesthetics and Longevity Clinic</p>
 <p>Facelit is led by Dr. Devi KR and a team of specialists across Trivandrum, Karunagappally and Guruvayur, with a focus on aesthetic, cosmetic and lifestyle medicine.</p>
 <a class="ty-link" href="/about-us/">Read her profile ${I.arrow}</a></div>
 </section>
