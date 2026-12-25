@@ -16,6 +16,11 @@ gtag('event','conversion',{'send_to':'${ADS_CONVERSION}','transaction_id':L.id})
 gtag('event','generate_lead',p);
 fbq('track','Lead',{content_name:p.treatment,content_category:p.form_id},{eventID:L.id});
 (window.dataLayer=window.dataLayer||[]).push(Object.assign({event:"facelit_lead",lead_id:L.id},p));})();`;
+// Microsoft Clarity (heatmaps + session recordings), live domain only so previews and localhost don't pollute the data.
+// Privacy: booking forms and the thank-you page carry data-clarity-mask. Clarity still records the address of a clicked
+// link, and our WhatsApp links hold the visitor's name/phone in ?text=, so "drop" blanks that parameter.
+const CLARITY = "ps4ffzqy4m";
+const clarityJs = `if(/(^|\\.)facelit\\.in$/.test(location.hostname))(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){if(arguments[0]==="start"&&arguments[1])arguments[1].drop=["text"];(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","${CLARITY}");`;
 const THEME = "/wp-content/themes/facelit/assets";
 const mailer = { bookingUrl: "/api/booking/", whatsappGoUrl: "/api/whatsapp-go/", callGoUrl: "/api/call-go/", thankYouUrl: "/thank-you/", clinicNumbers };
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -57,11 +62,12 @@ ${lcp ? `<link rel="preload" as="image" href="${esc(lcp)}" fetchpriority="high">
 <script async src="https://www.googletagmanager.com/gtm.js?id=${ADS_GTM}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${PIXEL}');fbq('track','PageView');</script>
+<script>${clarityJs}</script>
 </head>
 <body class="relative min-h-full bg-cream-deep text-ink antialiased">
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=${PIXEL}&ev=PageView&noscript=1" alt=""></noscript>
-${addClinicWhatsApp(p.bodyHtml).replace(/(<form[^>]*data-booking-form[^>]*>)/g, `$1${honeypot}`)}
+${addClinicWhatsApp(p.bodyHtml).replace(/<form([^>]*data-booking-form[^>]*>)/g, `<form data-clarity-mask="true"$1${honeypot}`).replace('<main id="ty"', '<main data-clarity-mask="true" id="ty"')}
 <script>var facelitMailer=${JSON.stringify(mailer)};</script>
 ${contactDock(p.path)}
 <script src="${THEME}/js/site.js"></script>
