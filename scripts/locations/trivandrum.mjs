@@ -158,31 +158,31 @@ const treatments = shell("treatments", `${head("Treatments at Kowdiar", "Skin, H
 
 /* ---------------- Plan finder (kit finder markup, per-image class) ---------------- */
 const F = [
-  { v: "pig", label: "Pigmentation &amp; melasma", img: [A + "black-marks.webp", "Dark patches and pigmentation on the cheek of a woman with brown skin", 1080, 1080], title: "Fading pigmentation and melasma",
+  { v: "pig", label: "Pigmentation &amp; melasma", img: ["/wp-content/uploads/2026/12/melasma-pigmentation-indian-skin.webp", "Indian woman with melasma, brown pigmentation patches on her cheeks, a concern treated with Cosmelan peels, PicoCare laser and glutathione IV at Facelit Trivandrum", 1200, 904], title: "Fading pigmentation and melasma",
     text: "Kowdiar is the only Facelit clinic with the PicoCare 450 laser, the machine we rely on most for melasma, sun spots and stubborn tan. Most plans pair it with a peel and a strict sunscreen routine, because Trivandrum's sun undoes results quickly.",
     now: "Consultation and a test spot, then laser toning every 2 to 4 weeks", event: "Start about 3 months ahead: peel first, laser toning after, nothing new in the final 2 weeks",
     sessions: "4 to 10", combine: "Cosmelan peel, glutathione IV, prescription creams", link: ["/pico-450-laser/", "About PicoCare 450 laser"] },
-  { v: "glow", label: "Dull skin &amp; glow", img: [A + "FACIAL12-scaled-1.webp", "Woman having a clinical medi-facial mask applied at a skin clinic", 1600, 1600], title: "Getting your glow back",
+  { v: "glow", label: "Dull skin &amp; glow", img: ["/wp-content/uploads/2026/12/dull-tanned-skin-indian-woman.webp", "Indian woman checking dull, tanned, uneven skin in a mirror, helped by a medi-facial, HydraFacial, skin boosters or glutathione IV at Facelit Trivandrum", 1200, 904], title: "Getting your glow back",
     text: "The visit Trivandrum books most. A HydraFacial or medi-facial clears congested pores and hydrates skin worn out by sun, sweat and long hours in air-conditioning, and you can go straight back to work.",
     now: "HydraFacial Elite or a Glow medi-facial, done the same day", event: "A brightening peel 3 to 4 weeks before, then a HydraFacial 3 to 5 days before the day",
     sessions: "1 before an event, then monthly", combine: "Glutathione IV, exosomes, skin boosters", link: ["/hydrafacial-treatments/", "About HydraFacial"] },
-  { v: "acne", label: "Acne &amp; scars", img: [B + "256-r.webp", "Doctor treating acne scars on an Indian woman's cheek with an MNRF handpiece", 1080, 1080], title: "Clearing acne, then the marks and scars",
+  { v: "acne", label: "Acne &amp; scars", img: ["/wp-content/uploads/2026/12/acne-pimples-marks-indian-skin.webp", "Young Indian woman with active acne, pimples and dark acne marks on her cheek, treated with acne peels and prescriptions, then CO2 laser or MNRF for scars at Facelit Trivandrum", 1200, 904], title: "Clearing acne, then the marks and scars",
     text: "Humid weather keeps oily skin busy all year. We settle active breakouts first with medical peels, cold plasma and prescriptions, then treat the dark marks and pitted scars they leave behind.",
     now: "Anti-acne peels and cold plasma sessions, with prescription care", event: "Begin 2 to 3 months ahead, because scar lasers need time to heal between sessions",
     sessions: "4 to 6 for acne, 3 to 5 for scars", combine: "CO2 laser or MNRF for scars, HydraFacial", link: ["/acne-scar-treatment-in-trivandrum/", "Acne scar treatment in Trivandrum"] },
-  { v: "hair", label: "Hair fall &amp; thinning", img: [A + "hair-after-scaled-1.webp", "Thick, even hair at the parting of an Indian man after hair fall treatment", 1920, 2560], title: "Stopping hair fall and thinning",
+  { v: "hair", label: "Hair fall &amp; thinning", img: ["/wp-content/uploads/2026/12/hair-thinning-crown-indian-man.webp", "Indian man showing hair thinning and hair fall at the crown, a concern treated with GFC, PRP, QR678 and exosome hair treatments at Facelit Trivandrum", 1200, 904], title: "Stopping hair fall and thinning",
     text: "Stress, crash diets, thyroid problems, PCOS, new motherhood and the long monsoon all show up as hair fall. The doctor checks your scalp and may ask for blood tests before suggesting a plan.",
     now: "Scalp check and blood tests, then PRP, GFC or QR678 sessions", event: "Start 4 to 6 months ahead, because new growth takes time to show",
     sessions: "4 to 8, about a month apart", combine: "Scalp peel, exosomes, nutrition advice", link: ["/best-hair-treatments/", "All hair treatments"] },
-  { v: "lhr", label: "Unwanted hair", img: [M + "gentlemax-pro-machine.webp", "Candela GentleMax Pro laser hair reduction machine at Facelit Kowdiar", 355, 830], cls: "cp-img cp-img--43 tv-contain", title: "Reducing unwanted hair for good",
+  { v: "lhr", label: "Unwanted hair", img: ["/wp-content/uploads/2026/12/unwanted-facial-hair-upper-lip-chin-woman.webp", "Indian woman with unwanted facial hair on the upper lip and chin, often linked to PCOS, treated with laser hair reduction for brown skin at Facelit Trivandrum", 1200, 904], title: "Reducing unwanted hair for good",
     text: "Upper lip, chin, underarms or full body. We use the Candela GentleMax Pro and InMode Optimas, with settings chosen for brown skin and your hair type. Facial hair linked to PCOS gets a medical check too.",
     now: "A patch test, then your first session; repeat every 4 to 6 weeks", event: "Start about 6 months ahead to finish most sessions before the day",
     sessions: "6 to 8", combine: "PCOS and hormone check if needed", link: ["/laser-hair-reduction/", "About laser hair reduction"] },
-  { v: "tags", label: "Skin tags &amp; warts", img: [A + "about-hero.webp", "Facelit doctor examining a patient's skin during a consultation in Trivandrum", 1151, 768], title: "Removing skin tags, warts and moles",
+  { v: "tags", label: "Skin tags &amp; warts", img: ["/wp-content/uploads/2026/12/skin-tags-warts-neck-indian-skin.webp", "Skin tags and small warts on the neck of an Indian woman, usually removed in a single short visit at Facelit Trivandrum", 1200, 904], title: "Removing skin tags, warts and moles",
     text: "Small growths on the neck, underarms and face are common and quick to remove. The doctor checks each one first, then removes it with radiofrequency cautery after numbing the area.",
     now: "Cautery in a single visit for most small tags and warts", event: "Have them removed at least 2 weeks before, so the small scabs can heal",
     sessions: "Usually 1", combine: "A full skin check, scar care afterwards", link: ["/skin-tag-removal-trivandrum-cautery-treatment/", "Skin tag removal in Trivandrum"] },
-  { v: "wt", label: "Weight &amp; belly fat", img: [A + "obesity-weight-management-hero-1.webp", "Fit, smiling Indian woman holding a glass of water after a weight management programme", 1769, 1180], title: "Losing weight with a doctor's help",
+  { v: "wt", label: "Weight &amp; belly fat", img: ["/wp-content/uploads/2026/12/belly-fat-weight-concern-indian-woman.webp", "Indian woman measuring her waist over belly fat and weight gain, helped by a doctor-led weight loss plan, CM Slim body contouring and nutrition counselling at Facelit Trivandrum", 1200, 904], title: "Losing weight with a doctor's help",
     text: "We start with an InBody 380 scan that shows fat, muscle and visceral fat. The doctor looks for causes such as PCOS, thyroid or insulin resistance, then builds a plan around the food you actually eat in Kerala.",
     now: "InBody scan and a doctor review, then your plan the same week", event: "Start 3 to 6 months ahead for steady, safe weight loss",
     sessions: "Reviews every 2 to 4 weeks", combine: "CM Slim for stubborn belly fat, nutrition counselling", link: ["/medical-weight-management/", "About medical weight management"] },
@@ -421,7 +421,7 @@ const why = shell("why", `
  <div class="lg:sticky lg:top-28 lg:self-start">
  <p class="cp-eyebrow">Why Facelit Kowdiar</p>
  <h2 class="cp-h2 font-serif">Why Trivandrum Chooses Our Kowdiar Clinic</h2>
- ${k.img(A + "contact-hero.webp", "Facelit receptionist welcoming a patient at the clinic front desk", 1746, 1164, "cp-img cp-img--wide")}
+ ${k.img("/wp-content/uploads/2026/12/dermatologist-consultation-kerala-clinic.webp", "Facelit doctor examining an Indian patient's skin during a consultation at the Trivandrum skin and hair clinic", 1200, 800, "cp-img cp-img--wide")}
  </div>
  ${k.whyList([
    ["Our flagship, with every machine", "Kowdiar has the full Facelit range, including PicoCare 450, CO2 laser, Vivace MNRF, Ultraformer III, CM Slim and InBody, so you don't need to go elsewhere for advanced care."],

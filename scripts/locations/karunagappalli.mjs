@@ -156,27 +156,27 @@ const treatments = shell("treatments", `${head("Treatments in Karunagappally", "
 
 /* ---------------- Plan finder ---------------- */
 const F = [
-  { v: "pig", label: "Pigmentation &amp; melasma", img: [A + "black-marks.webp", "Dark patches and pigmentation on the cheek of a woman with brown skin", 1080, 1080], title: "Fading pigmentation and melasma",
+  { v: "pig", label: "Pigmentation &amp; melasma", img: ["/wp-content/uploads/2026/12/melasma-pigmentation-indian-skin.webp", "Indian woman with melasma, brown pigmentation patches on her cheeks, a concern treated with Cosmelan, depigmentation peels and carbon laser at Facelit Karunagappally", 1200, 904], title: "Fading pigmentation and melasma",
     text: "The concern we see most along the Kollam coast. Sun and salt air darken melasma and tan quickly, so most plans pair Cosmelan or depigmentation peels with laser sessions and a strict sunscreen routine.",
     now: "Consultation, then a depigmentation peel or Cosmelan in the first weeks", event: "Start about 3 months ahead, and nothing new in the final 2 weeks",
     sessions: "4 to 8", combine: "Carbon laser, glutathione IV, prescription creams", link: ["/best-treatment-for-melasma-on-face/", "Pigmentation treatment in Karunagappally"] },
-  { v: "glow", label: "Dull skin &amp; glow", img: [A + "FACIAL12-scaled-1.webp", "Woman having a clinical medi-facial mask applied at a skin clinic", 1600, 1600], title: "Getting your glow back",
+  { v: "glow", label: "Dull skin &amp; glow", img: ["/wp-content/uploads/2026/12/dull-tanned-skin-indian-woman.webp", "Indian woman checking dull, tanned, uneven skin in a mirror, helped by a medi-facial, HydraFacial, skin boosters or glutathione IV at Facelit Karunagappally", 1200, 904], title: "Getting your glow back",
     text: "The visit Karunagappally books most. A medi-facial or hydra facial clears congested pores and hydrates skin worn out by sun, sweat and travel, and you can go straight back to your day.",
     now: "A Glow medi-facial or hydra facial, done the same day", event: "A brightening peel 3 to 4 weeks before, then a hydra facial 3 to 5 days before the day",
     sessions: "1 before an event, then monthly", combine: "Carbon laser peel, glutathione IV, skin boosters", link: ["/hydrafacial-treatments/", "Hydra facial in Karunagappally"] },
-  { v: "acne", label: "Acne &amp; scars", img: [B + "256-r.webp", "Doctor treating acne scars on an Indian woman's cheek", 1080, 1080], title: "Clearing acne, then the marks and scars",
+  { v: "acne", label: "Acne &amp; scars", img: ["/wp-content/uploads/2026/12/acne-pimples-marks-indian-skin.webp", "Young Indian woman with active acne, pimples and dark acne marks on her cheek, treated with acne peels, prescriptions and MNRF for scars at Facelit Karunagappally", 1200, 904], title: "Clearing acne, then the marks and scars",
     text: "Humid weather keeps oily skin busy all year. We settle active breakouts first with medical peels and prescriptions, then treat the dark marks and scars they leave behind.",
     now: "Anti-acne or Black Peel sessions, with prescription care", event: "Begin 2 to 3 months ahead, because scar treatments need time to heal between sessions",
     sessions: "4 to 6 for acne, 3 to 4 for scars", combine: "MNRF or microneedling for scars, carbon laser peel", link: ["/chemical-peel-treatment/", "Chemical peels in Karunagappally"] },
-  { v: "hair", label: "Hair fall &amp; thinning", img: [A + "hair-after-scaled-1.webp", "Thick, even hair at the parting of an Indian man after hair fall treatment", 1920, 2560], title: "Stopping hair fall and thinning",
+  { v: "hair", label: "Hair fall &amp; thinning", img: ["/wp-content/uploads/2026/12/hair-thinning-crown-indian-man.webp", "Indian man showing hair thinning and hair fall at the crown, a concern treated with GFC, PRP, QR678 and exosome hair treatments at Facelit Karunagappally", 1200, 904], title: "Stopping hair fall and thinning",
     text: "Stress, crash diets, thyroid problems, PCOS, new motherhood, hard water and the long monsoon all show up as hair fall. The doctor checks your scalp and may ask for blood tests before suggesting a plan.",
     now: "Scalp check and blood tests, then GFC, PRP or QR678 sessions", event: "Start 4 to 6 months ahead, because new growth takes time to show",
     sessions: "4 to 8, about a month apart", combine: "Scalp peel, exosomes, nutrition advice", link: ["/best-hair-treatments/", "Hair treatment in Karunagappally"] },
-  { v: "lhr", label: "Unwanted hair", img: [B + "733-lhr-4.webp", "Laser hair reduction on the leg at a Facelit clinic", 1080, 1080], title: "Reducing unwanted hair for good",
+  { v: "lhr", label: "Unwanted hair", img: ["/wp-content/uploads/2026/12/unwanted-facial-hair-upper-lip-chin-woman.webp", "Indian woman with unwanted facial hair on the upper lip and chin, often linked to PCOS, treated with laser hair reduction for brown skin at Facelit Karunagappally", 1200, 904], title: "Reducing unwanted hair for good",
     text: "Upper lip, chin, underarms or full body. Settings are chosen for brown skin and your hair type, and facial hair linked to PCOS gets a medical check too.",
     now: "A patch test, then your first session; repeat every 4 to 6 weeks", event: "Start about 6 months ahead to finish most sessions before the day",
     sessions: "6 to 8", combine: "PCOS and hormone check if needed", link: ["/laser-hair-reduction/", "Laser hair reduction in Karunagappally"] },
-  { v: "age", label: "Wrinkles &amp; sagging", img: [A + "anti-aging-after-scaled-1.webp", "Indian woman with smooth, firm skin after anti-ageing treatment", 1920, 2560], title: "Softening lines and lifting sagging skin",
+  { v: "age", label: "Wrinkles &amp; sagging", img: ["/wp-content/uploads/2026/12/wrinkles-ageing-skin-indian-woman.webp", "Indian woman in her late 40s with forehead lines, crow's feet and loose skin, treated with anti-wrinkle injections, Profhilo, HIFU and threads at Facelit Karunagappally", 1200, 904], title: "Softening lines and lifting sagging skin",
     text: "Forehead lines, crow's feet, a softer jawline or thin, crepey skin. The doctor looks at your face as a whole and suggests the smallest change that will make a visible difference.",
     now: "Anti-wrinkle injections or a skin booster, often on the same day", event: "Injections 2 to 3 weeks before; HIFU or threads 2 to 3 months before",
     sessions: "Usually 1 to 3", combine: "Profhilo, PDRN, HIFU, thread lift", link: ["/anti-aging-treatments/", "Anti-ageing treatments"] },
@@ -352,7 +352,7 @@ const why = shell("why", `
  <div class="lg:sticky lg:top-28 lg:self-start">
  <p class="cp-eyebrow">Why Facelit Karunagappally</p>
  <h2 class="cp-h2 font-serif">Why Kollam Chooses Our Karunagappally Clinic</h2>
- ${k.img(B + "Asset-6-2.webp", "Facelit doctor talking with a patient during a relaxed consultation", 604, 403, "cp-img cp-img--wide")}
+ ${k.img("/wp-content/uploads/2026/12/dermatologist-consultation-kerala-clinic.webp", "Facelit doctor examining an Indian patient's skin during a consultation at the Karunagappally skin and hair clinic", 1200, 800, "cp-img cp-img--wide")}
  </div>
  ${k.whyList([
    ["Close to home", "No need to drive to Trivandrum or Kochi. We are in the middle of Karunagappally, a short trip from Oachira, Chavara, Sasthamkotta and Kayamkulam."],
