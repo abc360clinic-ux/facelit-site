@@ -214,7 +214,7 @@ if(c){wa.lastChild.nodeValue=" WhatsApp Facelit "+c.label;call.lastChild.nodeVal
 qa("[data-ty-clwa]").forEach(function(a){var k=C[a.getAttribute("data-fx-loc")];if(k)a.href="https://wa.me/"+k.num+"?text="+encodeURIComponent(msg.replace(/^Hi Facelit [^!]+!/,"Hi Facelit "+k.label+"!"))});
 if(c){var mine=q('[data-ty-cl="'+L.loc+'"]');if(mine){mine.classList.add("is-mine");mine.parentNode.prepend(mine)}
 var h=q("[data-ty-clh]");if(h)h.textContent="Your Facelit clinic, and our other two";
-if(/medifacials-/.test(L.src||"")){if(h)h.textContent="Your Facelit clinic";qa("[data-ty-cl]").forEach(function(a){if(a!==mine)a.hidden=true,a.style.display="none"});
+if(/(medifacials|glp1)-/.test(L.src||"")){if(h)h.textContent="Your Facelit clinic";qa("[data-ty-cl]").forEach(function(a){if(a!==mine)a.hidden=true,a.style.display="none"});
 var sp=q("[data-ty-where]");if(sp)sp.textContent="at our "+c.label+" clinic";
 d.querySelectorAll(".footer-clinics__item").forEach(function(li){if(li.innerHTML.indexOf("tel:+"+c.num)<0)li.style.display="none"})}}
 var txt=(t+" "+(L.r||"")+" "+(L.src||"")+" "+location.search).toLowerCase(),cat="skin";

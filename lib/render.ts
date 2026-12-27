@@ -1,4 +1,4 @@
-import { CLINICS, clinicSchema } from "./clinics";
+import { AD_PAGE, CLINICS, clinicSchema } from "./clinics";
 import { addClinicWhatsApp, clinicNumbers, contactDock } from "./contact-dock";
 import type { Page } from "./pages";
 
@@ -24,7 +24,7 @@ const clarityJs = `if(/(^|\\.)facelit\\.in$/.test(location.hostname))(function(c
 const THEME = "/wp-content/themes/facelit/assets";
 const mailer = { bookingUrl: "/api/booking/", whatsappGoUrl: "/api/whatsapp-go/", callGoUrl: "/api/call-go/", thankYouUrl: "/thank-you/", clinicNumbers };
 // ad landing pages carry only their own clinic's number
-const mailerFor = (path: string) => (path.startsWith("/medifacials/")
+const mailerFor = (path: string) => (AD_PAGE.test(path)
   ? { ...mailer, clinicNumbers: Object.fromEntries(Object.entries(clinicNumbers).filter(([k]) => path.includes(k.toLowerCase().slice(0, 9)))) } : mailer);
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const meta = (attr: string, k: string, v?: string | null) => (v ? `<meta ${attr}="${k}" content="${esc(v)}">` : "");

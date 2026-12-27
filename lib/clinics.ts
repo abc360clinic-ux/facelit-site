@@ -1,5 +1,7 @@
 // Source: address/phone on the live /locations/* pages. No geo/hours: not published on the live site.
 const site = "https://facelit.in";
+/** Google Ads landing pages (scripts/ads/shared.mjs): one clinic each, no menu. */
+export const AD_PAGE = /^\/(medifacials|glp1)\//;
 export const CLINICS = [
   { slug: "trivandrum", name: "Facelit Skin, Hair & Wellness Clinic – Kowdiar, Thiruvananthapuram", phone: "+917356657222",
     street: "C 10, Jawahar Nagar, Kowdiar", city: "Thiruvananthapuram", zip: "695003" },

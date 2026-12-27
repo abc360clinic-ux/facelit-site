@@ -1,10 +1,12 @@
 (function(){
 var root=document.getElementById("mf"),$=function(s,r){return (r||root).querySelector(s)},all=function(s,r){return [].slice.call((r||root).querySelectorAll(s))};
-var smooth=matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",dlg=$("#mf-dlg"),popup=$("form",dlg),main=$("#book form"),BASE="MediFacials";
+var smooth=matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",dlg=$("#mf-dlg"),popup=$("form",dlg),main=$("#book form"),BASE=root.dataset.base;
 /* lead forms: step 1 concern, step 2 contact details; site.js then sends them */
 function picked(f){return f.querySelector("[name=regarding]:checked")}
 function treat(f,t){f.elements.treatment.value=t||BASE}
 function step(f,n){var c=picked(f),t=f.elements.treatment.value;if(!c)n=1;f.classList.toggle("two",n===2);if(c)$(".picked span",f).textContent=f.note||(t!==BASE?t:c.value);$(".fmsg",f).textContent=""}
+/* everything beyond name, phone and concern goes into the lead's message */
+function details(f){var E=f.elements,b=root.dataset.bmi;return [f.note?"Concerns: "+f.note:"",E.target&&E.target.value?"Wants to lose: "+E.target.value:"",E.area&&E.area.value.trim()?"Area: "+E.area.value.trim():"",b?"BMI: "+b:""].filter(Boolean).join(" | ")}
 function wire(f){var m=$(".fmsg",f),E=f.elements;
 function next(){if(!picked(f)){m.textContent="Please select a concern.";return}step(f,2);E.name.focus({preventScroll:f===main})}
 all(".opt",f).forEach(function(o){o.addEventListener("click",function(e){if(e.target.tagName==="INPUT"&&e.detail>0){treat(f);f.note="";setTimeout(next,160)}})});
@@ -17,7 +19,9 @@ if(f.dataset.submitting==="1")return;
 if(!f.classList.contains("two")){stop();return next()}
 var name=E.name.value.trim(),d=E.phone.value.replace(/\D/g,""),ok=d.length>=10&&d.length<=13;
 E.name.setAttribute("aria-invalid",!name);E.phone.setAttribute("aria-invalid",!ok);
-if(!name||!ok||!E.consent.checked){stop();m.textContent=!name?"Please enter your name.":!ok?"Please enter a valid mobile number.":"Please tick the consent box.";(!name?E.name:!ok?E.phone:E.consent).focus()}
+if(!name||!ok||!E.consent.checked){stop();m.textContent=!name?"Please enter your name.":!ok?"Please enter a valid mobile number.":"Please tick the consent box.";(!name?E.name:!ok?E.phone:E.consent).focus();return}
+var h=E.message;if(!h){h=document.createElement("input");h.type="hidden";h.name="message";f.appendChild(h)}
+h.value=details(f);
 },true)}
 wire(main);wire(popup);
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-mf-open]");if(!a)return;
@@ -25,8 +29,6 @@ if(!dlg.showModal){main.scrollIntoView();return}
 var c=a.dataset.concern||"";treat(popup,a.dataset.treat);popup.note="";popup.dataset.submitting="0";
 if("tags" in a.dataset){var on=all(".tags [aria-pressed=true]"),u=on.map(function(x){return x.dataset.tag}).filter(function(x,i,s){return s.indexOf(x)===i});
 if(on.length){c=u.length===1?u[0]:"Not sure, need a doctor’s advice";popup.note=on.map(function(x){return x.textContent.replace("?","")}).join(", ")}}
-var h=popup.elements.message;if(!h){h=document.createElement("input");h.type="hidden";h.name="message";popup.appendChild(h)}
-h.value=popup.note?"Concerns: "+popup.note:"";
 if(c)all("[name=regarding]",popup).forEach(function(r){r.checked=r.value===c});
 step(popup,2);dlg.showModal();dlg.scrollTop=0});
 $(".x",dlg).onclick=function(){dlg.close()};dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
