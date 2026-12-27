@@ -24,9 +24,23 @@ const CLINICS = [
     query: "Facelit Skin Hair & Wellness Clinic Guruvayur" },
 ];
 
-// header and footer come from a live page, so they stay the same as the rest of the site
+// Landing pages: no site menu, just the logo and one button. The footer comes from a live page (so it matches the
+// rest of the site) but keeps only this page's clinic, and its logo and clinic name are not links.
 const shell = JSON.parse(readFileSync(pageFile("locations__trivandrum"), "utf8"));
-const before = shell.bodyHtml.slice(0, shell.bodyHtml.indexOf("<main")), after = shell.bodyHtml.slice(shell.bodyHtml.indexOf("</main>") + 7);
+const top = shell.bodyHtml.slice(0, shell.bodyHtml.indexOf("<header")), foot = shell.bodyHtml.slice(shell.bodyHtml.indexOf("</main>") + 7);
+const LOGO = '<img src="/wp-content/themes/facelit/assets/facelit-logo.svg" alt="Facelit" width="200" height="63">';
+const footer = (c) => {
+  const items = foot.match(/<li class="footer-clinics__item">[^]*?<\/li>/g) ?? [];
+  const mine = items.filter((li) => li.includes(`tel:${c.tel}"`));
+  if (items.length !== 3 || mine.length !== 1) throw new Error("footer clinic list changed: " + c.slug);
+  let html = foot;
+  items.forEach((li) => { if (li !== mine[0]) html = html.replace(li, ""); });
+  html = html.replace(/<a href="\/locations\/[^"]*" class="footer-clinics__name">\s*([^<]*?)\s*<svg[^]*?<\/a>/, '<p class="footer-clinics__name">$1</p>')
+    .replace(">Clinics</p>", ">Clinic</p>").replace("Same care at every Facelit outlet.", "Visit us")
+    .replace(/<a href="\/" class="([^"]*)" aria-label="Facelit">([^]*?)<\/a>/, '<span class="$1">$2</span>');
+  if (/\/locations\/|every Facelit outlet|href="\/"/.test(html)) throw new Error("footer still links away: " + c.slug);
+  return html;
+};
 const indexUrl = new URL("../../content/index.json", import.meta.url);
 const index = JSON.parse(readFileSync(indexUrl, "utf8"));
 
@@ -40,7 +54,7 @@ for (const c of CLINICS) {
     head: { title, description, robots: "noindex, follow, max-image-preview:large", canonical: url,
       og: { locale: "en_US", type: "website", title, description, url, site_name: "Facelit", image },
       tw: { card: "summary_large_image", title, description, image }, jsonld: [] },
-    bodyHtml: `${before}<main id="mf"><style>${css}</style>\n${body(c)}\n<script>${js}</script></main>${after}`,
+    bodyHtml: `${top}<main id="mf"><style>${css}</style>\n<header class="lp"><div class="wrap">${LOGO}<button type="button" class="mbtn sm" data-mf-open>Talk to an Expert</button></div></header>\n${body(c)}\n<script>${js}</script></main>${footer(c)}`,
   };
   writeFileSync(pageFile(`medifacials__${c.slug}`), JSON.stringify(page));
   if (!index.includes(path)) index.push(path);

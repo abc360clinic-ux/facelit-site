@@ -163,9 +163,16 @@ const minify = (s: string) => s.replace(/\n/g, "");
 /** Markup, styles and script for the dock and its popup; `path` preselects the clinic on location pages. */
 export function contactDock(path: string): string {
   const here = clinics.find((c) => c.match.test(path));
-  const locs = clinics.map((c) => `<label class="fx-loc"><input type="radio" name="location" value="${c.value}" data-n="${c.num}" data-label="${c.label}" data-msg="${attr(template(c))}"${c === here ? " checked" : ""}><span class="fx-pin">${ICON_PIN}</span><span><b>${c.label}</b><small>${c.area}</small></span><span class="fx-tick" aria-hidden="true"></span></label>`).join("");
+  // Ad landing pages (/medifacials/<clinic>/) are about one clinic, so the popup offers only that one, already chosen.
+  const only = path.startsWith("/medifacials/") ? here : undefined;
+  const single = (s: string) => (only ? s
+    .replace(/Choose your nearest clinic and leave your number\./g, "Leave your name and number.")
+    .replace("Choose your nearest clinic and we will open a WhatsApp chat with their team.", `Leave your name and number and we will open a WhatsApp chat with our ${only.label} team.`)
+    .replace(/Call a Facelit clinic/g, `Call Facelit ${only.label}`).replace("Call a clinic", "Call clinic")
+    .replace('<fieldset class="fx-set"><legend>Choose a clinic', '<fieldset class="fx-set"><legend>Your clinic') : s);
+  const locs = (only ? [only] : clinics).map((c) => `<label class="fx-loc"><input type="radio" name="location" value="${c.value}" data-n="${c.num}" data-label="${c.label}" data-msg="${attr(template(c))}"${c === here ? " checked" : ""}><span class="fx-pin">${ICON_PIN}</span><span><b>${c.label}</b><small>${c.area}</small></span><span class="fx-tick" aria-hidden="true"></span></label>`).join("");
   const chips = ["Skin", "Hair", "Laser", "Wellness"].map((t) => `<label class="fx-chip"><input type="radio" name="treatment" value="${t}"><span>${t === "Wellness" ? "Body &amp; weight" : t}</span></label>`).join("");
-  return `<style>${minify(CSS)}</style>
+  return single(`<style>${minify(CSS)}</style>
 <div class="fx-dock" data-fx-dock><button type="button" class="fx-btn fx-btn--call" data-fx-open="call" aria-haspopup="dialog">${ICON_CALL}<span>Call a clinic</span></button><button type="button" class="fx-btn fx-btn--wa" data-fx-open="whatsapp" aria-haspopup="dialog">${ICON_WA}<span>WhatsApp us</span></button></div>
 <dialog id="fx-dlg" class="fx-dlg" aria-labelledby="fx-title" aria-describedby="fx-sub" data-mode="call"><form class="fx-in" novalidate>
 <div class="fx-top"><div class="fx-seg" role="group" aria-label="How would you like to reach us?"><button type="button" data-fx-mode="call" aria-pressed="true">${ICON_CALL}Call</button><button type="button" data-fx-mode="whatsapp" aria-pressed="false">${ICON_WA}WhatsApp</button></div><button type="button" class="fx-x" data-fx-close aria-label="Close"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
@@ -178,7 +185,7 @@ export function contactDock(path: string): string {
 <p class="fx-status" role="status" aria-live="polite" data-fx-status></p>
 <p class="fx-note">We only use your details to help with your enquiry.</p>
 </form></dialog>
-<script>${JS}</script>`;
+<script>${JS}</script>`);
 }
 
 const PHONE_LINK = /<a href="tel:\+(\d{12})" class="(footer-clinics__phone btn-press|loc-card__phone|lc-btn|shrink-0 font-medium text-forest)">[\s\S]*?<\/a>/g;

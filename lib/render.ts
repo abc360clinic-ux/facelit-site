@@ -23,6 +23,9 @@ const CLARITY = "ps4ffzqy4m";
 const clarityJs = `if(/(^|\\.)facelit\\.in$/.test(location.hostname))(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){if(arguments[0]==="start"&&arguments[1])arguments[1].drop=["text"];(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","${CLARITY}");`;
 const THEME = "/wp-content/themes/facelit/assets";
 const mailer = { bookingUrl: "/api/booking/", whatsappGoUrl: "/api/whatsapp-go/", callGoUrl: "/api/call-go/", thankYouUrl: "/thank-you/", clinicNumbers };
+// ad landing pages carry only their own clinic's number
+const mailerFor = (path: string) => (path.startsWith("/medifacials/")
+  ? { ...mailer, clinicNumbers: Object.fromEntries(Object.entries(clinicNumbers).filter(([k]) => path.includes(k.toLowerCase().slice(0, 9)))) } : mailer);
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const meta = (attr: string, k: string, v?: string | null) => (v ? `<meta ${attr}="${k}" content="${esc(v)}">` : "");
 
@@ -68,7 +71,7 @@ ${lcp ? `<link rel="preload" as="image" href="${esc(lcp)}" fetchpriority="high">
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=${PIXEL}&ev=PageView&noscript=1" alt=""></noscript>
 ${addClinicWhatsApp(p.bodyHtml).replace(/<form([^>]*data-booking-form[^>]*>)/g, `<form data-clarity-mask="true"$1${honeypot}`).replace('<main id="ty"', '<main data-clarity-mask="true" id="ty"')}
-<script>var facelitMailer=${JSON.stringify(mailer)};</script>
+<script>var facelitMailer=${JSON.stringify(mailerFor(p.path))};</script>
 ${contactDock(p.path)}
 <script src="${THEME}/js/site.js"></script>
 ${p.path === "/thank-you/" ? `<script>${conversionJs}</script>` : ""}

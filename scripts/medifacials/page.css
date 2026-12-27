@@ -10,7 +10,8 @@ svg{width:22px;height:22px;flex:none}
 .mbtn:hover{background:#26351f}.mbtn:active{transform:scale(.97)}.mbtn.light{background:#fff;color:var(--g)}.mbtn.light:hover{background:var(--tint)}
 .mid{text-align:center;margin-top:28px}
 /* hero */
-.hero{position:relative;padding-top:94px}
+.lp{position:absolute;inset:0 0 auto;z-index:5;padding-top:14px}.lp .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}.lp img{width:118px;height:auto}.mbtn.sm{min-height:44px;padding:8px 18px;font-size:14px}
+.hero{position:relative;padding-top:72px}
 .hbg{display:block;width:calc(100% - 40px);height:clamp(190px,28svh,260px);margin-inline:20px;border-radius:26px;object-fit:cover;object-position:80% 8%}
 .htxt{position:relative;margin-top:14px}
 .place{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--g2)}.place svg{width:18px;height:18px;color:var(--br)}
@@ -101,7 +102,7 @@ dialog{margin:auto 0 0;width:100%;border-radius:26px 26px 0 0}dialog[open]{anima
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(253,247,239,.94) 20%,rgba(253,247,239,.6) 45%,rgba(253,247,239,0) 65%)}
 .hero .wrap{position:relative;z-index:1}.htxt{margin:0;max-width:600px}h1{font-size:clamp(38px,4.6vw,62px);margin-top:14px}.intro{font-size:18px;max-width:520px;margin:20px 0 28px}.big{width:auto}
 .proof{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:52px}.stats dd{font-size:42px}.stats dt{font-size:15px}.stats{border:0}.checks{margin:0}.marq{margin-top:52px}
-.arrows{display:flex}.slider{gap:18px}.jump{margin-inline:0;padding-inline:3px;flex-wrap:wrap}
+.lp{padding-top:24px}.lp img{width:150px}.arrows{display:flex}.slider{gap:18px}.jump{margin-inline:0;padding-inline:3px;flex-wrap:wrap}
 .doc{grid-template-columns:.85fr 1fr;gap:64px;align-items:center}.dpic img{aspect-ratio:5/6}
 .uniq{grid-template-columns:1fr 1fr}.uniq>img{max-height:none}.uniq>div{padding:64px 56px;align-self:center}
 .seg{display:none}.vgrid{grid-template-columns:1fr 1fr}.vgrid>div{padding:42px 40px}

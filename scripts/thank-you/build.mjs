@@ -213,7 +213,10 @@ wa.href="https://wa.me/"+cl.num+"?text="+encodeURIComponent(msg);call.href="tel:
 if(c){wa.lastChild.nodeValue=" WhatsApp Facelit "+c.label;call.lastChild.nodeValue=" Call Facelit "+c.label;wa.setAttribute("data-fx-loc",L.loc);call.setAttribute("data-fx-loc",L.loc)}
 qa("[data-ty-clwa]").forEach(function(a){var k=C[a.getAttribute("data-fx-loc")];if(k)a.href="https://wa.me/"+k.num+"?text="+encodeURIComponent(msg.replace(/^Hi Facelit [^!]+!/,"Hi Facelit "+k.label+"!"))});
 if(c){var mine=q('[data-ty-cl="'+L.loc+'"]');if(mine){mine.classList.add("is-mine");mine.parentNode.prepend(mine)}
-var h=q("[data-ty-clh]");if(h)h.textContent="Your Facelit clinic, and our other two"}
+var h=q("[data-ty-clh]");if(h)h.textContent="Your Facelit clinic, and our other two";
+if(/medifacials-/.test(L.src||"")){if(h)h.textContent="Your Facelit clinic";qa("[data-ty-cl]").forEach(function(a){if(a!==mine)a.hidden=true,a.style.display="none"});
+var sp=q("[data-ty-where]");if(sp)sp.textContent="at our "+c.label+" clinic";
+d.querySelectorAll(".footer-clinics__item").forEach(function(li){if(li.innerHTML.indexOf("tel:+"+c.num)<0)li.style.display="none"})}}
 var txt=(t+" "+(L.r||"")+" "+(L.src||"")+" "+location.search).toLowerCase(),cat="skin";
 if(/laser.?hair|hair.?(removal|reduction)/.test(txt))cat="skin";
 else if(/hair|scalp|gfc|qr678|bald|crown|hairline/.test(txt))cat="hair";
@@ -271,7 +274,7 @@ const MAIN = `<main id="ty" class="ty relative overflow-x-clip text-ink">
 <div class="ty-doc-b"><span class="ty-eyebrow">Who you'll meet</span>
 <h3 id="ty-doc" class="ty-serif">Dr. Devi KR</h3>
 <p class="ty-cred">MBBS, MD · Consultant Physician – Obesity &amp; Aesthetic Expert<br>Founder &amp; Director, Facelit Aesthetics and Longevity Clinic</p>
-<p>Facelit is led by Dr. Devi KR and a team of specialists across Trivandrum, Karunagappally and Guruvayur, with a focus on aesthetic, cosmetic and lifestyle medicine.</p>
+<p>Facelit is led by Dr. Devi KR and a team of specialists <span data-ty-where>across Trivandrum, Karunagappally and Guruvayur</span>, with a focus on aesthetic, cosmetic and lifestyle medicine.</p>
 <a class="ty-link" href="/about-us/">Read her profile ${I.arrow}</a></div>
 </section>
 </div>
