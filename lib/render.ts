@@ -1,6 +1,7 @@
-import { AD_PAGE, CLINICS, clinicSchema } from "./clinics";
+import { AD_PAGE } from "./clinics";
 import { addClinicWhatsApp, clinicNumbers, contactDock } from "./contact-dock";
 import type { Page } from "./pages";
+import { pageSchema } from "./schema";
 
 const ADS_GTM = "GTM-52QZW95V"; // container auto-created for the new Google Ads account (AW-18637258474)
 const GTM = "GTM-M8L82NNR", GA4 = "G-B8EYSGPS41", PIXEL = "1931994780803861";
@@ -41,8 +42,7 @@ ${contactDock(p.path)}
 /** Full HTML document: no React runtime, so zero hydration cost (this is what keeps Lighthouse mobile >= 90). */
 export function renderPage(p: Page): string {
   const { head: h } = p;
-  const clinic = CLINICS.find((c) => p.path === `/locations/${c.slug}/`);
-  const ld = [...h.jsonld.map((s) => JSON.parse(s)), ...(clinic ? [clinicSchema(clinic)] : p.path === "/" ? CLINICS.map(clinicSchema) : [])];
+  const ld = pageSchema(p);
   // LCP: preload the first eager hero image / video poster inside <main>
   const main = p.bodyHtml.slice(Math.max(0, p.bodyHtml.indexOf("<main")));
   const lcp = main.match(/<video[^>]*\sposter="([^"]+)"/)?.[1] ?? main.match(/<img(?![^>]*loading="lazy")[^>]*\ssrc="([^"]+\.webp)"/)?.[1];
