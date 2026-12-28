@@ -4,6 +4,8 @@ import index from "../content/index.json";
 
 export type Page = {
   path: string; bodyClass: string; bodyHtml: string;
+  /** The page's whole stylesheet. Set = standalone page: no site CSS, site.js or Call/WhatsApp dock (tracking stays). */
+  standaloneCss?: string;
   head: { title: string; description: string | null; robots: string | null; canonical: string | null;
     og: Record<string, string>; tw: Record<string, string>; jsonld: string[] };
 };

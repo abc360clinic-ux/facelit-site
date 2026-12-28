@@ -32,6 +32,12 @@ const meta = (attr: string, k: string, v?: string | null) => (v ? `<meta ${attr}
 // Honeypot: hidden field bots fill and humans never see; /api/* drops the lead silently if it is set.
 const honeypot = '<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">';
 
+/** Page body plus everything the site adds to it: lead-form guards, clinic numbers, Call/WhatsApp dock, site.js. */
+const siteBody = (p: Page) => `${addClinicWhatsApp(p.bodyHtml).replace(/<form([^>]*data-booking-form[^>]*>)/g, `<form data-clarity-mask="true"$1${honeypot}`).replace('<main id="ty"', '<main data-clarity-mask="true" id="ty"')}
+<script>var facelitMailer=${JSON.stringify(mailerFor(p.path))};</script>
+${contactDock(p.path)}
+<script src="${THEME}/js/site.js"></script>`;
+
 /** Full HTML document: no React runtime, so zero hydration cost (this is what keeps Lighthouse mobile >= 90). */
 export function renderPage(p: Page): string {
   const { head: h } = p;
@@ -52,7 +58,7 @@ ${h.canonical ? `<link rel="canonical" href="${esc(h.canonical)}">` : ""}
 ${Object.entries(h.og).map(([k, v]) => meta("property", `og:${k}`, v)).join("\n")}
 ${Object.entries(h.tw).map(([k, v]) => meta("name", `twitter:${k}`, v)).join("\n")}
 ${ld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n")}
-<link rel="stylesheet" href="${THEME}/css/main.css">
+${p.standaloneCss ? `<style>${p.standaloneCss}</style>` : `<link rel="stylesheet" href="${THEME}/css/main.css">`}
 ${lcp ? `<link rel="preload" as="image" href="${esc(lcp)}" fetchpriority="high">` : ""}
 <link rel="icon" href="/wp-content/uploads/2026/07/cropped-facelit-icon-32x32.webp" sizes="32x32">
 <link rel="icon" href="/wp-content/uploads/2026/07/cropped-facelit-icon-192x192.webp" sizes="192x192">
@@ -67,13 +73,10 @@ ${lcp ? `<link rel="preload" as="image" href="${esc(lcp)}" fetchpriority="high">
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${PIXEL}');fbq('track','PageView');</script>
 <script>${clarityJs}</script>
 </head>
-<body class="relative min-h-full bg-cream-deep text-ink antialiased">
+<body${p.standaloneCss ? "" : ' class="relative min-h-full bg-cream-deep text-ink antialiased"'}>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=${PIXEL}&ev=PageView&noscript=1" alt=""></noscript>
-${addClinicWhatsApp(p.bodyHtml).replace(/<form([^>]*data-booking-form[^>]*>)/g, `<form data-clarity-mask="true"$1${honeypot}`).replace('<main id="ty"', '<main data-clarity-mask="true" id="ty"')}
-<script>var facelitMailer=${JSON.stringify(mailerFor(p.path))};</script>
-${contactDock(p.path)}
-<script src="${THEME}/js/site.js"></script>
+${p.standaloneCss ? p.bodyHtml : siteBody(p)}
 ${p.path === "/thank-you/" ? `<script>${conversionJs}</script>` : ""}
 </body>
 </html>`;
