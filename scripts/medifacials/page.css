@@ -32,11 +32,18 @@ h1{margin-top:6px;font-size:clamp(28px,7.9vw,34px);color:var(--g)}
 .arrows{display:none;gap:8px}.arrows button{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--g2);border-radius:50%;color:var(--g2)}.arrows button:hover{background:var(--g2);color:#fff}
 .slider{--gut:max(20px,calc((100vw - 1280px)/2 + 20px));position:relative;display:flex;gap:12px;overflow-x:auto;margin:0;padding:4px var(--gut) 8px;scroll-padding-left:var(--gut);scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .slider::-webkit-scrollbar,.jump::-webkit-scrollbar{display:none}.slider>*{flex:none;scroll-snap-align:start}
-.treat li{width:min(64vw,290px)}
-.treat button{position:relative;display:block;width:100%;padding:0;border-radius:24px;overflow:hidden;background:#d9cfc1;text-align:left}
+/* treatments: 2 boxes at a time on phones (a sliver of the next one shows there are more), 4 centred from 768px */
+.tsec h2{text-align:center}
+.treat{--gap:10px;--peek:18px;gap:var(--gap);padding:4px calc(var(--gap) + var(--peek)) 8px 20px;scroll-padding-left:20px;margin-top:20px}
+.treat li{width:calc((100% - var(--gap))/2)}.treat li:nth-child(even){scroll-snap-align:none}
+.tnav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px}
+.tar{display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--g2);border-radius:50%;color:var(--g2);transition:opacity .2s,background .2s}.tar:disabled{opacity:.3;cursor:default}.tar:not(:disabled):active{background:var(--g2);color:#fff}
+.tdots{display:flex}.tdots button{padding:18px 5px}.tdots button::before{content:"";display:block;width:9px;height:9px;border-radius:9px;background:var(--g2);opacity:.3;transition:width .25s,opacity .25s}.tdots [aria-current]::before{width:28px;opacity:1}
+.tcount{margin-top:4px;text-align:center;font-size:14px;color:var(--mut)}
+.treat button{position:relative;display:block;width:100%;padding:0;border-radius:18px;overflow:hidden;background:#d9cfc1;text-align:left}
 .treat img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .5s}.treat button:hover img{transform:scale(1.04)}
-.treat span{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:64px 14px 14px 18px;background:linear-gradient(transparent,rgba(24,34,22,.92));color:#fff;font:400 21px/1.2 var(--font-serif)}
-.treat i{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--g)}.treat i svg{width:18px;height:18px}
+.treat span{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:104px;padding:44px 10px 12px 12px;background:linear-gradient(transparent,rgba(24,34,22,.92) 75%);color:#fff;font:400 17px/1.15 var(--font-serif)}
+.treat i{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--g)}.treat i svg{width:15px;height:15px}
 /* doctor */
 .doc{display:grid;gap:26px}.dpic{border-radius:28px;overflow:hidden}.dpic img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 12%}
 .kick{color:var(--br);font-weight:500;margin-bottom:4px}
@@ -112,3 +119,10 @@ dialog{margin:auto 0 0;width:100%;border-radius:26px 26px 0 0}dialog[open]{anima
 }
 @media(min-width:768px) and (max-width:1000px){.ben{grid-template-columns:repeat(2,1fr)}.proof{grid-template-columns:1fr;gap:28px}.book{padding:36px;gap:32px;grid-template-columns:1fr 1.1fr}.doc{gap:36px}.uniq>div{padding:40px 32px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.marq{overflow-x:auto}}
+@media(min-width:768px){.treat{--gap:18px;box-sizing:border-box;max-width:1240px;width:calc(100% - 40px);margin:32px auto 0;padding:4px 0 8px;scroll-padding-left:0}
+.treat li{width:calc((100% - 3*var(--gap))/4)}.treat li:nth-child(n){scroll-snap-align:none}.treat li:nth-child(4n+1){scroll-snap-align:start}
+.treat button{border-radius:24px}.tnav{margin-top:22px}.tar:not(:disabled):hover{background:var(--g2);color:#fff}}
+@media(min-width:1024px){.treat span{padding:64px 14px 14px 18px;font-size:22px}.treat i{width:36px;height:36px}.treat i svg{width:18px;height:18px}}
+@media(max-width:1023px){.treat span{inset:0;align-items:flex-end;padding:12px 11px;background:linear-gradient(transparent 45%,rgba(24,34,22,.92));font-size:clamp(13.5px,4.2vw,18px)}.treat i{position:absolute;top:10px;right:10px}}
+/* the Bollywood Facial photo has an old logo in its top corner: crop it out */
+.treat li:nth-child(7) img,.treat li:nth-child(7) button:hover img{transform:scale(1.12);transform-origin:20% 100%}

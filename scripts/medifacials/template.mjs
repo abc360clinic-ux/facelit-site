@@ -64,8 +64,10 @@ export const body = (c) => {
 <ul class="checks"><li>Done with dull, tired skin from Kerala’s humidity, sun &amp; monsoon weather?</li><li>Searching “best medi facial in ${c.city}”? Meet the physician-led team at Facelit, ${c.area}</li><li>HydraFacial, medifacials, chemical peels, microneedling &amp; Pico laser, all under one roof</li></ul></section>
 <div class="marq"><div class="track">${[0, 1].map((i) => `<div${i ? ' aria-hidden="true"' : ""}>${QUOTES.map(([q, n]) => `<span>“${q}” – ${n}</span>`).join("")}</div>`).join("")}</div></div>
 
-<section class="sec"><div class="wrap"><div class="shead"><h2>Our treatments include</h2>${nav("mf-treat", "treatments")}</div></div>
+<section class="sec tsec"><div class="wrap"><h2>Our treatments include</h2></div>
 <ul class="slider treat" id="mf-treat" tabindex="0" aria-label="Treatments">${TREATMENTS.map(([t, i, h, k]) => `<li><button type="button" data-mf-open data-concern="${k}" data-treat="${t}"><img loading="lazy" decoding="async" src="${UP}medifacial-${i}.webp" alt="" width="640" height="${h}"><span>${t}<i>${svg("next")}</i></span></button></li>`).join("")}</ul>
+<div class="tnav"><button type="button" class="tar" data-tgo="-1" aria-label="Previous treatments">${svg("prev")}</button><div class="tdots"></div><button type="button" class="tar" data-tgo="1" aria-label="Next treatments">${svg("next")}</button></div>
+<p class="tcount" aria-live="polite"></p>
 <p class="wrap mid">${cta("Book a Skin Consultation")}</p></section>
 
 <section class="sec"><div class="wrap doc"><div class="dpic"><img loading="lazy" decoding="async" src="/wp-content/uploads/2026/07/devi.webp" alt="Dr. Devi KR, Facelit" width="1143" height="1376"></div>

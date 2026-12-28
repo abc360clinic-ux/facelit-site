@@ -35,6 +35,15 @@ $(".x",dlg).onclick=function(){dlg.close()};dlg.addEventListener("click",functio
 /* concern tags, comparison switch */
 all(".tags button").forEach(function(b){b.onclick=function(){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")}});
 all(".seg button").forEach(function(b){b.onclick=function(){$(".vs").dataset.side=b.dataset.side;all(".seg button").forEach(function(x){x.setAttribute("aria-pressed",x===b)})}});
+/* treatments: pages of 2 (phones) or 4, with dots, arrows and a count */
+(function(){var s=document.getElementById("mf-treat");if(!s)return;var li=[].slice.call(s.children),dots=$(".tdots"),count=$(".tcount"),ar=all("[data-tgo]"),per=0,pages=0,cur=-1;
+function go(i){s.scrollTo({left:li[i*per].offsetLeft-li[0].offsetLeft,behavior:smooth})}
+function show(){var i=Math.min(pages-1,Math.round(s.scrollLeft/((li[1].offsetLeft-li[0].offsetLeft)*per)));if(i===cur)return;cur=i;
+[].forEach.call(dots.children,function(d,n){n===i?d.setAttribute("aria-current","true"):d.removeAttribute("aria-current")});ar[0].disabled=!i;ar[1].disabled=i===pages-1;
+count.textContent="Showing "+(i*per+1)+"–"+Math.min(li.length,(i+1)*per)+" of "+li.length+" treatments"}
+function setup(){var n=matchMedia("(min-width:768px)").matches?4:2;if(n===per)return;per=n;pages=Math.ceil(li.length/per);cur=-1;dots.innerHTML="";
+for(var i=0;i<pages;i++)(function(i){var d=document.createElement("button");d.type="button";d.setAttribute("aria-label","Treatments "+(i*per+1)+" to "+Math.min(li.length,(i+1)*per));d.onclick=function(){go(i)};dots.appendChild(d)})(i);s.scrollLeft=0;show()}
+ar.forEach(function(b){b.onclick=function(){go(Math.max(0,Math.min(pages-1,cur+ +b.dataset.tgo)))}});s.addEventListener("scroll",show,{passive:true});addEventListener("resize",setup);setup()})();
 /* sliders */
 all("[data-slide]").forEach(function(b){b.onclick=function(){var s=document.getElementById(b.dataset.slide);s.scrollBy({left:b.dataset.dir*(s.firstElementChild.offsetWidth+18),behavior:smooth})}});
 all("[data-jump]").forEach(function(j){var s=document.getElementById(j.dataset.jump),bs=all("button",j),lock=0,tm;
