@@ -10,7 +10,7 @@ writeFileSync(new URL("../../content/pages/glp1-trivandrum.json", import.meta.ur
   head: { title, description, robots: "noindex, nofollow", canonical: url,
     og: { locale: "en_US", type: "website", title, description, url, site_name: "Facelit", image },
     tw: { card: "summary_large_image", title, description, image }, jsonld: [] },
-  bodyHtml: `${read("page.html")}<script>${read("page.js")}</script>`,
+  bodyHtml: `${read("page.html")}<script>${read("page.js")}</script>\n<script src="/ad-assets/glp1-trivandrum/lazy-embeds.js" defer></script>`,
 }));
 const indexUrl = new URL("../../content/index.json", import.meta.url), index = JSON.parse(readFileSync(indexUrl, "utf8"));
 if (!index.includes(path)) index.push(path);
