@@ -207,7 +207,7 @@ export function leadForm({ path, treatment, concerns = [] }) {
 export function kitConcerns($) {
   let c = $("[data-finder] .cp-fq").first().find("[data-c]").map((_, b) => $(b).text()).get();
   if (!c.length) for (const id of ["concerns", "match", "face-map", "body-map", "concern", "problem", "stages"]) {
-    c = $(`#${id} [role=tab]`).map((_, b) => $(b).text()).get();
+    c = $(`#${id} [role=tab]`).map((_, b) => $(b).attr("data-full") || $(b).text()).get();
     if (c.length) break;
   }
   return c.map((x) => x.replace(/^\d+\s*[·.]\s*/, "").trim());
