@@ -49,7 +49,7 @@ export function compactMain(main, path = "") {
   //    .cp-fk = box and every ancestor of the heading inside it; .cp-fh = the eyebrow and h2 themselves.
   $main.children("section.cp-anchor").each((_, s) => {
     const $s = $(s), id = $s.attr("id") || "";
-    if (KEEP_OPEN.has(id) || $s.hasClass("cp-folded") || $s.find("[data-finder],[data-peels]").length) return;
+    if (KEEP_OPEN.has(id) || $s.is("[data-open]") || $s.hasClass("cp-folded") || $s.find("[data-finder],[data-peels]").length) return;
     const $h2 = $s.find("h2").length ? $s.find("h2").first() : $s.find("h3").first(); // machine/formula blocks lead with an h3
     if (!$h2.length) return;
     const $box = $h2.closest(".cp-shell").length ? $h2.closest(".cp-shell") : $s.children("div").first();

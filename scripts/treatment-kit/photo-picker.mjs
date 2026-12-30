@@ -1,0 +1,34 @@
+// Photo concern picker for kit pages: photo tiles instead of text tabs, a booking button per concern that pre-selects
+// the concern in the pop-up, and links from a concern to the matching treatment card. Used by scripts/<page>/photos.mjs.
+export const slug = (p, t) => p + "-" + t.toLowerCase().replace(/&amp;|&/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+export const pickerCss = (phoneCols, wideCols) => `
+.pk-pick{display:grid;grid-template-columns:repeat(${phoneCols},minmax(0,1fr));gap:.8rem .5rem}
+.pk-pick .cp-tabnav{display:contents}
+.pk-pick .cp-tabnav button,.pk-ask{display:flex;flex-direction:column;align-items:center;gap:.4rem;padding:0;border:0;border-radius:1rem;background:none;color:var(--cp-forest);font-size:.74rem;line-height:1.2;text-align:center;white-space:normal;text-decoration:none;cursor:pointer}
+.pk-pick .cp-tabnav button[aria-selected="true"]{background:none;color:var(--cp-forest);font-weight:600}
+.pk-pick img,.pk-ask i{display:block;width:100%;max-width:7rem;height:auto;aspect-ratio:1;object-fit:cover;border-radius:.9rem;outline:2px solid transparent;outline-offset:2px;transition:outline-color .2s}
+.pk-pick button[aria-selected="true"] img{outline-color:var(--cp-forest)}
+.pk-pick button:focus-visible img,.pk-ask:focus-visible i{outline-color:var(--cp-accent)}
+.pk-ask i{display:grid;place-items:center;background:var(--cp-forest);color:var(--cp-cream);font-style:normal;font-size:1.6rem}
+.pk-to{white-space:nowrap;text-decoration:none;padding:.5rem .8rem;font-size:12px}
+.pk-to:after{content:" \\2192"}
+.pk-cta{display:flex;align-items:center;justify-content:center;min-height:3rem;margin:1rem 0 .25rem;padding:.7rem 1.4rem;border-radius:999px;background:var(--cp-forest);color:var(--cp-cream);font-size:.92rem;font-weight:500;text-align:center;text-decoration:none}
+.cp-peel-top{align-items:center!important;gap:.75rem!important}
+.cp-peel-top h3{flex:1;min-width:0}
+.pk-thumb{flex:none;width:3.25rem;height:3.25rem;border-radius:999px;object-fit:cover}
+.cp-peel{scroll-margin-top:7rem}
+.cp-peel.pk-on{box-shadow:inset 0 0 0 2px var(--cp-forest)}
+@media(max-width:767px){.pk-thumb{width:2.75rem;height:2.75rem}.cp-peel-top h3{font-size:1.12rem}.cp-peel-top .cp-lvl{font-size:9px;padding:.25rem .5rem}}
+@media(min-width:768px){.pk-pick{grid-template-columns:repeat(${wideCols},minmax(0,1fr));gap:.9rem}.pk-pick .cp-tabnav button,.pk-ask{font-size:.82rem}.pk-cta{display:inline-flex;margin-right:1.25rem}}`.trim();
+export const pickerJs = `(function(){var d=document;
+d.addEventListener('click',function(e){
+ var a=e.target.closest&&e.target.closest('.pk-to');
+ if(a){var c=d.getElementById(a.getAttribute('href').slice(1));if(!c)return;e.preventDefault();
+  var s=c.closest('section'),all=s.querySelector('[data-f="all"]'),more=s.querySelector('[data-showmore]');
+  if(all)all.click();if(c.hidden&&more)more.click();
+  d.querySelectorAll('.pk-on').forEach(function(x){x.classList.remove('pk-on')});c.classList.add('pk-on');
+  var g=c.parentNode;g.scrollLeft+=c.getBoundingClientRect().left-g.getBoundingClientRect().left-16;
+  c.scrollIntoView({block:'center',inline:'nearest'});return}
+ var b=e.target.closest&&e.target.closest('.pk-cta');
+ if(b)setTimeout(function(){d.querySelectorAll('#bk-dlg [name=regarding]').forEach(function(r){if(r.value===b.getAttribute('data-concern'))r.checked=true})},0);
+});})();`;
