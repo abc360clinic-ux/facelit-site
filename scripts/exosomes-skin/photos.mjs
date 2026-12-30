@@ -4,7 +4,7 @@
 import fs from "fs";
 import { fileURLToPath } from "url";
 import { cheerio } from "../treatment-kit/lead-form.mjs";
-import { pickerCss, pickerJs, slug } from "../treatment-kit/photo-picker.mjs";
+import { finderCss, pickerCss, pickerJs, slug } from "../treatment-kit/photo-picker.mjs";
 
 const file = process.argv[2] || fileURLToPath(new URL("../../content/pages/exosomes-skin-treatment.json", import.meta.url));
 const page = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -73,15 +73,7 @@ set($("#p-process-0 img"), N + "dermatologist-consultation-kerala-clinic.webp", 
 set($("#p-process-1 img"), N + "exosome-serum-dropper-cheek.webp", "Doctor applying exosome serum to the skin during a session", 1000, 748);
 set($("#p-process-2 img"), J + "707-skin-care.webp", "Indian woman applying moisturiser after an exosome skin treatment", 1080, 1080);
 
-const css = pickerCss(3, 6) + `
-.xf-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
-.xf-tiles button{display:flex;flex-direction:column;align-items:stretch;gap:.45rem;padding:.35rem .35rem .6rem;border-radius:1rem;font-size:.76rem;line-height:1.25;text-align:center}
-.xf-tiles img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:.75rem}
-.xf-tiles button[aria-pressed="true"]{font-weight:600;box-shadow:0 0 0 2px #d9b48c}
-@media(max-width:767px){.xf-tiles img{aspect-ratio:6/5}}
-@media(max-width:359px){.xf-tiles{gap:.4rem}.xf-tiles button{font-size:.68rem;padding:.25rem .25rem .5rem}}
-@media(min-width:768px){.xf-tiles{grid-template-columns:repeat(6,minmax(0,1fr));gap:.8rem}.xf-tiles button{font-size:.82rem}}
-@media(min-width:768px) and (max-width:1023px){.xf-tiles{gap:.6rem}.xf-tiles button{font-size:.7rem}}`;
+const css = pickerCss(3, 6) + finderCss;
 $("#pk-css,#pk-js").remove();
 $("#finder").prepend(`<style id="pk-css">${css}</style>`);
 $("#concerns").append(`<script id="pk-js">${pickerJs}</script>`);

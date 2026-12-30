@@ -20,6 +20,16 @@ export const pickerCss = (phoneCols, wideCols) => `
 .cp-peel.pk-on{box-shadow:inset 0 0 0 2px var(--cp-forest)}
 @media(max-width:767px){.pk-thumb{width:2.75rem;height:2.75rem}.cp-peel-top h3{font-size:1.12rem}.cp-peel-top .cp-lvl{font-size:9px;padding:.25rem .5rem}}
 @media(min-width:768px){.pk-pick{grid-template-columns:repeat(${wideCols},minmax(0,1fr));gap:.9rem}.pk-pick .cp-tabnav button,.pk-ask{font-size:.82rem}.pk-cta{display:inline-flex;margin-right:1.25rem}}`.trim();
+// Photo tiles for the plan finder: add class xf-tiles to the row of [data-c] chips. Keep the chip text unchanged, the lead form matches on it.
+export const finderCss = `
+.xf-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.xf-tiles button{display:flex;flex-direction:column;align-items:stretch;gap:.45rem;padding:.35rem .35rem .6rem;border-radius:1rem;font-size:.76rem;line-height:1.25;text-align:center}
+.xf-tiles img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:.75rem}
+.xf-tiles button[aria-pressed="true"]{font-weight:600;box-shadow:0 0 0 2px #d9b48c}
+@media(max-width:767px){.xf-tiles img{aspect-ratio:6/5}}
+@media(max-width:359px){.xf-tiles{gap:.4rem}.xf-tiles button{font-size:.68rem;padding:.25rem .25rem .5rem}}
+@media(min-width:768px){.xf-tiles{grid-template-columns:repeat(6,minmax(0,1fr));gap:.8rem}.xf-tiles button{font-size:.82rem}}
+@media(min-width:768px) and (max-width:1023px){.xf-tiles{gap:.6rem}.xf-tiles button{font-size:.7rem}}`;
 export const pickerJs = `(function(){var d=document;
 d.addEventListener('click',function(e){
  var a=e.target.closest&&e.target.closest('.pk-to');
