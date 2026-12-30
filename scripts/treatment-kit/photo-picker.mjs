@@ -42,3 +42,25 @@ d.addEventListener('click',function(e){
  var b=e.target.closest&&e.target.closest('.pk-cta');
  if(b)setTimeout(function(){d.querySelectorAll('#bk-dlg [name=regarding]').forEach(function(r){if(r.value===b.getAttribute('data-concern'))r.checked=true})},0);
 });})();`;
+
+// Hero: treatment photo with a strip under it naming the clinic's device. Needs heroCss on the page.
+const tick = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.5"/></svg>';
+export const heroStrip = ($, o) => {
+  const html = `<img class="hf-pic" src="${o.src}" alt="${o.alt}" width="${o.w}" height="${o.h}" fetchpriority="high"><div class="hf-cap"><p><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2.5l6 2.5v4.5c0 3.8-2.6 6.9-6 8-3.4-1.1-6-4.2-6-8V5z"/><path d="M7.3 10l1.9 1.9 3.6-3.8"/></svg><span><b>${o.title}</b><small>${o.sub}</small></span></p><ul>${o.points.map((x) => `<li>${tick}${x}</li>`).join("")}</ul></div>`;
+  const $m = $(".cp-hero .cp-hero-m"), $d = $(".cp-hero .cp-hero-d");
+  if (!$m.length || !$d.length) throw new Error("Hero not found");
+  $m.replaceWith(`<div class="cp-hero-m hf">${html}</div>`);
+  $d.addClass("hf").html(html);
+};
+export const heroCss = `
+.hf{overflow:hidden}
+div.cp-hero-m.hf{aspect-ratio:auto}
+.hf-pic{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.hf-cap{padding:.7rem .95rem;background:var(--cp-forest);color:var(--cp-cream)}
+.hf-cap p{display:flex;align-items:center;gap:.7rem;margin:0}
+.hf-cap p svg{flex:none;width:1.7rem;height:1.7rem;color:#d9b48c}
+.hf-cap b{display:block;font-size:.95rem;font-weight:500;line-height:1.25}
+.hf-cap small{display:block;margin-top:.1rem;font-size:.78rem;opacity:.85}
+.hf-cap ul{display:none}
+@media(min-width:1024px) and (max-width:1199px){div.cp-hero-m.hf{display:block}.cp-hero-d.hf{display:none}.cp-hero>div:has(.hf){grid-template-columns:minmax(0,1fr)}}
+@media(min-width:1200px){div.cp-hero-m.hf{display:none}.cp-hero>div:has(.hf){grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr)}.cp-hero .cp-hero-in{padding:2.75rem 2.5rem}.cp-hero-d.hf{display:flex;flex-direction:column}.cp-hero-d .hf-pic{flex:1 1 0;min-height:0;aspect-ratio:auto;object-position:60% center}.hf-cap{padding:1.6rem 1.75rem 1.75rem}.hf-cap p svg{width:2.3rem;height:2.3rem}.hf-cap b{font-size:1.2rem}.hf-cap small{font-size:.9rem}.hf-cap ul{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:1.1rem 0 0;padding:1.1rem 0 0;border-top:1px solid rgba(255,255,255,.16);list-style:none;font-size:.86rem}.hf-cap li{display:flex;align-items:center;gap:.4rem}.hf-cap li svg{width:1rem;height:1rem;color:#d9b48c}}`;

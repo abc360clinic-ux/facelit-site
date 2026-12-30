@@ -4,7 +4,7 @@
 import fs from "fs";
 import { fileURLToPath } from "url";
 import { cheerio } from "../treatment-kit/lead-form.mjs";
-import { finderCss, pickerCss, pickerJs, slug } from "../treatment-kit/photo-picker.mjs";
+import { finderCss, heroCss, heroStrip, pickerCss, pickerJs, slug } from "../treatment-kit/photo-picker.mjs";
 
 const file = process.argv[2] || fileURLToPath(new URL("../../content/pages/hydrafacial-treatments.json", import.meta.url));
 const page = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -18,10 +18,7 @@ const thumb = (k, cls = "") => `<img${cls ? ` class="${cls}"` : ""} src="${N}${T
 
 /* hero: treatment with the original handpiece and the HydraFacial Elite machine in view, with a strip naming it.
    "FDA-cleared" is the wording used on the whole page. */
-const tick = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.5"/></svg>';
-const heroPair = () => `<img class="hf-pic" src="${N}original-hydrafacial-elite-treatment-indian-woman.webp" alt="HydraFacial treatment on an Indian woman with the original HydraFacial Elite machine and handpiece" width="1500" height="997" fetchpriority="high"><div class="hf-cap"><p><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2.5l6 2.5v4.5c0 3.8-2.6 6.9-6 8-3.4-1.1-6-4.2-6-8V5z"/><path d="M7.3 10l1.9 1.9 3.6-3.8"/></svg><span><b>Original HydraFacial Elite</b><small>US FDA-cleared device, used at Facelit</small></span></p><ul><li>${tick}Patented vortex tips</li><li>${tick}Single-use tips</li><li>${tick}HydraFacial's own serums</li></ul></div>`;
-need($(".cp-hero .cp-hero-m"), "phone hero").replaceWith(`<div class="cp-hero-m hf">${heroPair()}</div>`);
-need($(".cp-hero .cp-hero-d"), "desktop hero").addClass("hf").html(heroPair());
+heroStrip($, { src: N + "original-hydrafacial-elite-treatment-indian-woman.webp", alt: "HydraFacial treatment on an Indian woman with the original HydraFacial Elite machine and handpiece", w: 1500, h: 997, title: "Original HydraFacial Elite", sub: "US FDA-cleared device, used at Facelit", points: ["Patented vortex tips", "Single-use tips", "HydraFacial's own serums"] });
 
 const CLOSE = [N + "hydrafacial-vortex-handpiece-cheek.webp", "Close-up of the HydraFacial handpiece with its blue vortex tip on an Indian woman's cheek", 1000, 748];
 const ov = $("#overview img");
@@ -80,18 +77,6 @@ set($("#p-process-0 img"), N + "dermatologist-consultation-kerala-clinic.webp", 
 set($("#p-process-1 img"), ...CLOSE);
 set($("#p-process-2 img"), J + "707-skin-care.webp", "Indian woman caring for her glowing skin after a HydraFacial", 1080, 1080);
 
-const heroCss = `
-.hf{overflow:hidden}
-div.cp-hero-m.hf{aspect-ratio:auto}
-.hf-pic{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
-.hf-cap{padding:.7rem .95rem;background:var(--cp-forest);color:var(--cp-cream)}
-.hf-cap p{display:flex;align-items:center;gap:.7rem;margin:0}
-.hf-cap p svg{flex:none;width:1.7rem;height:1.7rem;color:#d9b48c}
-.hf-cap b{display:block;font-size:.95rem;font-weight:500;line-height:1.25}
-.hf-cap small{display:block;margin-top:.1rem;font-size:.78rem;opacity:.85}
-.hf-cap ul{display:none}
-@media(min-width:1024px) and (max-width:1199px){div.cp-hero-m.hf{display:block}.cp-hero-d.hf{display:none}.cp-hero>div:has(.hf){grid-template-columns:minmax(0,1fr)}}
-@media(min-width:1200px){div.cp-hero-m.hf{display:none}.cp-hero>div:has(.hf){grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr)}.cp-hero .cp-hero-in{padding:2.75rem 2.5rem}.cp-hero-d.hf{display:flex;flex-direction:column}.cp-hero-d .hf-pic{flex:1 1 0;min-height:0;aspect-ratio:auto;object-position:60% center}.hf-cap{padding:1.6rem 1.75rem 1.75rem}.hf-cap p svg{width:2.3rem;height:2.3rem}.hf-cap b{font-size:1.2rem}.hf-cap small{font-size:.9rem}.hf-cap ul{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:1.1rem 0 0;padding:1.1rem 0 0;border-top:1px solid rgba(255,255,255,.16);list-style:none;font-size:.86rem}.hf-cap li{display:flex;align-items:center;gap:.4rem}.hf-cap li svg{width:1rem;height:1rem;color:#d9b48c}}`;
 $("#pk-css,#pk-js").remove();
 $("#finder").prepend(`<style id="pk-css">${pickerCss(3, 6) + finderCss + heroCss}</style>`);
 $("#concerns").append(`<script id="pk-js">${pickerJs}</script>`);
