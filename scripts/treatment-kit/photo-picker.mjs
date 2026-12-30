@@ -64,3 +64,19 @@ div.cp-hero-m.hf{aspect-ratio:auto}
 .hf-cap ul{display:none}
 @media(min-width:1024px) and (max-width:1199px){div.cp-hero-m.hf{display:block}.cp-hero-d.hf{display:none}.cp-hero>div:has(.hf){grid-template-columns:minmax(0,1fr)}}
 @media(min-width:1200px){div.cp-hero-m.hf{display:none}.cp-hero>div:has(.hf){grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr)}.cp-hero .cp-hero-in{padding:2.75rem 2.5rem}.cp-hero-d.hf{display:flex;flex-direction:column}.cp-hero-d .hf-pic{flex:1 1 0;min-height:0;aspect-ratio:auto;object-position:60% center}.hf-cap{padding:1.6rem 1.75rem 1.75rem}.hf-cap p svg{width:2.3rem;height:2.3rem}.hf-cap b{font-size:1.2rem}.hf-cap small{font-size:.9rem}.hf-cap ul{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:1.1rem 0 0;padding:1.1rem 0 0;border-top:1px solid rgba(255,255,255,.16);list-style:none;font-size:.86rem}.hf-cap li{display:flex;align-items:center;gap:.4rem}.hf-cap li svg{width:1rem;height:1rem;color:#d9b48c}}`;
+
+// Machine section: picture with numbered dots and labels (.mk), and .mk-more / .mk-modes to fold the long tab block on phones.
+export const machineCss = `
+.mk{flex-wrap:nowrap;gap:1.25rem;padding:3.5rem 1.1rem 1.25rem!important}
+.mk-pic{position:relative;flex:0 0 40%;max-width:190px}
+.cp-mimg .mk-pic img{width:100%;height:auto;max-height:none}
+.mk-pic i,.mk-l li:before{display:grid;place-items:center;width:1.45rem;height:1.45rem;border-radius:999px;background:var(--cp-accent);color:#fff;font:600 .74rem/1 inherit;font-style:normal}
+.mk-pic i{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(255,255,255,.75);font-size:.74rem;font-weight:600}
+.mk-l{flex:1;min-width:0;margin:0;padding:0;list-style:none;counter-reset:mk;display:grid;gap:1.1rem}
+.mk-l li{counter-increment:mk}
+.mk-l li:before{content:counter(mk);margin-bottom:.4rem;font-size:.74rem;font-weight:600}
+.mk-l b{display:block;font-weight:500;font-size:.98rem;color:var(--cp-forest)}
+.mk-l span{display:block;margin-top:.15rem;font-size:.82rem;line-height:1.45;color:var(--cp-ink-soft)}
+.mk-more{display:none}
+@media(max-width:767px){#machine .cp-badges{display:none}.mk-more{display:block;width:100%;min-height:3rem;margin-top:1.1rem;border:1px solid rgba(58,77,57,.3);border-radius:999px;background:none;color:var(--cp-forest);font-size:.9rem;font-weight:500;cursor:pointer}.mk-more[aria-expanded="true"]{display:none}.mk-more[aria-expanded="false"]+.mk-modes{display:none}.mk-modes .cp-h3{margin-top:1.5rem!important}}
+@media(min-width:1024px){.mk{gap:1.75rem;padding:4rem 1.75rem 1.75rem!important}}`;

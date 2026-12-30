@@ -5,7 +5,7 @@
 import fs from "fs";
 import { fileURLToPath } from "url";
 import { cheerio } from "../treatment-kit/lead-form.mjs";
-import { pickerCss, pickerJs, slug } from "../treatment-kit/photo-picker.mjs";
+import { machineCss, pickerCss, pickerJs, slug } from "../treatment-kit/photo-picker.mjs";
 
 const file = process.argv[2] || fileURLToPath(new URL("../../content/pages/co2-fractional-laser.json", import.meta.url));
 const page = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -88,20 +88,7 @@ if ($ba.length) $ba.replaceWith(`<div class="cp-gallery">
  <figure><img src="${A}skin-after-1-scaled.webp" alt="Indian woman with smooth, even-looking skin" width="1920" height="2560" class="cp-img" loading="lazy" decoding="async"><figcaption>The goal: smoother, more even skin</figcaption></figure>
  </div><p class="cp-note">Illustrative model images. Results vary by skin type, scar depth and number of sessions.</p>`);
 
-const css = pickerCss(5, 10) + `
-.mk{flex-wrap:nowrap;gap:1.25rem;padding:3.5rem 1.1rem 1.25rem!important}
-.mk-pic{position:relative;flex:0 0 40%;max-width:190px}
-.cp-mimg .mk-pic img{width:100%;height:auto;max-height:none}
-.mk-pic i,.mk-l li:before{display:grid;place-items:center;width:1.45rem;height:1.45rem;border-radius:999px;background:var(--cp-accent);color:#fff;font:600 .74rem/1 inherit;font-style:normal}
-.mk-pic i{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(255,255,255,.75);font-size:.74rem;font-weight:600}
-.mk-l{flex:1;min-width:0;margin:0;padding:0;list-style:none;counter-reset:mk;display:grid;gap:1.1rem}
-.mk-l li{counter-increment:mk}
-.mk-l li:before{content:counter(mk);margin-bottom:.4rem;font-size:.74rem;font-weight:600}
-.mk-l b{display:block;font-weight:500;font-size:.98rem;color:var(--cp-forest)}
-.mk-l span{display:block;margin-top:.15rem;font-size:.82rem;line-height:1.45;color:var(--cp-ink-soft)}
-.mk-more{display:none}
-@media(max-width:767px){#machine .cp-badges{display:none}.mk-more{display:block;width:100%;min-height:3rem;margin-top:1.1rem;border:1px solid rgba(58,77,57,.3);border-radius:999px;background:none;color:var(--cp-forest);font-size:.9rem;font-weight:500;cursor:pointer}.mk-more[aria-expanded="true"]{display:none}.mk-more[aria-expanded="false"]+.mk-modes{display:none}.mk-modes .cp-h3{margin-top:1.5rem!important}}
-@media(min-width:1024px){.mk{gap:1.75rem;padding:4rem 1.75rem 1.75rem!important}}`;
+const css = pickerCss(5, 10) + machineCss;
 $("#pk-css,#pk-js").remove();
 $("#concerns").prepend(`<style id="pk-css">${css}</style>`).append(`<script id="pk-js">${pickerJs}\ndocument.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".mk-more");if(b)b.setAttribute("aria-expanded","true")});</script>`);
 
