@@ -17,8 +17,8 @@ const set = ($img, src, alt, w, h, pos) => { need($img, alt).attr({ src, alt, wi
 const thumb = (k) => `${N}peel-concern-${k}.webp`, thumb2 = (k) => `${N}co2-concern-${k}.webp`;
 const T = { scars: thumb("scars"), pores: thumb("pores"), lines: thumb("lines"), melasma: thumb("melasma"), dull: thumb("dull"), stretch: thumb2("stretch-marks"), injury: thumb2("injury-scar"), rough: thumb2("rough-skin"), tags: thumb2("skin-tags"), loose: thumb2("loose-skin") };
 
-const heroAlt = "CO2 fractional laser treatment in progress on the acne-scarred cheek of an Indian man wearing laser eye shields";
-$("img.cp-hero-m, .cp-hero-d img").each((_, x) => set($(x), N + "co2-fractional-laser-treatment-indian-man.webp", heroAlt, 1500, 998, "78% center"));
+const heroAlt = "Doctor performing CO2 fractional laser treatment on an Indian woman wearing protective eye shields";
+$("img.cp-hero-m, .cp-hero-d img").each((_, x) => set($(x), N + "co2-fractional-laser-treatment-indian-woman.webp", heroAlt, 1500, 998, "78% center"));
 
 const ov = $("#overview img");
 ov.eq(0).attr("alt", "Doctor discussing CO2 fractional laser treatment with an Indian patient");
@@ -79,7 +79,7 @@ if (!$m.find(".mk-modes").length) {
 }
 
 set($("#p-process-0 img"), N + "dermatologist-consultation-kerala-clinic.webp", "Doctor examining an Indian woman's skin before CO2 laser treatment", 1200, 800);
-set($("#p-process-1 img"), N + "co2-laser-handpiece-acne-scars-cheek.webp", "Doctor using a CO2 laser handpiece on acne scars, with eye shields in place", 1000, 749);
+set($("#p-process-1 img"), N + "co2-laser-handpiece-treatment-cheek.webp", "Doctor moving the CO2 laser handpiece over the cheek, with eye shields in place", 1000, 749);
 set($("#p-process-2 img"), J + "707-skin-care.webp", "Indian woman applying cream to her face during CO2 laser aftercare", 1080, 1080);
 
 const $ba = $("#results .cp-ba");
