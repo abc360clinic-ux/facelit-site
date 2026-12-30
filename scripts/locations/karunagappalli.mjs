@@ -68,7 +68,7 @@ const jumpHtml = k.jump([["treatments", "Treatments"], ["finder", "Find your pla
 const info = shell("clinic-info", `
  <div class="tv-info">
  <div class="tv-info-main">
- ${head("Visit us", "Visit Facelit Karunagappally: Address, Timings and Map", "")}
+ ${head("Visit us", "Visit Facelit Aesthetic and Longevity Clinic Karunagappally: Address, Timings and Map", "")}
  <p class="tv-open" data-tv-open><i aria-hidden="true"></i><span>Open all week, 10 am to 6 pm</span></p>
  <dl class="tv-dl">
  <div><dt>${I.pin}Address</dt><dd>${ADDR}</dd></div>

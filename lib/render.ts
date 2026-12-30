@@ -57,7 +57,7 @@ ${meta("name", "robots", h.robots)}
 ${h.canonical ? `<link rel="canonical" href="${esc(h.canonical)}">` : ""}
 ${Object.entries(h.og).map(([k, v]) => meta("property", `og:${k}`, v)).join("\n")}
 ${Object.entries(h.tw).map(([k, v]) => meta("name", `twitter:${k}`, v)).join("\n")}
-${ld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n")}
+${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>` : ""}
 ${p.standaloneCss ? `<style>${p.standaloneCss}</style>` : `<link rel="stylesheet" href="${THEME}/css/main.css">`}
 ${lcp ? `<link rel="preload" as="image" href="${esc(lcp)}" fetchpriority="high">` : ""}
 <link rel="icon" href="/wp-content/uploads/2026/07/cropped-facelit-icon-32x32.webp" sizes="32x32">
