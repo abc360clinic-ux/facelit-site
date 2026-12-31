@@ -1,4 +1,4 @@
-// Shared by /api/booking, /api/whatsapp-go, /api/call-go. Saves each lead to the clinic's Google Sheet and emails it through Resend.
+// Shared by /api/booking, /api/whatsapp-go, /api/call-go. Saves each lead to the clinic's Google Sheet, emails it through Resend and sends it to Optezen.
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const FIELDS = ["formType", "name", "email", "phone", "location", "treatment", "timing", "message", "gender", "regarding",
   "heardAbout", "medicalHistory", "existingConditions", "pastSurgeries", "priorTreatment", "adverseReaction", "source", "pageUrl"] as const;
@@ -15,8 +15,8 @@ export function validate(l: Lead): string {
 }
 
 /**
- * Saves the lead as a row in the clinic's Google Sheet and emails it, in parallel.
- * Returns a lead id; throws only if it was neither saved nor emailed. Honeypot hits are dropped silently.
+ * Saves the lead as a row in the clinic's Google Sheet, emails it and sends it to Optezen, in parallel.
+ * Returns a lead id; throws only if every one of them failed. Honeypot hits are dropped silently.
  */
 export async function sendLead(l: Lead, via = "form"): Promise<string> {
   const id = crypto.randomUUID();
@@ -26,10 +26,10 @@ export async function sendLead(l: Lead, via = "form"): Promise<string> {
     console.log(`[lead · dev, not sent] ${via} ${id}`, l);
     return id;
   }
-  const results = await Promise.allSettled([saveToSheet(l, id, via), emailLead(l, via)]);
+  const results = await Promise.allSettled([saveToSheet(l, id, via), emailLead(l, via), sendToOptezen(l, id)]);
   const failed = results.filter((r): r is PromiseRejectedResult => r.status === "rejected");
   failed.forEach((r) => console.error(r.reason));
-  if (failed.length === results.length) throw new Error("Lead was neither saved to the sheet nor emailed");
+  if (failed.length === results.length) throw new Error("Lead was not saved to the sheet, emailed or sent to Optezen");
   return id;
 }
 
@@ -64,4 +64,20 @@ async function emailLead(l: Lead, via: string): Promise<void> {
     }),
   });
   if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
+}
+
+/** Sends contact details, treatment, clinic and form ID to the Optezen form webhook. Medical-history fields are never sent. */
+async function sendToOptezen(l: Lead, id: string): Promise<void> {
+  const key = process.env.OPTEZEN_KEY;
+  if (!key) throw new Error("OPTEZEN_KEY not set");
+  // Optezen takes only name, phone, email and message, so the rest goes in the message text
+  const message = [l.message, l.treatment && `Treatment: ${l.treatment}`, l.location && `Clinic: ${l.location}`, l.source && `Form: ${l.source}`]
+    .filter(Boolean).join("\n");
+  const res = await fetch("https://optezen.com/api/webhooks/forms/0a5bc691d7244587", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", "Idempotency-Key": id },
+    body: JSON.stringify({ name: l.name, phone: l.phone, email: l.email, message }),
+    signal: AbortSignal.timeout(8000), // the visitor waits for this, so don't let a slow reply hold the form
+  });
+  if (!res.ok) throw new Error(`Optezen lead failed ${res.status}`);
 }
