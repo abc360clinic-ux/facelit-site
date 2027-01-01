@@ -29,6 +29,12 @@ g = Image.open(A + "glp-hero.webp").convert("RGB").crop((0, 0, 1065, 1000)); c =
 save(ImageChops.multiply(c, Image.new("RGB", c.size, "#f5ecdf")), "confident-fit-indian-woman-measuring-waist", 86)
 # tiles
 T = {
+ "bxforehead": ("2026/12/botox-for-forehead-lines-indian-woman", .5, .5, 1),
+ "bxfrown": ("2026/12/botox-for-frown-lines-indian-man", .5, .5, 1),
+ "bxeyes": ("2026/12/botox-for-crows-feet-indian-skin", .5, .5, 1),
+ "bxjaw": ("2026/12/jaw-slimming-botox-indian-woman", .5, .5, 1),
+ "bxsweat": ("2026/12/botox-for-excessive-sweating-underarm", .5, .5, 1),
+ "bxprevent": ("2026/12/baby-botox-indian-woman-smooth-skin", .5, .5, 1),
  "lines": ("2026/12/fine-lines-crows-feet-indian-skin", .5, .5, 1), "wrinkles": ("2026/12/wrinkles-ageing-skin-indian-woman", .45, .42, .62),
  "jaw": ("2026/12/sagging-jawline-indian-woman", .5, .45, .75), "neck": ("2026/12/crepey-neck-lines-indian-woman", .5, .5, .75),
  "frown": ("2026/12/frowning-indian-woman-frown-lines", .5, .45, .75), "crepey": ("2026/12/crepey-under-eye-skin-fine-lines", .5, .5, 1),
