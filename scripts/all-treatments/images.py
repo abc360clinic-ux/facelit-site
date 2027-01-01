@@ -60,6 +60,7 @@ for k, (f, cx) in {
  "peel": ("2026/12/chemical-peel-treatment-indian-woman", .6), "hydra": ("2026/12/original-hydrafacial-elite-treatment-indian-woman", .6), "pen": ("2026/12/microneedling-dermapen-4-indian-woman", .6),
  "co2": ("2026/12/co2-fractional-laser-treatment-indian-woman", .6), "pico": ("2026/12/pico-450-laser-treatment-indian-woman", .6), "exoskin": ("2026/12/exosome-skin-treatment-indian-woman", .6), "mnrf": ("2026/07/256-r", .5),
  "exoscalp": ("2026/12/exosome-solution-scalp-parting", .5), "part": ("2026/12/widening-hair-part-indian-woman", .5), "manhair": ("2026/12/confident-indian-man-thick-hair", .5), "longhair": ("2026/12/confident-indian-woman-thick-glossy-hair", .5),
+ "botoxhero": ("2026/12/botox-treatment-in-trivandrum-confident-indian-woman", .62),
  "lounge": ("2026/12/calm-confident-indian-woman-smooth-skin", .7), "glossy": ("2026/12/confident-indian-woman-thick-glossy-hair", .5), "portrait": ("2026/08/anti-aging-hero", .7), "lift": ("2026/08/skin-hero-1", .8), "young": ("2026/12/smiling-indian-woman-glowing-skin", .5),
  "drip": ("2026/07/466-iv-drip-tvm-1", .5), "active": ("2026/08/obesity-weight-management-hero", .8), "tape": ("2026/12/confident-fit-indian-woman-measuring-waist", .7), "desk": ("2026/08/about-hero", .78), "health": ("2026/12/indian-mother-daughter-healthy-life", .5),
  "friends": ("2026/12/indian-women-friends-enjoying-photo", .5), "family": ("2026/12/indian-mother-daughter-active-at-home", .5), "start": ("2026/12/indian-woman-starting-weight-plan", .5), "hair": ("2026/08/hair-treatments-hero", .6),

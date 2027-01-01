@@ -34,6 +34,7 @@ const P = {
   desk: [A + "about-hero.webp", "Doctor talking through a plan with an Indian woman", 1151, 768, "80% center"],
   reception: [A + "contact-hero.webp", "Patient being welcomed at a clinic reception", 1746, 1164, "75% center"],
   young: [N + "smiling-indian-woman-glowing-skin.webp", "Smiling Indian woman with fresh, healthy skin", 1080, 720],
+  botoxhero: [N + "botox-treatment-in-trivandrum-confident-indian-woman.webp", "Confident Indian woman with a smooth, natural forehead, Botox treatment in Trivandrum", 1800, 1200, "62% center"],
   lounge: [N + "calm-confident-indian-woman-smooth-skin.webp", "Calm, confident Indian woman with smooth, natural skin", 1500, 1000, "75% center"],
   portrait: [A + "anti-aging-hero.webp", "Relaxed Indian woman with soft, hydrated skin", 1716, 1144, "75% center"],
   lift: [A + "skin-hero-1.webp", "Indian woman with a defined jawline and healthy, glowing skin", 1726, 1152, "82% center"],
@@ -78,7 +79,7 @@ const tile = (k) => `<img src="${N}${hairTile[k] || "ct-" + k.replace("pcosacne"
 const CARD = {
   "/chemical-peel-treatment/": "peel", "/hydrafacial-treatments/": "hydra", "/microneedling/": "pen", "/co2-fractional-laser/": "co2", "/pico-450-laser/": "pico", "/exosomes-skin-treatment/": "exoskin", "/mnrf-treatment/": "mnrf",
   "/exosomes-hair-treatments/": "exoscalp", "/gfc-hair-treatment/": "part", "/hair-prp/": "manhair", "/qr678-hair-growth/": "longhair",
-  "/botox-treatments/": "lounge", "/hydrating-fillers-treatment/": "glossy", "/profhilo-treatment/": "portrait", "/hifu/": "lift", "/prp-face-treatment/": "young", "/glutathione-iv-drip/": "drip", "/cm-slim/": "active", "/body-contouring/": "tape",
+  "/botox-treatments/": "botoxhero", "/hydrating-fillers-treatment/": "glossy", "/profhilo-treatment/": "portrait", "/hifu/": "lift", "/prp-face-treatment/": "young", "/glutathione-iv-drip/": "drip", "/cm-slim/": "active", "/body-contouring/": "tape",
   "/medical-weight-management/": "desk", "/weight-loss-injections/": "health", "/glp-1-weight-loss/": "friends", "/nutrition-counselling/": "active", "/lifestyle-coaching/": "family", "/body-composition-analysis/": "start",
 };
 
@@ -86,7 +87,7 @@ const CARD = {
    res: two results photos + captions; ban: booking banner [photo, eyebrow, heading, text, button] */
 const SKINCHECK = ["consult", "A skin check comes first"];
 const PAGES = {
-  "botox-treatments": { hero: ["lounge", "Look rested, still look like you", "Precise doses given by a doctor", ["10 to 20 minutes", "No downtime", "For men and women"]], finder: { forehead: "wrinkles", frown: "frown", eyes: "lines", jaw: "man", sweat: "consult", prevent: "young" }, ov: ["lines", "lounge"], proc: ["consult", null, "lounge"], res: [SKINCHECK, ["lounge", "The aim: relaxed, natural skin"]], ban: ["frown", "Lines making you look tired?", "Find Out If Botox Suits You", "A doctor checks how your muscles move, tells you which areas need treatment, and which ones don't.", "Book a Botox consultation"] },
+  "botox-treatments": { hero: ["botoxhero", "Look rested, still look like you", "Precise doses given by a doctor", ["10 to 20 minutes", "No downtime", "For men and women"]], finder: { forehead: "wrinkles", frown: "frown", eyes: "lines", jaw: "man", sweat: "consult", prevent: "young" }, ov: ["lines", "botoxhero"], proc: ["consult", null, "botoxhero"], res: [SKINCHECK, ["botoxhero", "The aim: relaxed, natural skin"]], ban: ["frown", "Lines making you look tired?", "Find Out If Botox Suits You", "A doctor checks how your muscles move, tells you which areas need treatment, and which ones don't.", "Book a Botox consultation"] },
   hifu: { hero: ["lift", "Lift and firm, without surgery", "Ultraformer III focused ultrasound", ["Doctor-led", "No needles", "No surgery"]], finder: { sag: "wrinkles", jaw: "jaw", lines: "lines", brows: "crepey", neck: "neck", prevent: "young" }, ov: ["jaw", "lift"], proc: ["consult", null, "lift"], res: [SKINCHECK, ["lift", "The aim: firmer, lifted skin"]], ban: ["jaw", "Jawline looking softer?", "Find Out If HIFU Suits You", "HIFU works best on mild to moderate sagging. We check your skin and tell you honestly if it's enough for you.", "Book a HIFU consultation"] },
   "mnrf-treatment": { hero: ["man", "Feel good in your own skin", "Doctor-led care for acne scars and open pores", ["Numbing cream first", "Done with Vivace MNRF", "For face and body"]], finder: { scars: "scars", pores: "pores", laxity: "jaw", lines: "lines", stretch: "stretch" }, concerns: [["scars", " for acne scars", "scars"], ["pores", " for open pores", "pores"], ["jaw", " for loose skin", "laxity"], ["lines", " for fine lines", "lines"], ["stretch", " for stretch marks", "stretch"], ["texture", " for rough texture", ""]], proc: ["consult", null, "man"], res: [["scars", "The concern: pitted scars"], SKINCHECK], ban: ["scars", "Tired of hiding your scars?", "Find Out Which Scars You Have", "Ice pick, boxcar and rolling scars need different plans. A doctor checks yours and explains what will help.", "Book a scar check"] },
   "prp-face-treatment": { hero: ["young", "Fresh, healthy-looking skin", "PRP uses growth factors from your own blood", ["Doctor-led", "From your own blood", "For men and women"]], finder: { dull: "dull", lines: "wrinkles", scars: "scars", pores: "pores", eyes: "dark", tone: "freckles" }, concerns: [["lines", " for fine lines", "lines"], ["scars", " for acne scars", "scars"], ["pores", " for large pores", "pores"], ["dark", " for dark circles", "eyes"], ["freckles", " for uneven tone", "tone"], ["melasma", " for melasma", "tone"]], ov: ["tubes", "young"], proc: ["consult", "blood", "young"], res: [["blood", "A small blood sample"], ["young", "The aim: fresh, healthy skin"]], ban: ["dark", "Skin looking tired?", "Find Out If PRP Suits Your Skin", "We check your skin and health first, then tell you whether PRP is the right choice or something else will do more.", "Book a skin check"] },
@@ -111,6 +112,25 @@ const PAGES = {
   treatments: { hero: ["couple", "One clinic for skin, hair and weight", "Every plan starts with a doctor", ["Skin, hair and body", "For men and women", "Three clinics in Kerala"]], cards: 1, areas: { "/skin-treatments/": "lift", "/best-hair-treatments/": "hair", "/anti-aging-treatments/": "portrait", "/body-treatments/": "tape", "/obesity-and-weight-management/": "active" }, ban: ["consult", "Not sure which one you need?", "Start with a Doctor's Check", "Tell us what bothers you. We'll suggest the simplest treatment that can help.", "Book a consultation"] },
 };
 
+/* alt text with the page's focus keyword, by section: [section, nth picture, alt] */
+const ALT = {
+  "botox-treatments": [
+    ["#overview", 0, "Crow's feet and fine lines that Botox treatment can soften, close-up on Indian skin"], ["#overview", 1, "Indian woman with a relaxed, natural look, the aim of Botox treatment"],
+    ["#finder [data-r=forehead]", 0, "Forehead lines on an Indian woman, a common reason for Botox in Trivandrum"], ["#finder [data-r=frown]", 0, "Frown lines between the eyebrows before Botox for a tired or angry look"],
+    ["#finder [data-r=eyes]", 0, "Crow's feet beside an Indian woman's eye, treated with Botox around the eyes"], ["#finder [data-r=jaw]", 0, "Indian man's jawline, the area treated with jaw slimming Botox"],
+    ["#finder [data-r=sweat]", 0, "Doctor discussing Botox for excessive sweating with an Indian patient"], ["#finder [data-r=prevent]", 0, "Young Indian woman with smooth skin, a typical age for baby Botox"],
+    ["#process", 0, "Doctor checking a patient's face before Botox treatment in Trivandrum"], ["#process", 1, "Doctor giving a fine Botox injection during a treatment session"], ["#process", 2, "Relaxed Indian woman, showing how Botox treatment fits into a normal day"],
+    ["#results", 0, "Consultation before Botox treatment to check facial movement"], ["#results", 1, "Smooth, natural-looking forehead, the aim of Botox for wrinkles"], ["#photo-help", 0, "Indian woman with frown lines asking if Botox treatment suits her"]],
+  hifu: [
+    [".cp-hero", "all", "Indian woman with a firm, defined jawline, HIFU treatment in Trivandrum"],
+    ["#overview", 0, "Loose skin along an Indian woman's jawline that HIFU skin tightening can help"], ["#overview", 1, "Indian woman with a lifted jawline, the aim of HIFU treatment"],
+    ["#machine", 0, "Ultraformer III machine used for HIFU treatment at Facelit, Trivandrum"],
+    ["#finder [data-r=sag]", 0, "Sagging cheeks and early jowls on an Indian woman, treated with a HIFU face lift"], ["#finder [data-r=jaw]", 0, "Blurred jawline before HIFU for the jawline and double chin"],
+    ["#finder [data-r=lines]", 0, "Fine lines and loose skin near the eye, a concern for HIFU skin tightening"], ["#finder [data-r=brows]", 0, "Tired eye area with loose skin that a HIFU brow lift can help"],
+    ["#finder [data-r=neck]", 0, "Crepey neck skin before HIFU neck tightening in Trivandrum"], ["#finder [data-r=prevent]", 0, "Young Indian woman with firm skin, choosing HIFU to prevent sagging"],
+    ["#process", 0, "Doctor checking skin laxity before HIFU treatment in Trivandrum"], ["#process", 1, "Ultraformer III HIFU machine used during the treatment session"], ["#process", 2, "Indian woman with firm, healthy skin, illustrating HIFU skin tightening"],
+    ["#results", 0, "Consultation to check if HIFU treatment is right for loose skin"], ["#results", 1, "Lifted, firm jawline, the aim of HIFU skin tightening"], ["#photo-help", 0, "Indian woman with a softer jawline asking if HIFU treatment suits her"]],
+};
 const warn = [];
 function build(slug, c) {
   const file = fileURLToPath(new URL(`../../content/pages/${slug}.json`, import.meta.url));
@@ -178,6 +198,8 @@ function build(slug, c) {
   $("#photo-help").remove();
   const [bk, eb, h2, text, btn] = c.ban, b = P[bk];
   need($("#faq"), "FAQ").before(`<section id="photo-help" data-open class="cp-anchor mx-auto max-w-7xl px-5 py-4 sm:px-8 sm:py-5"><div class="hh"><img src="${b[0]}" alt="${b[1]}" width="${b[2]}" height="${b[3]}"${b[4] ? ` style="object-position:${b[4]}"` : ""} loading="lazy" decoding="async"><div><p class="cp-eyebrow">${eb}</p><h2 class="cp-h2 font-serif">${h2}</h2><p>${text}</p><a class="pk-cta" href="/appointment/" data-concern="Not sure yet">${btn}</a></div></div></section>`);
+
+  for (const [sec, i, alt] of ALT[slug] || []) { const $i = need($(sec).find("img"), "alt " + sec); (i === "all" ? $i : need($i.eq(i), sec + i)).attr("alt", alt); }
 
   $("#pk-css,#pk-js,#hf-css").remove();
   const n = c.finder ? Object.keys(c.finder).length : 6;
