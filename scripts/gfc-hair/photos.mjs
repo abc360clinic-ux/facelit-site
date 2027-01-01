@@ -16,15 +16,15 @@ const set = ($img, src, alt, w = 1000, h = 749) => need($img, alt).attr({ src, a
 const T = { fall: "hair-concern-fall", male: "hair-concern-hairline", female: "hair-concern-part", crown: "hair-concern-crown", postpartum: "hair-concern-postpartum", transplant: "gfc-concern-transplant", tube: "gfc-concern-tube", maintain: "hair-step-maintain" };
 const thumb = (k, cls = "") => `<img${cls ? ` class="${cls}"` : ""} src="${N}${T[k]}.webp" alt="" width="220" height="220" loading="lazy" decoding="async">`;
 
-heroStrip($, { src: N + "hair-loss-indian-woman-widening-parting.webp", alt: "Indian woman with hair loss checking her widening parting before GFC hair treatment", w: 1500, h: 997, title: "Seeing more scalp lately?", sub: "GFC works best while roots are still alive", points: ["Made from your own blood", "Doctor finds the cause first", "Back to work the same day"] });
+heroStrip($, { src: N + "gfc-hair-treatment-indian-woman.webp", alt: "GFC hair treatment: golden growth factor liquid injected into an Indian woman's thinning parting", w: 1920, h: 1280, title: "Growth factors, right at the roots", sub: "GFC works best while roots are still alive", points: ["Made from your own blood", "Doctor finds the cause first", "Back to work the same day"] });
 
-const HANDS = [N + "hair-fall-strands-in-hands-indian-man.webp", "Fallen hair strands in an Indian man's hands after washing"];
+const PART = [N + "hair-loss-indian-woman-widening-parting.webp", "Indian woman with hair loss checking her widening parting", 1500, 997];
 const SPIN = ["/wp-content/uploads/2026/07/567-PRP-Blood-Centrifuge-Process.webp", "Blood sample in a centrifuge being processed for GFC hair treatment"];
 const INJECT = [N + "gfc-scalp-injection-thinning-crown.webp", "GFC hair treatment injected into an Indian man's thinning crown with a fine needle"];
 const EXAM = [N + "scalp-examination-hair-loss-indian-man.webp", "Doctor checking an Indian man's scalp with a scalp camera before hair loss treatment"];
 const COMB = [N + "healthy-hair-indian-man-combing.webp", "Indian man gently combing thick, healthy hair"];
 const ov = $("#overview img");
-set(ov.eq(0), ...HANDS); set(ov.eq(1), ...SPIN, 1080, 1080);
+set(ov.eq(0), ...PART); set(ov.eq(1), ...SPIN, 1080, 1080);
 
 /* photos by concern: [src, alt, w, h] */
 const P = {
@@ -135,7 +135,7 @@ need($("#faq"), "FAQ section").before(`<section id="hair-help" data-open class="
 
 $("#pk-css,#pk-js").remove();
 $("#finder").prepend(`<style id="pk-css">${pickerCss(3, 6) + finderCss + heroCss}
-.cp-hero-d .hf-pic{object-position:72% center}
+.cp-hero-d .hf-pic{object-position:70% center}
 .st-card{display:flex;flex-direction:column;overflow:hidden;padding:0 0 1.25rem!important}
 .st-card>*{margin-left:1.2rem;margin-right:1.2rem}
 .st-card>.st-pic{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;margin:0 0 1.1rem}${hairCss}</style>`);
