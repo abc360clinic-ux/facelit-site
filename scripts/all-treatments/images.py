@@ -29,6 +29,12 @@ g = Image.open(A + "glp-hero.webp").convert("RGB").crop((0, 0, 1065, 1000)); c =
 save(ImageChops.multiply(c, Image.new("RGB", c.size, "#f5ecdf")), "confident-fit-indian-woman-measuring-waist", 86)
 # tiles
 T = {
+ "hxsag": ("2026/12/hifu-for-sagging-cheeks-jowls-indian-woman", .5, .5, 1),
+ "hxjaw": ("2026/12/hifu-for-double-chin-jawline-indian-woman", .5, .5, 1),
+ "hxlines": ("2026/12/hifu-skin-tightening-fine-lines-indian-skin", .5, .5, 1),
+ "hxbrows": ("2026/12/hifu-brow-lift-tired-eyes-indian-woman", .5, .5, 1),
+ "hxneck": ("2026/12/hifu-neck-tightening-neck-lines-indian-skin", .5, .5, 1),
+ "hxprevent": ("2026/12/hifu-treatment-firm-skin-indian-woman", .5, .5, 1),
  "bxforehead": ("2026/12/botox-for-forehead-lines-indian-woman", .5, .5, 1),
  "bxfrown": ("2026/12/botox-for-frown-lines-indian-man", .5, .5, 1),
  "bxeyes": ("2026/12/botox-for-crows-feet-indian-skin", .5, .5, 1),
