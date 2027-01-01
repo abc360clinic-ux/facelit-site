@@ -16,7 +16,7 @@ const set = ($img, src, alt, w = 1000, h = 749) => need($img, alt).attr({ src, a
 const T = { fall: "hair-concern-fall", male: "hair-concern-hairline", female: "hair-concern-part", crown: "hair-concern-crown", postpartum: "hair-concern-postpartum", transplant: "gfc-concern-transplant", tube: "prp-concern-plasma", needling: "microneedling-concern-prp", maintain: "hair-step-maintain" };
 const thumb = (k, cls = "") => `<img${cls ? ` class="${cls}"` : ""} src="${N}${T[k]}.webp" alt="" width="220" height="220" loading="lazy" decoding="async">`;
 
-heroStrip($, { src: N + "prp-hair-treatment-indian-man.webp", alt: "PRP hair treatment: golden plasma injected into an Indian man's thinning hairline", w: 1920, h: 1280, title: "Your own platelets, where hair is thin", sub: "PRP works best in early thinning", points: ["Made from your own blood", "Doctor finds the cause first", "Back to work the same day"] });
+heroStrip($, { src: N + "confident-indian-man-thick-hair.webp", alt: "Confident Indian man running a hand through thick, healthy hair, PRP hair treatment at Facelit", w: 1920, h: 1280, title: "Feel good about your hair again", sub: "Doctor-led PRP, made from your own blood", points: ["No surgery", "Doctor finds the cause first", "Back to work the same day"] });
 
 const SPIN = ["/wp-content/uploads/2026/07/567-PRP-Blood-Centrifuge-Process.webp", "Blood sample in a centrifuge being spun to separate platelet-rich plasma"];
 const INJECT = [N + "prp-scalp-injection-hair-parting.webp", "PRP injected along an Indian woman's thinning parting with a fine needle"];
@@ -107,7 +107,7 @@ stages.forEach(([k, link], i) => {
 if (!$('.cp-jump a[href="#stage"]').length) need($('.cp-jump a[href="#concerns"]'), "jump link").after('<a href="#stage">Your stage</a>');
 
 set($("#p-process-0 img"), ...EXAM);
-set($("#p-process-1 img"), ...made[2]);
+set($("#p-process-1 img"), N + "prp-hair-treatment-indian-man.webp", "PRP hair treatment: golden plasma injected into an Indian man's thinning hairline", 1920, 1280);
 set($("#p-process-2 img"), ...COMB);
 
 /* results: no before/after pair */
