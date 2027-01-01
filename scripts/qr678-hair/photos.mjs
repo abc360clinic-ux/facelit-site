@@ -1,4 +1,4 @@
-// /qr678-hair-growth/: brand-style hero with the real QR678 Neo vial, Indian hair loss photos, photo tiles in the plan finder,
+// /qr678-hair-growth/: confident hero, no product or brand name in any picture, Indian hair loss photos, photo tiles in the plan finder,
 // a photo self-check for the stage of hair loss, booking button per concern. Works on the finished page JSON, idempotent.
 // Run after build.mjs. Usage: node scripts/qr678-hair/photos.mjs [page.json]
 import fs from "fs";
@@ -13,11 +13,10 @@ const $ = cheerio.load(page.bodyHtml.slice(s, e), { xml: { xmlMode: false, decod
 const N = "/wp-content/uploads/2026/12/", A = "/wp-content/uploads/2026/08/";
 const need = ($el, what) => { if (!$el.length) throw new Error("Not found: " + what); return $el; };
 const set = ($img, src, alt, w = 1000, h = 749) => need($img, alt).attr({ src, alt, width: w, height: h });
-const T = { fall: "hair-concern-fall", male: "hair-concern-hairline", female: "hair-concern-part", crown: "hair-concern-crown", postpartum: "hair-concern-postpartum", dandruff: "hair-concern-scalp", vial: "qr678-concern-vial", tube: "gfc-concern-tube", maintain: "hair-step-maintain" };
+const T = { fall: "hair-concern-fall", male: "hair-concern-hairline", female: "hair-concern-part", crown: "hair-concern-crown", postpartum: "hair-concern-postpartum", dandruff: "hair-concern-scalp", micro: "qr678-concern-microinjection", tube: "gfc-concern-tube", maintain: "hair-step-maintain" };
 const thumb = (k, cls = "") => `<img${cls ? ` class="${cls}"` : ""} src="${N}${T[k]}.webp" alt="" width="220" height="220" loading="lazy" decoding="async">`;
 
-heroStrip($, { src: N + "indian-couple-thick-healthy-hair.webp", alt: "Smiling Indian couple with thick, healthy hair, QR678 hair growth treatment at Facelit", w: 1920, h: 1280, title: "Patented hair growth formula", sub: "Ready-made, so there's no blood draw", points: ["About 30 minutes", "No downtime", "For men and women"] });
-$(".cp-hero .hf-cap").prepend(`<img class="hf-vial" src="${N}qr678-neo-vial-cutout.webp" alt="QR678 Neo vial" width="410" height="872">`);
+heroStrip($, { src: N + "confident-indian-woman-thick-glossy-hair.webp", alt: "Confident Indian woman smiling with long, thick, healthy hair, hair growth treatment at Facelit", w: 1920, h: 1280, title: "Feel like yourself again", sub: "Doctor-led hair growth treatment, no blood draw", points: ["About 30 minutes", "No downtime", "For men and women"] });
 
 const INJECT = [N + "qr678-microinjection-thinning-scalp.webp", "QR678 microinjection placed in an Indian woman's thinning scalp"];
 const HANDS = [N + "hair-fall-strands-in-hands-indian-man.webp", "Fallen hair strands in an Indian man's hands"];
@@ -52,9 +51,11 @@ $chips.each((_, b) => {
 /* the formula: open on phones */
 const openOnPhones = ($s) => { $s.attr("data-open", "").removeClass("cp-folded cp-open"); $s.find(".cp-fold-btn").remove(); $s.find(".cp-fk,.cp-fh,.cp-fold-box").removeClass("cp-fk cp-fh cp-fold-box"); return $s; };
 openOnPhones(need($("#formula"), "formula section"));
+$("#formula .cp-mbadge").remove();
+set($("#formula .cp-mimg img"), N + "indian-couple-thick-healthy-hair.webp", "Smiling Indian couple with thick, healthy hair", 1920, 1280);
 
 /* packages: round photo on each card */
-const cardPhoto = { "Single QR678 Session": "vial", "5-Session QR678 Package": "crown", "8-Session Full Course": "male", "QR678 + GFC Plan": "tube", "Women's Hair Thinning Programme": "female", "Maintenance Session": "maintain" };
+const cardPhoto = { "Single QR678 Session": "micro", "5-Session QR678 Package": "crown", "8-Session Full Course": "male", "QR678 + GFC Plan": "tube", "Women's Hair Thinning Programme": "female", "Maintenance Session": "maintain" };
 const ids = new Set();
 $("#plans .cp-peel").each((_, el) => {
   const name = $(el).find("h3").text().trim(), k = cardPhoto[name], id = slug("qr", name);
@@ -128,10 +129,7 @@ need($("#faq"), "FAQ section").before(`<section id="hair-help" data-open class="
 $("#pk-css,#pk-js").remove();
 $("#finder").prepend(`<style id="pk-css">${pickerCss(3, 6) + finderCss + heroCss}
 .cp-hero-d .hf-pic{object-position:45% center}
-.hf-cap{position:relative}
-.hf .hf-cap .hf-vial{position:absolute;bottom:calc(100% - .3rem);left:.7rem;width:auto;height:7.2rem;filter:drop-shadow(0 .5rem .6rem rgba(20,30,20,.35))}
-@media(min-width:640px){.hf .hf-cap .hf-vial{height:13rem;left:1.5rem}}
-@media(min-width:1200px){.hf .hf-cap .hf-vial{height:17rem!important;min-height:0!important;width:auto!important;left:1.6rem;bottom:calc(100% - .7rem)}}
+#formula .cp-mimg{padding:0}#formula .cp-mimg img{mix-blend-mode:normal;border-radius:inherit;width:100%;height:100%;max-height:none;object-fit:cover;object-position:60% center}
 @media(min-width:900px){.ah-pic.pl-pic{aspect-ratio:3/1;object-position:center 30%}}
 ${hairCss}</style>`);
 $("#concerns").append(`<script id="pk-js">${pickerJs}</script>`);
