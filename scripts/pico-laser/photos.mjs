@@ -13,7 +13,7 @@ const $ = cheerio.load(page.bodyHtml.slice(s, e), { xml: { xmlMode: false, decod
 const N = "/wp-content/uploads/2026/12/", J = "/wp-content/uploads/2026/07/", A = "/wp-content/uploads/2026/08/";
 const need = ($el, what) => { if (!$el.length) throw new Error("Not found: " + what); return $el; };
 const set = ($img, src, alt, w, h) => need($img, alt).attr({ src, alt, width: w, height: h });
-const T = { melasma: "peel-concern-melasma", marks: "peel-concern-acne", freckles: "peel-concern-spots", tan: "peel-concern-tan", dull: "peel-concern-dull", lip: "pico-concern-lips", tattoo: "pico-concern-tattoo", face: "pico-concern-face", machine: "pico-concern-machine", hair: "pico-concern-facial-hair" };
+const T = { melasma: "peel-concern-melasma", marks: "peel-concern-acne", freckles: "peel-concern-spots", tan: "peel-concern-tan", dull: "peel-concern-dull", lip: "pico-concern-dark-lips", tattoo: "pico-concern-arm-tattoo", face: "pico-concern-face", machine: "pico-concern-machine", hair: "pico-concern-facial-hair" };
 const thumb = (k, cls = "") => `<img${cls ? ` class="${cls}"` : ""} src="${N}${T[k]}.webp" alt="" width="220" height="220" loading="lazy" decoding="async">`;
 
 heroStrip($, { src: N + "pico-450-laser-treatment-indian-woman.webp", alt: "Pico laser treatment on an Indian woman with the PicoCare 450 machine", w: 1500, h: 997, title: "PicoCare 450 laser", sub: "US FDA-cleared. In Trivandrum, only at Facelit", points: ["True picosecond pulses", "Low heat for Indian skin", "Eye protection every time"] });
@@ -36,15 +36,15 @@ if (!$m.find(".mk-modes").length) {
   $m.find(".mk-modes").append($h).append($tb);
 }
 
-/* photos by concern: [src, alt, w, h]. lip, nevus and tattoo still use the older photos until new ones are made. */
+/* photos by concern: [src, alt, w, h] */
 const P = {
   melasma: [N + "melasma-pigmentation-indian-skin.webp", "Melasma on the cheek of an Indian woman before pico laser", 1200, 900],
   marks: [N + "acne-pimples-marks-indian-skin.webp", "Dark acne marks on an Indian woman's cheek", 1200, 904],
   freckles: [N + "dark-spots-freckles-indian-woman.webp", "Freckles and sun spots on an Indian woman's cheek", 1000, 749],
   tan: [N + "sun-tan-indian-man-arm-face.webp", "Indian man with sun tan and uneven skin tone on his arm and face", 1000, 749],
-  lip: [J + "132-Untitled-design-10.webp", "Pigmentation around the mouth and upper lip", 1080, 1080],
-  nevus: [J + "654-Dark-Circles1.webp", "Indian woman with dark pigmentation around the eyes", 1080, 1080],
-  tattoo: [J + "157-tattoo-removal.webp", "Laser tattoo removal on the neck", 1080, 1080],
+  lip: [N + "dark-lips-pigmentation-indian-woman.webp", "Dark lips and pigmentation around the mouth of an Indian woman", 1000, 749],
+  nevus: [N + "nevus-of-ota-indian-woman.webp", "Faint grey nevus of Ota pigmentation on the temple and cheek of an Indian woman", 1000, 749],
+  tattoo: [N + "pico-laser-tattoo-removal-indian-skin.webp", "Pico laser tattoo removal on an Indian man's arm", 1000, 749],
   pores: [N + "open-pores-blackheads-indian-skin.webp", "Open pores and uneven texture on brown Indian skin", 1000, 749],
 };
 /* finder: photo tiles. The chip text stays the same, so the lead form and pop-up still match it. */
