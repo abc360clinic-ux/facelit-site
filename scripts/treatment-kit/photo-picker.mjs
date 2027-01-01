@@ -80,3 +80,21 @@ export const machineCss = `
 .mk-more{display:none}
 @media(max-width:767px){#machine .cp-badges{display:none}.mk-more{display:block;width:100%;min-height:3rem;margin-top:1.1rem;border:1px solid rgba(58,77,57,.3);border-radius:999px;background:none;color:var(--cp-forest);font-size:.9rem;font-weight:500;cursor:pointer}.mk-more[aria-expanded="true"]{display:none}.mk-more[aria-expanded="false"]+.mk-modes{display:none}.mk-modes .cp-h3{margin-top:1.5rem!important}}
 @media(min-width:1024px){.mk{gap:1.75rem;padding:4rem 1.75rem 1.75rem!important}}`;
+
+/* hair pages: timeline thumbs, aftercare photo, booking banner (.hh), stage cards (.cp-depth) */
+export const hairCss = `
+.tl-ph{padding-right:6.25rem;min-height:6.5rem}
+.tl-pic{position:absolute;right:0;top:.2rem;width:5.25rem;height:5.25rem;border-radius:1rem;object-fit:cover}
+.ah-pic{aspect-ratio:16/9;object-fit:cover;width:100%;height:auto;margin-top:1.25rem}
+.hh{display:grid;overflow:hidden;border-radius:1.75rem;background:var(--cp-forest);color:var(--cp-cream)}
+.hh>img{display:block;width:100%;height:100%;aspect-ratio:3/2;object-fit:cover}
+.hh>div{padding:1.5rem 1.25rem 1.75rem}
+.hh .cp-eyebrow{color:#d9b48c}.hh .cp-h2{color:var(--cp-cream)}.hh p:not(.cp-eyebrow){margin:.8rem 0 0;line-height:1.65;opacity:.9}
+.hh .pk-cta{background:var(--cp-cream);color:var(--cp-forest);margin:1.25rem 0 0}
+@media(min-width:900px){.hh{grid-template-columns:1.1fr .9fr;align-items:center;border-radius:2.35rem}.hh>div{padding:2.5rem 3rem}}
+.cp-depth{display:flex;flex-direction:column;overflow:hidden;padding:0 0 1.25rem!important}
+.cp-depth>*{margin-left:1.2rem;margin-right:1.2rem}
+.cp-depth>.st-pic{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin:0 0 1.1rem}
+.st-go{margin-top:auto!important;padding-top:1rem}
+.st-ask{display:inline-block;padding:.5rem .8rem;font-size:12px;text-decoration:none}
+#results .cp-gallery img{aspect-ratio:1;object-fit:cover;width:100%;height:auto}`;

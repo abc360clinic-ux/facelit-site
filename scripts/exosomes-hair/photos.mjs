@@ -4,7 +4,7 @@
 import fs from "fs";
 import { fileURLToPath } from "url";
 import { cheerio } from "../treatment-kit/lead-form.mjs";
-import { finderCss, heroCss, heroStrip, pickerCss, pickerJs, slug } from "../treatment-kit/photo-picker.mjs";
+import { finderCss, hairCss, heroCss, heroStrip, pickerCss, pickerJs, slug } from "../treatment-kit/photo-picker.mjs";
 
 const file = process.argv[2] || fileURLToPath(new URL("../../content/pages/exosomes-hair-treatments.json", import.meta.url));
 const page = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -117,22 +117,7 @@ need($("#faq"), "FAQ section").before(`<section id="hair-help" data-open class="
 
 $("#pk-css,#pk-js").remove();
 $("#finder").prepend(`<style id="pk-css">${pickerCss(3, 6) + finderCss + heroCss}
-.cp-hero-d .hf-pic{object-position:78% center}
-.tl-ph{padding-right:6.25rem;min-height:6.5rem}
-.tl-pic{position:absolute;right:0;top:.2rem;width:5.25rem;height:5.25rem;border-radius:1rem;object-fit:cover}
-.ah-pic{aspect-ratio:16/9;object-fit:cover;width:100%;height:auto;margin-top:1.25rem}
-.hh{display:grid;overflow:hidden;border-radius:1.75rem;background:var(--cp-forest);color:var(--cp-cream)}
-.hh>img{display:block;width:100%;height:100%;aspect-ratio:3/2;object-fit:cover}
-.hh>div{padding:1.5rem 1.25rem 1.75rem}
-.hh .cp-eyebrow{color:#d9b48c}.hh .cp-h2{color:var(--cp-cream)}.hh p:not(.cp-eyebrow){margin:.8rem 0 0;line-height:1.65;opacity:.9}
-.hh .pk-cta{background:var(--cp-cream);color:var(--cp-forest);margin:1.25rem 0 0}
-@media(min-width:900px){.hh{grid-template-columns:1.1fr .9fr;align-items:center;border-radius:2.35rem}.hh>div{padding:2.5rem 3rem}}
-.cp-depth{display:flex;flex-direction:column;overflow:hidden;padding:0 0 1.25rem!important}
-.cp-depth>*{margin-left:1.2rem;margin-right:1.2rem}
-.cp-depth>.st-pic{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin:0 0 1.1rem}
-.st-go{margin-top:auto!important;padding-top:1rem}
-.st-ask{display:inline-block;padding:.5rem .8rem;font-size:12px;text-decoration:none}
-#results .cp-gallery img{aspect-ratio:1;object-fit:cover;width:100%;height:auto}</style>`);
+.cp-hero-d .hf-pic{object-position:78% center}${hairCss}</style>`);
 $("#concerns").append(`<script id="pk-js">${pickerJs}</script>`);
 
 const body = page.bodyHtml.slice(0, s) + $.html() + page.bodyHtml.slice(e);
